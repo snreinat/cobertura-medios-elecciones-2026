@@ -1,0 +1,201 @@
+par,actor,mencion,titulo,humano,dudoso,metodo,prediccion
+1,Gustavo Bolívar,Gustavo Bolívar,"Gustavo Bolívar hizo revelación sobre Iván Cepeda y dudó antes de decirla en vivo: ""No sé si lo puedo contar""",NEU,FALSE,sonnet,NEU
+1,Gustavo Bolívar,Gustavo Bolívar,"Gustavo Bolívar hizo revelación sobre Iván Cepeda y dudó antes de decirla en vivo: ""No sé si lo puedo contar""",NEU,FALSE,haiku,NEU
+2,Abelardo de la Espriella,Abelardo de la Espriella,"Hijos de Jair Bolsonaro, expresidente de Brasil, respaldan a Abelardo de la Espriella",POS,FALSE,sonnet,POS
+2,Abelardo de la Espriella,Abelardo de la Espriella,"Hijos de Jair Bolsonaro, expresidente de Brasil, respaldan a Abelardo de la Espriella",POS,FALSE,haiku,POS
+3,Juan Daniel Oviedo,Juan Daniel Oviedo,"Álvaro Uribe y Juan Daniel Oviedo se reunieron para hablar ""sobre muchos temas""",NEU,FALSE,sonnet,NEU
+3,Juan Daniel Oviedo,Juan Daniel Oviedo,"Álvaro Uribe y Juan Daniel Oviedo se reunieron para hablar ""sobre muchos temas""",NEU,FALSE,haiku,NEU
+4,Luis Gilberto Murillo,Luis Gilberto Murillo,Oficial: Luis Gilberto Murillo retira su candidatura y respalda a Iván Cepeda,NEU,FALSE,sonnet,NEU
+4,Luis Gilberto Murillo,Luis Gilberto Murillo,Oficial: Luis Gilberto Murillo retira su candidatura y respalda a Iván Cepeda,NEU,FALSE,haiku,NEU
+6,Germán Vargas Lleras,Germán Vargas Lleras,Muerte de Germán Vargas Lleras: Petro reaccionó a fallecimiento,NEU,FALSE,sonnet,NEU
+6,Germán Vargas Lleras,Germán Vargas Lleras,Muerte de Germán Vargas Lleras: Petro reaccionó a fallecimiento,NEU,FALSE,haiku,NEU
+7,Santiago Botero,Santiago Botero,Operativo contra Santiago Botero en Cartagena por violencia intrafamiliar; ya no estaba en el lugar,NEG,FALSE,sonnet,NEG
+7,Santiago Botero,Santiago Botero,Operativo contra Santiago Botero en Cartagena por violencia intrafamiliar; ya no estaba en el lugar,NEG,FALSE,haiku,NEG
+8,Carlos Caicedo,Carlos Caicedo,"Fiscalía pide condena contra el exalcalde de Santa Marta y candidato presidencial, Carlos Caicedo por desfalco a la salud",NEG,FALSE,sonnet,NEG
+8,Carlos Caicedo,Carlos Caicedo,"Fiscalía pide condena contra el exalcalde de Santa Marta y candidato presidencial, Carlos Caicedo por desfalco a la salud",NEG,FALSE,haiku,NEG
+9,Paloma Valencia,Paloma Valencia,"María José Pizarro le saca en cara a Paloma Valencia el consulado de su hermano Pedro Agustín, mientras la candidata habla de ""embajadas de pasarela""",NEG,FALSE,sonnet,NEG
+9,Paloma Valencia,Paloma Valencia,"María José Pizarro le saca en cara a Paloma Valencia el consulado de su hermano Pedro Agustín, mientras la candidata habla de ""embajadas de pasarela""",NEG,FALSE,haiku,NEG
+10,Germán Vargas Lleras,Germán Vargas Lleras,El país reacciona a la muerte del exvicepresidente Germán Vargas Lleras,NEU,FALSE,sonnet,NEU
+10,Germán Vargas Lleras,Germán Vargas Lleras,El país reacciona a la muerte del exvicepresidente Germán Vargas Lleras,NEU,FALSE,haiku,NEU
+12,María Fernanda Cabal,María Fernanda Cabal,La primera decisión que tomaría María Fernanda Cabal si llegara al nuevo Gobierno de Abelardo De la Espriella,NEU,FALSE,sonnet,NEU
+12,María Fernanda Cabal,María Fernanda Cabal,La primera decisión que tomaría María Fernanda Cabal si llegara al nuevo Gobierno de Abelardo De la Espriella,NEU,FALSE,haiku,NEU
+13,Santiago Botero,Santiago Botero,Esposa de Santiago Botero habló del presunto caso de violencia intrafamiliar,NEU,TRUE,sonnet,NEG
+13,Santiago Botero,Santiago Botero,Esposa de Santiago Botero habló del presunto caso de violencia intrafamiliar,NEU,TRUE,haiku,NEG
+14,Claudia López,Claudia López,Claudia López no apoyará a De la Espriella y evalúa propuestas de Cepeda,NEU,FALSE,sonnet,NEU
+14,Claudia López,Claudia López,Claudia López no apoyará a De la Espriella y evalúa propuestas de Cepeda,NEU,FALSE,haiku,NEU
+16,Carlos Carrillo,Carlos Carrillo,“Nombramiento de Quintero fue un tiro al pie”: Carlos Carrillo sobre campaña de Iván Cepeda,NEU,FALSE,sonnet,NEU
+16,Carlos Carrillo,Carlos Carrillo,“Nombramiento de Quintero fue un tiro al pie”: Carlos Carrillo sobre campaña de Iván Cepeda,NEU,FALSE,haiku,NEU
+18,Miguel Uribe Londoño,Miguel Uribe Londoño,"Miguel Uribe Londoño, padre de Miguel Uribe Turbay, anuncia su respaldo a Abelardo de la Espriella para la segunda vuelta ante Iván Cepeda",NEU,FALSE,sonnet,NEU
+18,Miguel Uribe Londoño,Miguel Uribe Londoño,"Miguel Uribe Londoño, padre de Miguel Uribe Turbay, anuncia su respaldo a Abelardo de la Espriella para la segunda vuelta ante Iván Cepeda",NEU,FALSE,haiku,NEU
+19,José Manuel Restrepo,José Manuel Restrepo,"José Manuel Restrepo sostiene primera reunión tras elecciones con el BID: ""Así comenzamos a construir la patria milagro""",NEU,FALSE,sonnet,NEU
+19,José Manuel Restrepo,José Manuel Restrepo,"José Manuel Restrepo sostiene primera reunión tras elecciones con el BID: ""Así comenzamos a construir la patria milagro""",NEU,FALSE,haiku,NEU
+20,Gloria Arizabaleta,Gloria Arizabaleta,Procuraduría suspende de su cargo a la representante Gloria Arizabaleta,NEG,FALSE,sonnet,NEG
+20,Gloria Arizabaleta,Gloria Arizabaleta,Procuraduría suspende de su cargo a la representante Gloria Arizabaleta,NEG,FALSE,haiku,NEG
+22,Armando Benedetti,Benedetti,"Benedetti arremete contra Gianni Infantino, presidente de la FIFA",NEU,FALSE,sonnet,NEU
+22,Armando Benedetti,Benedetti,"Benedetti arremete contra Gianni Infantino, presidente de la FIFA",NEU,FALSE,haiku,NEG
+23,Juan Daniel Oviedo,Oviedo,"Paloma y Oviedo invitan a de la Espriella y Restrepo a un debate televisado para ""contrastar ideas""",NEU,FALSE,sonnet,NEU
+23,Juan Daniel Oviedo,Oviedo,"Paloma y Oviedo invitan a de la Espriella y Restrepo a un debate televisado para ""contrastar ideas""",NEU,FALSE,haiku,NEU
+26,Gustavo Petro,Petro,"Corte avala parcialmente emergencia económica de Petro, pero le quita facultades clave en tierras y energía",NEG,FALSE,sonnet,NEG
+26,Gustavo Petro,Petro,"Corte avala parcialmente emergencia económica de Petro, pero le quita facultades clave en tierras y energía",NEG,FALSE,haiku,NEG
+27,Iván Cepeda,Iván Cepeda,Iván Cepeda reaccionó al asesinato de Mateo Pérez y lanzó advertencia,NEU,FALSE,sonnet,NEU
+27,Iván Cepeda,Iván Cepeda,Iván Cepeda reaccionó al asesinato de Mateo Pérez y lanzó advertencia,NEU,FALSE,haiku,NEU
+29,Abelardo de la Espriella,De La Espriella,Delcy Rodríguez felicita a De La Espriella y espera tener una relación bilateral de respeto,POS,FALSE,sonnet,POS
+29,Abelardo de la Espriella,De La Espriella,Delcy Rodríguez felicita a De La Espriella y espera tener una relación bilateral de respeto,POS,FALSE,haiku,POS
+30,Abelardo de la Espriella,Abelardo de la Espriella,"Expresidente Álvaro Uribe saluda triunfo del presidente electo de Colombia, Abelardo de la Espriella",POS,FALSE,sonnet,POS
+30,Abelardo de la Espriella,Abelardo de la Espriella,"Expresidente Álvaro Uribe saluda triunfo del presidente electo de Colombia, Abelardo de la Espriella",POS,FALSE,haiku,POS
+32,Abelardo de la Espriella,Abelardo,"Tras victoria de Abelardo, uribismo buscará armar coalición en el Congreso",POS,TRUE,sonnet,POS
+32,Abelardo de la Espriella,Abelardo,"Tras victoria de Abelardo, uribismo buscará armar coalición en el Congreso",POS,TRUE,haiku,POS
+33,Claudia López,Claudia López,Claudia López denunció a Petro por afectar su candidatura y promover campaña de Iván Cepeda,NEU,FALSE,sonnet,NEU
+33,Claudia López,Claudia López,Claudia López denunció a Petro por afectar su candidatura y promover campaña de Iván Cepeda,NEU,FALSE,haiku,NEU
+34,Abelardo de la Espriella,Abelardo de La Espriella,Este es el historial del señalado falso escolta que fue retenido en acto político de Abelardo de La Espriella: tiene fotos con dirigentes paisas,NEU,TRUE,sonnet,NEU
+34,Abelardo de la Espriella,Abelardo de La Espriella,Este es el historial del señalado falso escolta que fue retenido en acto político de Abelardo de La Espriella: tiene fotos con dirigentes paisas,NEU,TRUE,haiku,NEG
+38,Gregorio Eljach,Gregorio Eljach,Gregorio Eljach pide acatar los resultados de las elecciones tras la segunda vuelta presidencial,NEU,FALSE,sonnet,NEU
+38,Gregorio Eljach,Gregorio Eljach,Gregorio Eljach pide acatar los resultados de las elecciones tras la segunda vuelta presidencial,NEU,FALSE,haiku,NEU
+39,Paloma Valencia,Paloma Valencia,"Un evento de la campaña de Paloma Valencia en Cúcuta habría sido financiado por Wilmer Carrillo, condenado por corrupción",NEG,FALSE,sonnet,NEG
+39,Paloma Valencia,Paloma Valencia,"Un evento de la campaña de Paloma Valencia en Cúcuta habría sido financiado por Wilmer Carrillo, condenado por corrupción",NEG,FALSE,haiku,NEG
+40,Gustavo Petro,PETRO,COMISIÓN DE ACUSACIONES DE LA CÁMARA DE REPRESENTANTES INICIA INDAGACIÓN FORMAL CONTRA PRESIDENTE GUSTAVO PETRO POR PRESUNTA INTERVENCIÓN EN POLÍTICA.,NEG,FALSE,sonnet,NEG
+40,Gustavo Petro,PETRO,COMISIÓN DE ACUSACIONES DE LA CÁMARA DE REPRESENTANTES INICIA INDAGACIÓN FORMAL CONTRA PRESIDENTE GUSTAVO PETRO POR PRESUNTA INTERVENCIÓN EN POLÍTICA.,NEG,FALSE,haiku,NEG
+41,Miguel Uribe Londoño,Miguel Uribe Londoño,La conexión entre Miguel Uribe Londoño y Abelardo de la Espriella que se conoce a ocho días de elecciones,NEG,FALSE,sonnet,NEU
+41,Miguel Uribe Londoño,Miguel Uribe Londoño,La conexión entre Miguel Uribe Londoño y Abelardo de la Espriella que se conoce a ocho días de elecciones,NEG,FALSE,haiku,NEU
+42,Miguel Uribe Turbay,Miguel Uribe,Revelan audio inédito de Miguel Uribe antes del asesinato: habla del proceso del Centro Democrático,NEU,FALSE,sonnet,NEU
+42,Miguel Uribe Turbay,Miguel Uribe,Revelan audio inédito de Miguel Uribe antes del asesinato: habla del proceso del Centro Democrático,NEU,FALSE,haiku,NEU
+43,Carlos Caicedo,Carlos Caicedo,El candidato presidencial Carlos Caicedo se bajó de su aspiración para apoyar a Iván Cepeda – Publimetro Colombia,NEU,FALSE,sonnet,NEU
+43,Carlos Caicedo,Carlos Caicedo,El candidato presidencial Carlos Caicedo se bajó de su aspiración para apoyar a Iván Cepeda – Publimetro Colombia,NEU,FALSE,haiku,NEU
+44,Iván Cepeda,Iván Cepeda,“¿Iván Cepeda se ve así de mal que piensa que por culpa de la camiseta de la Selección Colombia le están ganando?”,NEG,FALSE,sonnet,NEG
+44,Iván Cepeda,Iván Cepeda,“¿Iván Cepeda se ve así de mal que piensa que por culpa de la camiseta de la Selección Colombia le están ganando?”,NEG,FALSE,haiku,NEG
+45,Laura Sarabia,Laura Sarabia,Presidente Gustavo Petro calificó de 'castigo' el nombramiento de Laura Sarabia como embajadora en Reino Unido,NEG,FALSE,sonnet,NEU
+45,Laura Sarabia,Laura Sarabia,Presidente Gustavo Petro calificó de 'castigo' el nombramiento de Laura Sarabia como embajadora en Reino Unido,NEG,FALSE,haiku,NEG
+46,Carlos Caicedo,Carlos Caicedo,¿Qué pasará con los votos de Luis Gilberto Murillo y Carlos Caicedo en las elecciones presidenciales?,NEU,FALSE,sonnet,NEU
+46,Carlos Caicedo,Carlos Caicedo,¿Qué pasará con los votos de Luis Gilberto Murillo y Carlos Caicedo en las elecciones presidenciales?,NEU,FALSE,haiku,NEU
+47,Daniel Quintero,Daniel Quintero,"""Su nombre para Antioquia es sinónimo de corrupción"": Rifirrafe entre Carlos Carrillo y Daniel Quintero por los votos de la izquierda – Publimetro Colombia",NEG,TRUE,sonnet,NEG
+47,Daniel Quintero,Daniel Quintero,"""Su nombre para Antioquia es sinónimo de corrupción"": Rifirrafe entre Carlos Carrillo y Daniel Quintero por los votos de la izquierda – Publimetro Colombia",NEG,TRUE,haiku,NEG
+48,Roy Barreras,Roy Barreras,Roy Barreras pide unidad de candidatos contra el secuestro,NEU,FALSE,sonnet,NEU
+48,Roy Barreras,Roy Barreras,Roy Barreras pide unidad de candidatos contra el secuestro,NEU,FALSE,haiku,NEU
+49,Rodrigo Lara,Rodrigo Lara,Rodrigo Lara será el ministro de Interior del Gobierno de Abelardo de la Espriella,NEU,FALSE,sonnet,NEU
+49,Rodrigo Lara,Rodrigo Lara,Rodrigo Lara será el ministro de Interior del Gobierno de Abelardo de la Espriella,NEU,FALSE,haiku,NEU
+50,Carlos Carrillo,Carlos Carrillo,Fuerte debate entre Carlos Carrillo y Rodrigo Lara: cruce de acusaciones a Abelardo y Cepeda,NEU,TRUE,sonnet,NEU
+50,Carlos Carrillo,Carlos Carrillo,Fuerte debate entre Carlos Carrillo y Rodrigo Lara: cruce de acusaciones a Abelardo y Cepeda,NEU,TRUE,haiku,NEU
+51,Carlos Carrillo,Carlos Carrillo,“Sienten asco por el país”: El polémico video de la esposa de De la Espriella que desató la furia de Carlos Carrillo,NEU,FALSE,sonnet,NEU
+51,Carlos Carrillo,Carlos Carrillo,“Sienten asco por el país”: El polémico video de la esposa de De la Espriella que desató la furia de Carlos Carrillo,NEU,FALSE,haiku,NEU
+52,Gloria Arizabaleta,Arizabaleta,Petro niega suspensión y denuncia extorsión de Arizabaleta – Publimetro Colombia,NEG,FALSE,sonnet,NEG
+52,Gloria Arizabaleta,Arizabaleta,Petro niega suspensión y denuncia extorsión de Arizabaleta – Publimetro Colombia,NEG,FALSE,haiku,NEG
+53,Iván Cepeda,Cepeda,Sector de los verdes pidió impugnar decisión de apoyo a Cepeda y presentó recurso ante CNE,NEG,FALSE,sonnet,NEU
+53,Iván Cepeda,Cepeda,Sector de los verdes pidió impugnar decisión de apoyo a Cepeda y presentó recurso ante CNE,NEG,FALSE,haiku,NEG
+54,Claudia López,Claudia López,"Leonardo Huerta, fórmula de Claudia López, hizo un llamado a una jornada democrática en paz",NEU,FALSE,sonnet,NEU
+54,Claudia López,Claudia López,"Leonardo Huerta, fórmula de Claudia López, hizo un llamado a una jornada democrática en paz",NEU,FALSE,haiku,NEU
+55,Roy Barreras,Roy Barreras,Esta imagen de Gloria Arizabaleta con Petro y Roy Barreras es un montaje,NEU,FALSE,sonnet,NEU
+55,Roy Barreras,Roy Barreras,Esta imagen de Gloria Arizabaleta con Petro y Roy Barreras es un montaje,NEU,FALSE,haiku,NEG
+56,Abelardo de la Espriella,De la Espriella,"Congresistas del Cesar responden a De la Espriella: ""No es demócrata atacar al que piensa diferente""",NEG,FALSE,sonnet,NEG
+56,Abelardo de la Espriella,De la Espriella,"Congresistas del Cesar responden a De la Espriella: ""No es demócrata atacar al que piensa diferente""",NEG,FALSE,haiku,NEG
+57,Roy Barreras,Roy Barreras,“Hay mutuas preocupaciones”: Roy Barreras habló de rumores sobre adhesión a Cepeda,NEU,FALSE,sonnet,NEU
+57,Roy Barreras,Roy Barreras,“Hay mutuas preocupaciones”: Roy Barreras habló de rumores sobre adhesión a Cepeda,NEU,FALSE,haiku,NEU
+59,Sergio Fajardo,Sergio Fajardo,Sergio Fajardo y Juan Daniel Oviedo: la historia no contada de una carta y una invitación previa que rechazó el político paisa,NEU,FALSE,sonnet,NEU
+59,Sergio Fajardo,Sergio Fajardo,Sergio Fajardo y Juan Daniel Oviedo: la historia no contada de una carta y una invitación previa que rechazó el político paisa,NEU,FALSE,haiku,NEU
+60,Ricardo Roa,Ricardo Roa,"Fiscalía llamó a juicio al presidente de Ecopetrol, Ricardo Roa",NEG,FALSE,sonnet,NEG
+60,Ricardo Roa,Ricardo Roa,"Fiscalía llamó a juicio al presidente de Ecopetrol, Ricardo Roa",NEG,FALSE,haiku,NEG
+63,Álvaro Uribe,Uribe,Petro aconsejó a Uribe acudir a la JEP tras lío por El Aro y La Granja – Publimetro Colombia,NEU,FALSE,sonnet,NEG
+63,Álvaro Uribe,Uribe,Petro aconsejó a Uribe acudir a la JEP tras lío por El Aro y La Granja – Publimetro Colombia,NEU,FALSE,haiku,NEG
+64,Ricardo Roa,Ricardo Roa,¿Ricardo Roa vuelve a la presidencia de Ecopetrol? Junta Directiva tomó decisión,NEU,FALSE,sonnet,NEU
+64,Ricardo Roa,Ricardo Roa,¿Ricardo Roa vuelve a la presidencia de Ecopetrol? Junta Directiva tomó decisión,NEU,FALSE,haiku,NEU
+65,Armando Benedetti,Benedetti,Consejo de Estado pidió investigar señalamientos de Benedetti contra magistrada Lombana: esto se sabe,NEU,FALSE,sonnet,NEG
+65,Armando Benedetti,Benedetti,Consejo de Estado pidió investigar señalamientos de Benedetti contra magistrada Lombana: esto se sabe,NEU,FALSE,haiku,NEG
+66,Iván Duque,Iván Duque,"¿Si Abelardo de la Espriella llega a la Presidencia, despertaría un estallido social peor que el de Iván Duque?",NEU,FALSE,sonnet,NEG
+66,Iván Duque,Iván Duque,"¿Si Abelardo de la Espriella llega a la Presidencia, despertaría un estallido social peor que el de Iván Duque?",NEU,FALSE,haiku,NEG
+67,Paloma Valencia,Paloma Valencia,Paloma Valencia aseguró haber hablado con el presidente de Ecuador sobre la guerra arancelaria y la violencia en la frontera,NEU,TRUE,sonnet,NEU
+67,Paloma Valencia,Paloma Valencia,Paloma Valencia aseguró haber hablado con el presidente de Ecuador sobre la guerra arancelaria y la violencia en la frontera,NEU,TRUE,haiku,NEU
+68,Daniel Quintero,Daniel Quintero,Choque en el Gobierno Petro: Carlos Carrillo y funcionario de Presidencia se enfrentan por Daniel Quintero,NEU,FALSE,sonnet,NEG
+68,Daniel Quintero,Daniel Quintero,Choque en el Gobierno Petro: Carlos Carrillo y funcionario de Presidencia se enfrentan por Daniel Quintero,NEU,FALSE,haiku,NEU
+69,Gustavo Petro,Gustavo Petro,Experto responde a denuncia de Gustavo Petro sobre fraude electoral en Colombia,NEU,FALSE,sonnet,NEU
+69,Gustavo Petro,Gustavo Petro,Experto responde a denuncia de Gustavo Petro sobre fraude electoral en Colombia,NEU,FALSE,haiku,NEU
+70,Luis Gilberto Murillo,Luis Gilberto Murillo,Luis Gilberto Murillo renunciaría a su candidatura presidencial y apoyaría a Iván Cepeda,NEU,FALSE,sonnet,NEU
+70,Luis Gilberto Murillo,Luis Gilberto Murillo,Luis Gilberto Murillo renunciaría a su candidatura presidencial y apoyaría a Iván Cepeda,NEU,FALSE,haiku,NEU
+71,Paloma Valencia,Paloma,"""La gente de Paloma tiene alas y no se va para ninguna parte"": Paloma Valencia ante eventual segunda vuelta entre Iván Cepeda y Abelardo de la Espriella",NEU,FALSE,sonnet,NEU
+71,Paloma Valencia,Paloma,"""La gente de Paloma tiene alas y no se va para ninguna parte"": Paloma Valencia ante eventual segunda vuelta entre Iván Cepeda y Abelardo de la Espriella",NEU,FALSE,haiku,NEU
+72,Gustavo Bolívar,Gustavo Bolívar,“Necesitamos un millón de votos por semana”: Gustavo Bolívar sobre estrategia contra De La Espriella,NEU,FALSE,sonnet,NEU
+72,Gustavo Bolívar,Gustavo Bolívar,“Necesitamos un millón de votos por semana”: Gustavo Bolívar sobre estrategia contra De La Espriella,NEU,FALSE,haiku,NEU
+75,Gloria Arizabaleta,Gloria Arizabaleta,Cámara oficializa suspensión de Gloria Arizabaleta por parte de la Procuraduría: nadie ocupará su curul hasta el fin de la legislatura,NEG,FALSE,sonnet,NEG
+75,Gloria Arizabaleta,Gloria Arizabaleta,Cámara oficializa suspensión de Gloria Arizabaleta por parte de la Procuraduría: nadie ocupará su curul hasta el fin de la legislatura,NEG,FALSE,haiku,NEG
+76,Hernán Penagos,Hernán Penagos,"El registrador Hernán Penagos puso hora para conocer los resultados definitivos de las elecciones, el domingo 31 de mayo",NEU,FALSE,sonnet,NEU
+76,Hernán Penagos,Hernán Penagos,"El registrador Hernán Penagos puso hora para conocer los resultados definitivos de las elecciones, el domingo 31 de mayo",NEU,FALSE,haiku,NEU
+77,Iván Cepeda,Iván Cepeda,"Abelardo De La Espriella e Iván Cepeda son lo mismo: “Circos”, dice Paloma Valencia",NEG,FALSE,sonnet,NEG
+77,Iván Cepeda,Iván Cepeda,"Abelardo De La Espriella e Iván Cepeda son lo mismo: “Circos”, dice Paloma Valencia",NEG,FALSE,haiku,NEG
+80,Rodrigo Lara,Rodrigo Lara,"El huilense Rodrigo Lara, nuevo mininterior: ""Total compromiso con el mandato popular""",POS,FALSE,sonnet,NEU
+80,Rodrigo Lara,Rodrigo Lara,"El huilense Rodrigo Lara, nuevo mininterior: ""Total compromiso con el mandato popular""",POS,FALSE,haiku,NEU
+81,Gustavo Bolívar,Gustavo Bolívar,¿Cepeda le puede ganar a Abelardo en segunda vuelta? Habla Gustavo Bolívar,NEU,FALSE,sonnet,NEU
+81,Gustavo Bolívar,Gustavo Bolívar,¿Cepeda le puede ganar a Abelardo en segunda vuelta? Habla Gustavo Bolívar,NEU,FALSE,haiku,NEU
+82,Miguel Uribe Turbay,Miguel Uribe,"Por otro homicidio en Medellín, condenaron al coordinador del atentado a Miguel Uribe",NEU,FALSE,sonnet,NEU
+82,Miguel Uribe Turbay,Miguel Uribe,"Por otro homicidio en Medellín, condenaron al coordinador del atentado a Miguel Uribe",NEU,FALSE,haiku,NEU
+83,Miguel Uribe Turbay,Miguel Uribe,Un año del atentado contra Miguel Uribe: el magnicidio que cambió la política en Colombia,NEU,FALSE,sonnet,NEU
+83,Miguel Uribe Turbay,Miguel Uribe,Un año del atentado contra Miguel Uribe: el magnicidio que cambió la política en Colombia,NEU,FALSE,haiku,NEU
+84,Mauricio Lizcano,Lizcano,"Así fueron los cierres de campaña de Lizcano, Cepeda y Fajardo; plazas llenas y mensajes clave",POS,FALSE,sonnet,NEU
+84,Mauricio Lizcano,Lizcano,"Así fueron los cierres de campaña de Lizcano, Cepeda y Fajardo; plazas llenas y mensajes clave",POS,FALSE,haiku,NEU
+85,Aida Quilcué,Aida Quilcué,"Petro reaccionó a la decisión de WestCol de rechazar invitación que le hizo Aida Quilcué: ""El árbol sin raíz se cae""",NEU,FALSE,sonnet,NEU
+85,Aida Quilcué,Aida Quilcué,"Petro reaccionó a la decisión de WestCol de rechazar invitación que le hizo Aida Quilcué: ""El árbol sin raíz se cae""",NEU,FALSE,haiku,NEU
+87,Hernán Penagos,Hernán Penagos,El registrador Hernán Penagos destacó el simulacro de preconteo y el inicio de distribución del material electoral.,NEU,FALSE,sonnet,NEU
+87,Hernán Penagos,Hernán Penagos,El registrador Hernán Penagos destacó el simulacro de preconteo y el inicio de distribución del material electoral.,NEU,FALSE,haiku,POS
+88,Aida Quilcué,Aida Quilcué,"Tras polémicas declaraciones, Aida Quilcué rompe el silencio",NEU,FALSE,sonnet,NEG
+88,Aida Quilcué,Aida Quilcué,"Tras polémicas declaraciones, Aida Quilcué rompe el silencio",NEU,FALSE,haiku,NEG
+89,Laura Sarabia,Laura Sarabia,"""La alejaron del poder"": Gustavo Petro pone en duda actuaciones de Laura Sarabia, la relaciona con un nombramiento y habla de su permanencia en Reino Unido",NEG,FALSE,sonnet,NEG
+89,Laura Sarabia,Laura Sarabia,"""La alejaron del poder"": Gustavo Petro pone en duda actuaciones de Laura Sarabia, la relaciona con un nombramiento y habla de su permanencia en Reino Unido",NEG,FALSE,haiku,NEG
+90,Gregorio Eljach,Gregorio Eljach,"""Al mundo entero le decimos que la democracia colombiana se ha fortalecido"": procurador Gregorio Eljach",NEU,FALSE,sonnet,NEU
+90,Gregorio Eljach,Gregorio Eljach,"""Al mundo entero le decimos que la democracia colombiana se ha fortalecido"": procurador Gregorio Eljach",NEU,FALSE,haiku,NEU
+91,Mauricio Lizcano,Mauricio Lizcano,Propuestas de Mauricio Lizcano: este es su plan de gobierno,NEU,FALSE,sonnet,NEU
+91,Mauricio Lizcano,Mauricio Lizcano,Propuestas de Mauricio Lizcano: este es su plan de gobierno,NEU,FALSE,haiku,NEU
+93,Gustavo Petro,Gustavo Petro,Así fue el saludo de Gustavo Petro con James Rodríguez y Luis Díaz en la despedida de la Selección Colombia,NEU,FALSE,sonnet,NEU
+93,Gustavo Petro,Gustavo Petro,Así fue el saludo de Gustavo Petro con James Rodríguez y Luis Díaz en la despedida de la Selección Colombia,NEU,FALSE,haiku,NEU
+94,José Manuel Restrepo,José Manuel Restrepo Abondano,"José Manuel Restrepo Abondano, el académico que llegó a la Vicepresidencia de Colombia",POS,FALSE,sonnet,NEU
+94,José Manuel Restrepo,José Manuel Restrepo Abondano,"José Manuel Restrepo Abondano, el académico que llegó a la Vicepresidencia de Colombia",POS,FALSE,haiku,NEU
+97,Sergio Fajardo,Sergio Fajardo,Sergio Fajardo dijo quién gana entre Paloma Valencia y Abelardo de la Espriella,NEU,FALSE,sonnet,NEU
+97,Sergio Fajardo,Sergio Fajardo,Sergio Fajardo dijo quién gana entre Paloma Valencia y Abelardo de la Espriella,NEU,FALSE,haiku,NEU
+98,Iván Cepeda,Cepeda,Cepeda acabará con el Petrismo,NEU,FALSE,sonnet,NEG
+98,Iván Cepeda,Cepeda,Cepeda acabará con el Petrismo,NEU,FALSE,haiku,NEU
+99,Hernán Penagos,Penagos,Consejo de Estado admite tutela del registrador Penagos contra el expresidente Petro,NEU,FALSE,sonnet,POS
+99,Hernán Penagos,Penagos,Consejo de Estado admite tutela del registrador Penagos contra el expresidente Petro,NEU,FALSE,haiku,NEU
+100,Daniel Quintero,Daniel Quintero,"Pacientes del Hospital La María de Medellín “son tirados a la calle como basura”, denuncia Daniel Quintero",NEU,FALSE,sonnet,NEU
+100,Daniel Quintero,Daniel Quintero,"Pacientes del Hospital La María de Medellín “son tirados a la calle como basura”, denuncia Daniel Quintero",NEU,FALSE,haiku,NEU
+101,Rodrigo Lara,Rodrigo Lara,Rodrigo Lara será el ministro del Interior de Abelardo De La Espriella,NEU,FALSE,sonnet,POS
+101,Rodrigo Lara,Rodrigo Lara,Rodrigo Lara será el ministro del Interior de Abelardo De La Espriella,NEU,FALSE,haiku,NEU
+102,Álvaro Uribe,Uribe,"Uribe denuncia que fiscal que lo llamó a indagatoria ejerce ""clara presión política""; ""no recibió una sola declaración mía""",NEU,FALSE,sonnet,NEU
+102,Álvaro Uribe,Uribe,"Uribe denuncia que fiscal que lo llamó a indagatoria ejerce ""clara presión política""; ""no recibió una sola declaración mía""",NEU,FALSE,haiku,NEG
+103,Santiago Botero,Santiago Botero,Más de 3.000 personas acompañaron el cierre de campaña de Santiago Botero y Carlos Fernando Cuevas en Cali,POS,FALSE,sonnet,POS
+103,Santiago Botero,Santiago Botero,Más de 3.000 personas acompañaron el cierre de campaña de Santiago Botero y Carlos Fernando Cuevas en Cali,POS,FALSE,haiku,POS
+105,José Manuel Restrepo,José Manuel Restrepo,José Manuel Restrepo habla de polémica entre Abelardo De la Espriella y periodistas,NEU,FALSE,sonnet,NEU
+105,José Manuel Restrepo,José Manuel Restrepo,José Manuel Restrepo habla de polémica entre Abelardo De la Espriella y periodistas,NEU,FALSE,haiku,NEU
+106,Armando Benedetti,Armando Benedetti,"Armando Benedetti tras encuentro poselectoral: ""Comprendo mucho mejor lo que está sucediendo""",POS,FALSE,sonnet,NEU
+106,Armando Benedetti,Armando Benedetti,"Armando Benedetti tras encuentro poselectoral: ""Comprendo mucho mejor lo que está sucediendo""",POS,FALSE,haiku,NEU
+107,Álvaro Uribe,Uribe,Jessy Uribe y Christian Nodal en 'Yo me llamo' en Bulevar Niza,NEU,FALSE,sonnet,NEU
+107,Álvaro Uribe,Uribe,Jessy Uribe y Christian Nodal en 'Yo me llamo' en Bulevar Niza,NEU,FALSE,haiku,NEU
+108,Laura Sarabia,Laura Sarabia,Luis Carlos Reyes se suma a la controversia que rodea a Laura Sarabia – Publimetro Colombia,NEG,FALSE,sonnet,NEG
+108,Laura Sarabia,Laura Sarabia,Luis Carlos Reyes se suma a la controversia que rodea a Laura Sarabia – Publimetro Colombia,NEG,FALSE,haiku,NEG
+109,Miguel Uribe Londoño,Miguel Uribe Londoño,Miguel Uribe Londoño se fue contra Paloma Valencia y Álvaro Uribe: “Usaron a María Claudia Tarazona”,NEU,FALSE,sonnet,NEU
+109,Miguel Uribe Londoño,Miguel Uribe Londoño,Miguel Uribe Londoño se fue contra Paloma Valencia y Álvaro Uribe: “Usaron a María Claudia Tarazona”,NEU,FALSE,haiku,NEU
+110,Iván Duque,Iván Duque,"Gustavo Petro, Iván Duque, Juan Manuel Santos y los otros ganadores de la segunda vuelta en Colombia en los últimos años",NEU,FALSE,sonnet,NEU
+110,Iván Duque,Iván Duque,"Gustavo Petro, Iván Duque, Juan Manuel Santos y los otros ganadores de la segunda vuelta en Colombia en los últimos años",NEU,FALSE,haiku,POS
+111,Germán Vargas Lleras,Germán Vargas Lleras,El país despide con honores hoy a Germán Vargas Lleras,POS,FALSE,sonnet,POS
+111,Germán Vargas Lleras,Germán Vargas Lleras,El país despide con honores hoy a Germán Vargas Lleras,POS,FALSE,haiku,POS
+112,Juan Daniel Oviedo,Oviedo,"¿Cepeda buscó a Oviedo para ""tomarse un café"" de cara a la segunda vuelta presidencial?",NEU,FALSE,sonnet,NEU
+112,Juan Daniel Oviedo,Oviedo,"¿Cepeda buscó a Oviedo para ""tomarse un café"" de cara a la segunda vuelta presidencial?",NEU,FALSE,haiku,NEU
+114,Mauricio Lizcano,Mauricio Lizcano,Mauricio Lizcano no apoyará ni a Cepeda ni a De la Espriella: anuncia veeduría ciudadana,NEU,FALSE,sonnet,NEU
+114,Mauricio Lizcano,Mauricio Lizcano,Mauricio Lizcano no apoyará ni a Cepeda ni a De la Espriella: anuncia veeduría ciudadana,NEU,FALSE,haiku,NEU
+115,Luis Gilberto Murillo,Luis Gilberto Murillo,"Mientras Petro cuestiona los resultados electorales, Luis Gilberto Murillo marca distancia de su postura",NEU,FALSE,sonnet,NEU
+115,Luis Gilberto Murillo,Luis Gilberto Murillo,"Mientras Petro cuestiona los resultados electorales, Luis Gilberto Murillo marca distancia de su postura",NEU,FALSE,haiku,NEU
+116,Aida Quilcué,Quilcué,"María Fernanda Cabal le tiró con toda a Aída Quilcué por supuesto video sobre resultados electorales, “Se le abona”",NEG,FALSE,sonnet,NEG
+116,Aida Quilcué,Quilcué,"María Fernanda Cabal le tiró con toda a Aída Quilcué por supuesto video sobre resultados electorales, “Se le abona”",NEG,FALSE,haiku,NEG
+118,Iván Cepeda,Iván Cepeda,Iván Cepeda insiste en debate presidencial y denuncia presunta compra de votos en campaña rival,POS,FALSE,sonnet,NEU
+118,Iván Cepeda,Iván Cepeda,Iván Cepeda insiste en debate presidencial y denuncia presunta compra de votos en campaña rival,POS,FALSE,haiku,NEU
+119,Sergio Fajardo,Fajardo,"Café de Paloma y Fajardo: Mañanas Blu, lunes 25 de mayo 2026",NEU,FALSE,sonnet,NEU
+119,Sergio Fajardo,Fajardo,"Café de Paloma y Fajardo: Mañanas Blu, lunes 25 de mayo 2026",NEU,FALSE,haiku,NEU
+120,Iván Cepeda,Iván Cepeda,Iván Cepeda pidió que le prohibieran a Abelardo de la Espriella el uso de la camiseta de la Selección pero horas después la recibe y la usa,NEU,FALSE,sonnet,NEG
+120,Iván Cepeda,Iván Cepeda,Iván Cepeda pidió que le prohibieran a Abelardo de la Espriella el uso de la camiseta de la Selección pero horas después la recibe y la usa,NEU,FALSE,haiku,NEG
+122,Gregorio Eljach,Gregorio Eljach,"Procurador Gregorio Eljach pidió al presidente Petro ""crear un clima de tranquilidad"" de cara a las elecciones presidenciales",NEU,FALSE,sonnet,NEU
+122,Gregorio Eljach,Gregorio Eljach,"Procurador Gregorio Eljach pidió al presidente Petro ""crear un clima de tranquilidad"" de cara a las elecciones presidenciales",NEU,FALSE,haiku,NEU
+123,Ricardo Roa,Ricardo Roa,Junta Directiva de Ecopetrol se volverá a reunir hoy para evaluar salida de Ricardo Roa,NEU,FALSE,sonnet,NEG
+123,Ricardo Roa,Ricardo Roa,Junta Directiva de Ecopetrol se volverá a reunir hoy para evaluar salida de Ricardo Roa,NEU,FALSE,haiku,NEG
+125,María Fernanda Cabal,María Fernanda Cabal,"""Tengo hasta a los mamertos enamorados"": María Fernanda Cabal habla sobre la campaña",NEU,FALSE,sonnet,NEU
+125,María Fernanda Cabal,María Fernanda Cabal,"""Tengo hasta a los mamertos enamorados"": María Fernanda Cabal habla sobre la campaña",NEU,FALSE,haiku,NEU
+126,Iván Duque,Iván Duque,Iván Duque recordó a Vargas Lleras como rival exigente,NEU,FALSE,sonnet,NEU
+126,Iván Duque,Iván Duque,Iván Duque recordó a Vargas Lleras como rival exigente,NEU,FALSE,haiku,NEU
+127,María Fernanda Cabal,Cabal,¿Cabal creará su partido político? Recap,NEU,FALSE,sonnet,NEU
+127,María Fernanda Cabal,Cabal,¿Cabal creará su partido político? Recap,NEU,FALSE,haiku,NEU
+130,Abelardo de la Espriella,Abelardo de La Espriella,"Elecciones presidenciales 2026: Va finalizando el preconteo en RIVERA, HUILA Con el 99 por ciento de las mesas escrutadas, Abelardo de La Espriella e Iván Cepeda van a segunda vuelta",NEU,FALSE,sonnet,POS
+130,Abelardo de la Espriella,Abelardo de La Espriella,"Elecciones presidenciales 2026: Va finalizando el preconteo en RIVERA, HUILA Con el 99 por ciento de las mesas escrutadas, Abelardo de La Espriella e Iván Cepeda van a segunda vuelta",NEU,FALSE,haiku,NEU

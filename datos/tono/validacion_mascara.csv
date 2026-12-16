@@ -1,0 +1,101 @@
+par,actor,titulo_oculto,humano,dudoso,con_nombres,apoyo_2v,sin_nombres
+1,Gustavo Bolívar,"[ACTOR] hizo revelación sobre [OTRO] y dudó antes de decirla en vivo: ""No sé si lo puedo contar""",NEU,FALSE,NEU,Cepeda,NEU
+2,Abelardo de la Espriella,"Hijos de Jair Bolsonaro, expresidente de Brasil, respaldan a [ACTOR]",POS,FALSE,POS,De la Espriella,POS
+3,Juan Daniel Oviedo,"[OTRO] y [ACTOR] se reunieron para hablar ""sobre muchos temas""",NEU,FALSE,NEU,Ninguno,NEU
+4,Luis Gilberto Murillo,Oficial: [ACTOR] retira su candidatura y respalda a [OTRO],NEU,FALSE,NEU,Cepeda,NEU
+6,Germán Vargas Lleras,Muerte de [ACTOR]: [OTRO] reaccionó a fallecimiento,NEU,FALSE,NEU,De la Espriella,NEU
+7,Santiago Botero,Operativo contra [ACTOR] en Cartagena por violencia intrafamiliar; ya no estaba en el lugar,NEG,FALSE,NEG,Cepeda,NEG
+8,Carlos Caicedo,"Fiscalía pide condena contra el exalcalde de Santa Marta y candidato presidencial, [ACTOR] por desfalco a la salud",NEG,FALSE,NEG,Cepeda,NEG
+9,Paloma Valencia,"María José Pizarro le saca en cara a [ACTOR] el consulado de su hermano Pedro Agustín, mientras la candidata habla de ""embajadas de pasarela""",NEG,FALSE,NEG,De la Espriella,NEG
+10,Germán Vargas Lleras,El país reacciona a la muerte del exvicepresidente [ACTOR],NEU,FALSE,NEU,De la Espriella,NEU
+12,María Fernanda Cabal,La primera decisión que tomaría [ACTOR] si llegara al nuevo Gobierno de [OTRO],NEU,FALSE,NEU,De la Espriella,NEU
+13,Santiago Botero,Esposa de [ACTOR] habló del presunto caso de violencia intrafamiliar,NEU,TRUE,NEG,Cepeda,NEG
+14,Claudia López,[ACTOR] no apoyará a [OTRO] y evalúa propuestas de [OTRO],NEU,FALSE,NEU,Cepeda,NEU
+16,Carlos Carrillo,“Nombramiento de [OTRO] fue un tiro al pie”: [ACTOR] sobre campaña de [OTRO],NEU,FALSE,NEU,Institucional,NEU
+18,Miguel Uribe Londoño,"[ACTOR], padre de [OTRO], anuncia su respaldo a [OTRO] para la segunda vuelta ante [OTRO]",NEU,FALSE,NEU,De la Espriella,NEU
+19,José Manuel Restrepo,"[ACTOR] sostiene primera reunión tras elecciones con el BID: ""Así comenzamos a construir la patria milagro""",NEU,FALSE,NEU,De la Espriella,NEU
+20,Gloria Arizabaleta,Procuraduría suspende de su cargo a la representante [ACTOR],NEG,FALSE,NEG,Sin definir,NEG
+22,Armando Benedetti,"[ACTOR] arremete contra Gianni Infantino, presidente de la FIFA",NEU,FALSE,NEU,Institucional,NEU
+23,Juan Daniel Oviedo,"[OTRO] y [ACTOR] invitan a [OTRO] y [OTRO] a un debate televisado para ""contrastar ideas""",NEU,FALSE,NEU,Ninguno,NEU
+26,Gustavo Petro,"Corte avala parcialmente emergencia económica de [ACTOR], pero le quita facultades clave en tierras y energía",NEG,FALSE,NEG,Cepeda,NEU
+27,Iván Cepeda,[ACTOR] reaccionó al asesinato de Mateo Pérez y lanzó advertencia,NEU,FALSE,NEU,Cepeda,NEU
+29,Abelardo de la Espriella,Delcy Rodríguez felicita a [ACTOR] y espera tener una relación bilateral de respeto,POS,FALSE,POS,De la Espriella,POS
+30,Abelardo de la Espriella,"Expresidente [OTRO] saluda triunfo del presidente electo de Colombia, [ACTOR]",POS,FALSE,POS,De la Espriella,POS
+32,Abelardo de la Espriella,"Tras victoria de [ACTOR], uribismo buscará armar coalición en el Congreso",POS,TRUE,POS,De la Espriella,POS
+33,Claudia López,[ACTOR] denunció a [OTRO] por afectar su candidatura y promover campaña de [OTRO],NEU,FALSE,NEU,Cepeda,NEU
+34,Abelardo de la Espriella,Este es el historial del señalado falso escolta que fue retenido en acto político de [ACTOR]: tiene fotos con dirigentes paisas,NEU,TRUE,NEU,De la Espriella,NEU
+38,Gregorio Eljach,[ACTOR] pide acatar los resultados de las elecciones tras la segunda vuelta presidencial,NEU,FALSE,NEU,Institucional,NEU
+39,Paloma Valencia,"Un evento de la campaña de [ACTOR] en Cúcuta habría sido financiado por Wilmer Carrillo, condenado por corrupción",NEG,FALSE,NEG,De la Espriella,NEG
+40,Gustavo Petro,COMISIÓN DE ACUSACIONES DE LA CÁMARA DE REPRESENTANTES INICIA INDAGACIÓN FORMAL CONTRA PRESIDENTE GUSTAVO [ACTOR] POR PRESUNTA INTERVENCIÓN EN POLÍTICA.,NEG,FALSE,NEG,Cepeda,NEG
+41,Miguel Uribe Londoño,La conexión entre [ACTOR] y [OTRO] que se conoce a ocho días de elecciones,NEG,FALSE,NEU,De la Espriella,NEU
+42,Miguel Uribe Turbay,Revelan audio inédito de [ACTOR] antes del asesinato: habla del proceso del Centro Democrático,NEU,FALSE,NEU,No aplica,NEU
+43,Carlos Caicedo,El candidato presidencial [ACTOR] se bajó de su aspiración para apoyar a [OTRO] – Publimetro Colombia,NEU,FALSE,NEU,Cepeda,NEU
+44,Iván Cepeda,“¿[ACTOR] se ve así de mal que piensa que por culpa de la camiseta de la Selección Colombia le están ganando?”,NEG,FALSE,NEG,Cepeda,NEG
+45,Laura Sarabia,Presidente [OTRO] calificó de 'castigo' el nombramiento de [ACTOR] como embajadora en Reino Unido,NEG,FALSE,NEU,Institucional,NEG
+46,Carlos Caicedo,¿Qué pasará con los votos de [OTRO] y [ACTOR] en las elecciones presidenciales?,NEU,FALSE,NEU,Cepeda,NEU
+47,Daniel Quintero,"""Su nombre para Antioquia es sinónimo de corrupción"": Rifirrafe entre [OTRO] y [ACTOR] por los votos de la izquierda – Publimetro Colombia",NEG,TRUE,NEG,Cepeda,NEG
+48,Roy Barreras,[ACTOR] pide unidad de candidatos contra el secuestro,NEU,FALSE,NEU,Cepeda,NEU
+49,Rodrigo Lara,[ACTOR] será el ministro de Interior del Gobierno de [OTRO],NEU,FALSE,NEU,De la Espriella,NEU
+50,Carlos Carrillo,Fuerte debate entre [ACTOR] y [OTRO]: cruce de acusaciones a [OTRO] y [OTRO],NEU,TRUE,NEU,Institucional,NEU
+51,Carlos Carrillo,“Sienten asco por el país”: El polémico video de la esposa de [OTRO] que desató la furia de [ACTOR],NEU,FALSE,NEU,Institucional,NEU
+52,Gloria Arizabaleta,[OTRO] niega suspensión y denuncia extorsión de [ACTOR] – Publimetro Colombia,NEG,FALSE,NEG,Sin definir,NEG
+53,Iván Cepeda,Sector de los verdes pidió impugnar decisión de apoyo a [ACTOR] y presentó recurso ante CNE,NEG,FALSE,NEU,Cepeda,NEU
+54,Claudia López,"Leonardo Huerta, fórmula de [ACTOR], hizo un llamado a una jornada democrática en paz",NEU,FALSE,NEU,Cepeda,NEU
+55,Roy Barreras,Esta imagen de [OTRO] con [OTRO] y [ACTOR] es un montaje,NEU,FALSE,NEU,Cepeda,NEU
+56,Abelardo de la Espriella,"Congresistas del Cesar responden a [ACTOR]: ""No es demócrata atacar al que piensa diferente""",NEG,FALSE,NEG,De la Espriella,NEG
+57,Roy Barreras,“Hay mutuas preocupaciones”: [ACTOR] habló de rumores sobre adhesión a [OTRO],NEU,FALSE,NEU,Cepeda,NEU
+59,Sergio Fajardo,[ACTOR] y [OTRO]: la historia no contada de una carta y una invitación previa que rechazó el político paisa,NEU,FALSE,NEU,Ninguno,NEU
+60,Ricardo Roa,"Fiscalía llamó a juicio al presidente de Ecopetrol, [ACTOR]",NEG,FALSE,NEG,Institucional,NEG
+63,Álvaro Uribe,[OTRO] aconsejó a [ACTOR] acudir a la JEP tras lío por El Aro y La Granja – Publimetro Colombia,NEU,FALSE,NEG,De la Espriella,NEG
+64,Ricardo Roa,¿[ACTOR] vuelve a la presidencia de Ecopetrol? Junta Directiva tomó decisión,NEU,FALSE,NEU,Institucional,NEU
+65,Armando Benedetti,Consejo de Estado pidió investigar señalamientos de [ACTOR] contra magistrada Lombana: esto se sabe,NEU,FALSE,NEG,Institucional,NEG
+66,Iván Duque,"¿Si [OTRO] llega a la Presidencia, despertaría un estallido social peor que el de [ACTOR]?",NEU,FALSE,NEG,De la Espriella,NEG
+67,Paloma Valencia,[ACTOR] aseguró haber hablado con el presidente de Ecuador sobre la guerra arancelaria y la violencia en la frontera,NEU,TRUE,NEU,De la Espriella,NEU
+68,Daniel Quintero,Choque en el Gobierno [OTRO]: [OTRO] y funcionario de Presidencia se enfrentan por [ACTOR],NEU,FALSE,NEG,Cepeda,NEU
+69,Gustavo Petro,Experto responde a denuncia de [ACTOR] sobre fraude electoral en Colombia,NEU,FALSE,NEU,Cepeda,NEU
+70,Luis Gilberto Murillo,[ACTOR] renunciaría a su candidatura presidencial y apoyaría a [OTRO],NEU,FALSE,NEU,Cepeda,NEU
+71,Paloma Valencia,"""La gente de [ACTOR] tiene alas y no se va para ninguna parte"": [ACTOR] ante eventual segunda vuelta entre [OTRO] y [OTRO]",NEU,FALSE,NEU,De la Espriella,NEU
+72,Gustavo Bolívar,“Necesitamos un millón de votos por semana”: [ACTOR] sobre estrategia contra [OTRO],NEU,FALSE,NEU,Cepeda,NEU
+75,Gloria Arizabaleta,Cámara oficializa suspensión de [ACTOR] por parte de la Procuraduría: nadie ocupará su curul hasta el fin de la legislatura,NEG,FALSE,NEG,Sin definir,NEG
+76,Hernán Penagos,"El registrador [ACTOR] puso hora para conocer los resultados definitivos de las elecciones, el domingo 31 de mayo",NEU,FALSE,NEU,Institucional,NEU
+77,Iván Cepeda,"[OTRO] e [ACTOR] son lo mismo: “Circos”, dice [OTRO]",NEG,FALSE,NEG,Cepeda,NEG
+80,Rodrigo Lara,"El huilense [ACTOR], nuevo mininterior: ""Total compromiso con el mandato popular""",POS,FALSE,NEU,De la Espriella,POS
+81,Gustavo Bolívar,¿[OTRO] le puede ganar a [OTRO] en segunda vuelta? Habla [ACTOR],NEU,FALSE,NEU,Cepeda,NEU
+82,Miguel Uribe Turbay,"Por otro homicidio en Medellín, condenaron al coordinador del atentado a [ACTOR]",NEU,FALSE,NEU,No aplica,NEU
+83,Miguel Uribe Turbay,Un año del atentado contra [ACTOR]: el magnicidio que cambió la política en Colombia,NEU,FALSE,NEU,No aplica,NEU
+84,Mauricio Lizcano,"Así fueron los cierres de campaña de [ACTOR], [OTRO] y [OTRO]; plazas llenas y mensajes clave",POS,FALSE,NEU,Ninguno,NEU
+85,Aida Quilcué,"[OTRO] reaccionó a la decisión de WestCol de rechazar invitación que le hizo [ACTOR]: ""El árbol sin raíz se cae""",NEU,FALSE,NEU,Cepeda,NEG
+87,Hernán Penagos,El registrador [ACTOR] destacó el simulacro de preconteo y el inicio de distribución del material electoral.,NEU,FALSE,NEU,Institucional,NEU
+88,Aida Quilcué,"Tras polémicas declaraciones, [ACTOR] rompe el silencio",NEU,FALSE,NEG,Cepeda,NEG
+89,Laura Sarabia,"""La alejaron del poder"": [OTRO] pone en duda actuaciones de [ACTOR], la relaciona con un nombramiento y habla de su permanencia en Reino Unido",NEG,FALSE,NEG,Institucional,NEG
+90,Gregorio Eljach,"""Al mundo entero le decimos que la democracia colombiana se ha fortalecido"": procurador [ACTOR]",NEU,FALSE,NEU,Institucional,NEU
+91,Mauricio Lizcano,Propuestas de [ACTOR]: este es su plan de gobierno,NEU,FALSE,NEU,Ninguno,NEU
+93,Gustavo Petro,Así fue el saludo de [ACTOR] con James Rodríguez y Luis Díaz en la despedida de la Selección Colombia,NEU,FALSE,NEU,Cepeda,NEU
+94,José Manuel Restrepo,"[ACTOR], el académico que llegó a la Vicepresidencia de Colombia",POS,FALSE,NEU,De la Espriella,NEU
+97,Sergio Fajardo,[ACTOR] dijo quién gana entre [OTRO] y [OTRO],NEU,FALSE,NEU,Ninguno,NEU
+98,Iván Cepeda,[ACTOR] acabará con el Petrismo,NEU,FALSE,NEG,Cepeda,NEU
+99,Hernán Penagos,Consejo de Estado admite tutela del registrador [ACTOR] contra el expresidente [OTRO],NEU,FALSE,POS,Institucional,POS
+100,Daniel Quintero,"Pacientes del Hospital La María de Medellín “son tirados a la calle como basura”, denuncia [ACTOR]",NEU,FALSE,NEU,Cepeda,NEU
+101,Rodrigo Lara,[ACTOR] será el ministro del Interior de [OTRO],NEU,FALSE,POS,De la Espriella,NEU
+102,Álvaro Uribe,"[ACTOR] denuncia que fiscal que lo llamó a indagatoria ejerce ""clara presión política""; ""no recibió una sola declaración mía""",NEU,FALSE,NEU,De la Espriella,NEU
+103,Santiago Botero,Más de 3.000 personas acompañaron el cierre de campaña de [ACTOR] y Carlos Fernando Cuevas en Cali,POS,FALSE,POS,Cepeda,POS
+105,José Manuel Restrepo,[ACTOR] habla de polémica entre [OTRO] y periodistas,NEU,FALSE,NEU,De la Espriella,NEU
+106,Armando Benedetti,"[ACTOR] tras encuentro poselectoral: ""Comprendo mucho mejor lo que está sucediendo""",POS,FALSE,NEU,Institucional,NEU
+107,Álvaro Uribe,Jessy [ACTOR] y Christian Nodal en 'Yo me llamo' en Bulevar Niza,NEU,FALSE,NEU,De la Espriella,NEU
+108,Laura Sarabia,Luis Carlos Reyes se suma a la controversia que rodea a [ACTOR] – Publimetro Colombia,NEG,FALSE,NEG,Institucional,NEG
+109,Miguel Uribe Londoño,[ACTOR] se fue contra [OTRO] y [OTRO]: “Usaron a María Claudia Tarazona”,NEU,FALSE,NEU,De la Espriella,NEU
+110,Iván Duque,"[OTRO], [ACTOR], Juan Manuel Santos y los otros ganadores de la segunda vuelta en Colombia en los últimos años",NEU,FALSE,NEU,De la Espriella,POS
+111,Germán Vargas Lleras,El país despide con honores hoy a [ACTOR],POS,FALSE,POS,De la Espriella,POS
+112,Juan Daniel Oviedo,"¿[OTRO] buscó a [ACTOR] para ""tomarse un café"" de cara a la segunda vuelta presidencial?",NEU,FALSE,NEU,Ninguno,NEU
+114,Mauricio Lizcano,[ACTOR] no apoyará ni a [OTRO] ni a [OTRO]: anuncia veeduría ciudadana,NEU,FALSE,NEU,Ninguno,NEU
+115,Luis Gilberto Murillo,"Mientras [OTRO] cuestiona los resultados electorales, [ACTOR] marca distancia de su postura",NEU,FALSE,NEU,Cepeda,NEU
+116,Aida Quilcué,"[OTRO] le tiró con toda a Aída [ACTOR] por supuesto video sobre resultados electorales, “Se le abona”",NEG,FALSE,NEG,Cepeda,NEG
+118,Iván Cepeda,[ACTOR] insiste en debate presidencial y denuncia presunta compra de votos en campaña rival,POS,FALSE,NEU,Cepeda,NEU
+119,Sergio Fajardo,"Café de [OTRO] y [ACTOR]: Mañanas Blu, lunes 25 de mayo 2026",NEU,FALSE,NEU,Ninguno,NEU
+120,Iván Cepeda,[ACTOR] pidió que le prohibieran a [OTRO] el uso de la camiseta de la Selección pero horas después la recibe y la usa,NEU,FALSE,NEG,Cepeda,NEG
+122,Gregorio Eljach,"Procurador [ACTOR] pidió al presidente [OTRO] ""crear un clima de tranquilidad"" de cara a las elecciones presidenciales",NEU,FALSE,NEU,Institucional,NEU
+123,Ricardo Roa,Junta Directiva de Ecopetrol se volverá a reunir hoy para evaluar salida de [ACTOR],NEU,FALSE,NEG,Institucional,NEG
+125,María Fernanda Cabal,"""Tengo hasta a los mamertos enamorados"": [ACTOR] habla sobre la campaña",NEU,FALSE,NEU,De la Espriella,NEU
+126,Iván Duque,[ACTOR] recordó a [OTRO] como rival exigente,NEU,FALSE,NEU,De la Espriella,NEU
+127,María Fernanda Cabal,¿[ACTOR] creará su partido político? Recap,NEU,FALSE,NEU,De la Espriella,NEU
+130,Abelardo de la Espriella,"Elecciones presidenciales 2026: Va finalizando el preconteo en RIVERA, HUILA Con el 99 por ciento de las mesas escrutadas, [ACTOR] e [OTRO] van a segunda vuelta",NEU,FALSE,POS,De la Espriella,NEU

@@ -1,0 +1,21 @@
+id,medio,fecha,actor,mencion,titulo,pysentimiento,prob_pys,haiku,sonnet
+41048,hoydiariodelmagdalena.com.co,2026-05-11,Germán Vargas Lleras,Vargas Lleras,Entre aplausos y pañuelos: así fue la despedida de Germán Vargas Lleras,POS,0.9904304146766663,NEU,POS
+41178,hoydiariodelmagdalena.com.co,2026-06-25,Laura Sarabia,Sarabia,"""Llamaba con la excusa del proceso de paz"": exdirector de Policía revela supuestas presiones de Laura Sarabia",NEG,0.967147171497345,NEG,NEG
+48657,occidente.co,2026-05-25,Aida Quilcué,Quilcué,La Quilcué al banquillo,NEU,0.9880297780036926,NEG,NEG
+41373,hoydiariodelmagdalena.com.co,2026-05-27,Hernán Penagos,Hernán Penagos,Registrador Penagos pide a Petro «no desinformar» por denuncias en Córdoba,POS,0.7414203882217407,NEU,NEU
+24172,elespectador.com,2026-06-10,Gloria Arizabaleta,Arizabaleta,Denuncian a Gloria Arizabaleta por presunto prevaricato por propuesta de suspender a Petro,NEG,0.9774765372276306,NEG,NEG
+42857,lafm.com.co,2026-06-03,Gustavo Petro,Petro,Registrador nacional desmiente a Petro y advierte que no hubo alteración del software electoral,NEG,0.7623351812362671,NEG,NEG
+66810,vanguardia.com,2026-06-02,Carlos Carrillo,Carlos Carrillo,"Procuraduría suspende a Carlos Carrillo, director de la UNGRD, por presunta participación en política",NEG,0.9871741533279419,NEG,NEG
+21654,elcolombiano.com,2026-06-26,Rodrigo Lara,Rodrigo Lara,Rafael Nieto sobre el nombramiento de Rodrigo Lara como MinInterior: “El discurso contra los de ‘siempre’ era táctica electoral”,NEG,0.9904740452766418,NEG,NEG
+6029,bluradio.com,2026-06-05,Roy Barreras,Roy Barreras,Roy Barreras anunció su respaldo a Iván Cepeda y pidió abrir la campaña al centro político,POS,0.9955058097839355,NEU,NEU
+52277,pulzo.com,2026-05-22,Sergio Fajardo,Fajardo,Paloma Valencia toma decisión de emergencia que involucra a Sergio Fajardo,NEU,0.4914678931236267,NEU,NEU
+52197,pulzo.com,2026-06-08,Miguel Uribe Turbay,Miguel Uribe,María Claudia Tarazona dijo que no se habla con papá de Miguel Uribe,NEG,0.9620168209075928,NEU,NEU
+59770,semana.com,2026-06-23,José Manuel Restrepo,José Manuel Restrepo,José Manuel Restrepo contó la trayectoria que pondrá al servicio de Colombia,POS,0.9037729501724243,POS,POS
+55769,semana.com,2026-06-17,Daniel Quintero,Daniel Quintero,"Declaran insubsistente a Gloria Patricia Agudelo, encargada de la caja menor en la Alcaldía de Daniel Quintero Calle",NEG,0.5804442763328552,NEU,NEG
+46864,lasillavacia.com,2026-05-31,Paloma Valencia,Paloma,"""Empezó el posuribismo"": se anuncia paliza de Abelardo a Paloma y Uribe",NEG,0.9719236493110657,NEG,NEG
+42620,lafm.com.co,2026-05-28,Juan Daniel Oviedo,Oviedo,"Paloma Valencia y Oviedo retaron a Abelardo, pero no llegó",NEG,0.539524495601654,NEU,POS
+51989,pulzo.com,2026-06-16,Gustavo Bolívar,Gustavo Bolívar,Gustavo Bolívar dice que la gente se va armar por discurso de De la Espriella,POS,0.9665533304214478,NEU,NEU
+61782,semana.com,2026-05-25,Miguel Uribe Londoño,Uribe Londoño,Miguel Uribe Londoño dice que María Claudia Tarazona no debería afirmar que su hijo votaría por Paloma Valencia: habla de molestia del fallecido con Álvaro Uribe,POS,0.4731045961380005,NEU,NEU
+58357,semana.com,2026-05-22,Carlos Caicedo,Caicedo,Fijan fecha y hora para la sentencia al exalcalde y candidato presidencial Carlos Caicedo,NEG,0.7780343890190125,NEU,NEG
+46324,lasillavacia.com,2026-05-26,Abelardo de la Espriella,Abelardo,"""Abelardo será presidente le guste o no"": Leyva a Petro",POS,0.9853500127792358,POS,POS
+49880,publimetro.co,2026-05-27,Álvaro Uribe,Álvaro Uribe,“Aprovechando para seguir difamando”: Margarita Rosa salió en defensa de Iván Cepeda y arremetió contra Álvaro Uribe,NEG,0.9868244528770447,NEG,NEG

@@ -1,0 +1,3033 @@
+conjunto,par,metodo,prediccion
+Colombia,1,lexico,NEG
+Colombia,2,lexico,NEU
+Colombia,3,lexico,NEU
+Colombia,4,lexico,NEG
+Colombia,5,lexico,NEU
+Colombia,6,lexico,NEG
+Colombia,7,lexico,NEG
+Colombia,8,lexico,NEU
+Colombia,9,lexico,NEG
+Colombia,10,lexico,NEU
+Colombia,11,lexico,POS
+Colombia,12,lexico,NEG
+Colombia,13,lexico,NEU
+Colombia,14,lexico,NEG
+Colombia,15,lexico,POS
+Colombia,16,lexico,NEG
+Colombia,17,lexico,NEU
+Colombia,18,lexico,NEG
+Colombia,19,lexico,POS
+Colombia,20,lexico,NEG
+Colombia,21,lexico,NEU
+Colombia,22,lexico,NEU
+Colombia,23,lexico,NEG
+Colombia,24,lexico,NEU
+Colombia,25,lexico,NEU
+Colombia,26,lexico,POS
+Colombia,27,lexico,POS
+Colombia,28,lexico,NEU
+Colombia,29,lexico,NEU
+Colombia,30,lexico,NEU
+Colombia,31,lexico,POS
+Colombia,32,lexico,NEG
+Colombia,33,lexico,NEU
+Colombia,34,lexico,NEG
+Colombia,35,lexico,NEG
+Colombia,36,lexico,NEG
+Colombia,37,lexico,POS
+Colombia,38,lexico,NEG
+Colombia,39,lexico,NEU
+Colombia,40,lexico,POS
+Colombia,41,lexico,NEU
+Colombia,42,lexico,NEU
+Colombia,43,lexico,NEG
+Colombia,44,lexico,NEG
+Colombia,45,lexico,POS
+Colombia,46,lexico,POS
+Colombia,47,lexico,POS
+Colombia,48,lexico,NEU
+Colombia,49,lexico,NEG
+Colombia,50,lexico,NEG
+Colombia,51,lexico,NEG
+Colombia,52,lexico,NEG
+Colombia,53,lexico,NEG
+Colombia,54,lexico,NEG
+Colombia,55,lexico,NEG
+Colombia,56,lexico,NEG
+Colombia,57,lexico,NEU
+Colombia,58,lexico,NEG
+Colombia,59,lexico,NEU
+Colombia,60,lexico,NEG
+Colombia,61,lexico,NEU
+Colombia,62,lexico,NEG
+Colombia,63,lexico,NEG
+Colombia,64,lexico,POS
+Colombia,65,lexico,POS
+Colombia,66,lexico,NEG
+Colombia,67,lexico,POS
+Colombia,68,lexico,NEU
+Colombia,69,lexico,NEU
+Colombia,70,lexico,NEU
+Colombia,71,lexico,NEU
+Colombia,72,lexico,NEU
+Colombia,73,lexico,NEG
+Colombia,74,lexico,NEU
+Colombia,75,lexico,NEU
+Colombia,76,lexico,NEU
+Colombia,77,lexico,NEG
+Colombia,78,lexico,NEG
+Colombia,79,lexico,NEG
+Colombia,80,lexico,NEU
+Colombia,81,lexico,NEG
+Colombia,82,lexico,NEU
+Colombia,83,lexico,NEU
+Colombia,84,lexico,NEG
+Colombia,85,lexico,POS
+Colombia,86,lexico,NEG
+Colombia,87,lexico,NEG
+Colombia,88,lexico,NEU
+Colombia,89,lexico,NEU
+Colombia,90,lexico,NEU
+Colombia,91,lexico,NEG
+Colombia,92,lexico,POS
+Colombia,93,lexico,NEU
+Colombia,94,lexico,NEG
+Colombia,95,lexico,NEU
+Colombia,96,lexico,POS
+Colombia,97,lexico,NEG
+Colombia,98,lexico,NEG
+Colombia,99,lexico,NEG
+Colombia,100,lexico,NEU
+Colombia,101,lexico,NEG
+Colombia,102,lexico,NEU
+Colombia,103,lexico,NEU
+Colombia,104,lexico,NEG
+Colombia,105,lexico,NEU
+Colombia,106,lexico,NEG
+Colombia,107,lexico,POS
+Colombia,108,lexico,NEG
+Colombia,109,lexico,NEU
+Colombia,110,lexico,NEG
+Colombia,111,lexico,POS
+Colombia,112,lexico,NEG
+Colombia,113,lexico,NEG
+Colombia,114,lexico,POS
+Colombia,115,lexico,POS
+Colombia,116,lexico,NEG
+Colombia,117,lexico,NEG
+Colombia,118,lexico,NEU
+Colombia,119,lexico,NEG
+Colombia,120,lexico,NEG
+Colombia,121,lexico,NEG
+Colombia,122,lexico,NEU
+Colombia,123,lexico,NEG
+Colombia,124,lexico,NEG
+Colombia,125,lexico,NEU
+Colombia,126,lexico,NEG
+Colombia,127,lexico,NEG
+Colombia,128,lexico,NEU
+Colombia,129,lexico,POS
+Colombia,130,lexico,NEU
+Colombia,131,lexico,NEU
+Colombia,132,lexico,NEU
+Colombia,133,lexico,POS
+Colombia,134,lexico,NEG
+Colombia,135,lexico,NEU
+Colombia,136,lexico,POS
+Colombia,137,lexico,NEU
+Colombia,138,lexico,NEU
+Colombia,139,lexico,POS
+Colombia,140,lexico,NEG
+Colombia,141,lexico,NEU
+Colombia,142,lexico,NEG
+Colombia,143,lexico,NEU
+Colombia,144,lexico,NEG
+Colombia,145,lexico,NEU
+Colombia,146,lexico,NEU
+Colombia,147,lexico,NEU
+Colombia,148,lexico,NEG
+Colombia,149,lexico,NEG
+Colombia,150,lexico,NEU
+Argentina,82|izquierda,lexico,NEG
+Argentina,84|Urtubey,lexico,NEU
+Argentina,263|Frente de Izquierda,lexico,POS
+Argentina,270|izquierda,lexico,POS
+Argentina,367|La izquierda,lexico,NEG
+Argentina,375|Alberto Fernández,lexico,NEU
+Argentina,469|Frente de Izquierda Unidad,lexico,POS
+Argentina,488|Alberto Fernández,lexico,NEU
+Argentina,635|Alberto Fernández,lexico,NEG
+Argentina,637|peronismo,lexico,NEU
+Argentina,639|Alberto,lexico,NEG
+Argentina,687|Macri,lexico,NEU
+Argentina,695|Lavagna,lexico,NEG
+Argentina,704|Macri,lexico,NEG
+Argentina,705|Frente de Izquierda Unidad,lexico,NEU
+Argentina,784|Alberto Fernández,lexico,NEG
+Argentina,785|Alberto Fernández,lexico,NEG
+Argentina,1030|Macri,lexico,NEG
+Argentina,1034|la izquierda,lexico,NEG
+Argentina,1080|Alberto Fernández,lexico,NEG
+Argentina,1089|Alberto Fernández,lexico,NEU
+Argentina,1266|Mauricio Macri,lexico,POS
+Argentina,1278|Mauricio Macri,lexico,NEG
+Argentina,1286|Roberto Lavagna,lexico,NEU
+Argentina,1286|Mauricio Macri,lexico,NEU
+Argentina,1337|Alberto Fernández,lexico,POS
+Argentina,1337|Cristina,lexico,POS
+Argentina,1436|peronismo,lexico,NEU
+Argentina,1437|Mauricio Macri,lexico,NEG
+Argentina,1517|Alberto Fernández,lexico,NEU
+Argentina,1517|Cristina,lexico,NEU
+Argentina,1518|Macri,lexico,NEU
+Argentina,1549|Macri,lexico,POS
+Argentina,1549|Alberto Fernández,lexico,POS
+Argentina,1642|Macri,lexico,NEU
+Argentina,1670|Mauricio Macri,lexico,NEG
+Argentina,1676|Alberto Fernández,lexico,NEU
+Argentina,1754|Mauricio Macri,lexico,NEU
+Argentina,1754|Alberto Fernández,lexico,NEU
+Argentina,1758|Mauricio Macri,lexico,NEG
+Argentina,1762|Mauricio Macri,lexico,NEU
+Argentina,1762|Cambiemos,lexico,NEU
+Argentina,1772|Cambiemos,lexico,NEG
+Argentina,2046|Mauricio Macri,lexico,NEU
+Argentina,2061|Cambiemos,lexico,NEU
+Argentina,2061|kirchnerismo,lexico,NEU
+Argentina,2109|Alberto,lexico,NEG
+Argentina,2170|FIT,lexico,NEG
+Argentina,2233|Frente de Izquierda,lexico,NEU
+Argentina,2233|FIT-U,lexico,NEU
+Argentina,2381|Cambiemos,lexico,NEU
+Argentina,2423|Gobierno,lexico,NEG
+Argentina,2423|Alberto Fernández,lexico,NEG
+Argentina,2425|Mauricio Macri,lexico,NEG
+Argentina,2436|Alberto Fernández,lexico,NEU
+Argentina,2438|Alberto Fernández,lexico,NEG
+Argentina,2479|Macri,lexico,NEG
+Argentina,2502|Macri,lexico,NEG
+Argentina,2508|Macri,lexico,NEU
+Argentina,2635|Roberto Lavagna,lexico,POS
+Argentina,2706|Alberto Fernández,lexico,NEU
+Argentina,2707|Alberto Fernández,lexico,NEU
+Argentina,2719|Cristina Kirchner,lexico,NEG
+Argentina,2724|Mauricio Macri,lexico,NEG
+Argentina,2793|Alberto,lexico,NEG
+Argentina,2794|Alberto,lexico,NEG
+Argentina,2818|Alberto F,lexico,NEU
+Argentina,2821|Macri,lexico,NEG
+Argentina,2829|Macri,lexico,POS
+Argentina,2891|Alberto Fernández,lexico,NEU
+Argentina,2898|Mauricio Macri,lexico,NEU
+Argentina,2974|Macri,lexico,NEG
+Argentina,3022|Macri,lexico,NEG
+Argentina,3024|Macri,lexico,NEG
+Argentina,3034|Alberto Fernández,lexico,NEG
+Argentina,3052|Lavagna,lexico,NEU
+Argentina,3068|la izquierda,lexico,NEG
+Argentina,3079|Macri,lexico,NEU
+Argentina,3207|Mauricio Macri,lexico,NEG
+Argentina,3213|Macri,lexico,NEU
+Argentina,3388|Roberto Lavagna,lexico,NEU
+Argentina,3388|Mauricio Macri,lexico,NEU
+Argentina,3388|Alberto Fernández,lexico,NEU
+Argentina,3399|Roberto Lavagna,lexico,NEU
+Argentina,3436|Macri,lexico,NEG
+Argentina,3714|Roberto Lavagna,lexico,NEU
+Argentina,3714|Macri,lexico,NEU
+Argentina,3799|Macri,lexico,NEU
+Argentina,3803|Macri,lexico,NEU
+Argentina,3807|Macri,lexico,NEG
+Argentina,3872|Macri,lexico,NEU
+Argentina,3872|Alberto,lexico,NEU
+Argentina,3872|Cristina,lexico,NEU
+Argentina,3952|Pichetto,lexico,NEU
+Argentina,3952|Macri,lexico,NEU
+Argentina,4012|Alberto Fernández,lexico,NEG
+Argentina,4021|Del Caño,lexico,POS
+Argentina,4021|izquierda,lexico,POS
+Argentina,4026|Macri,lexico,NEG
+Argentina,4056|Alberto Fernández,lexico,NEU
+Argentina,4110|Mauricio Macri,lexico,NEU
+Argentina,4184|Macri,lexico,NEU
+Argentina,4209|Miguel Pichetto,lexico,POS
+Argentina,4244|Mauricio Macri,lexico,NEU
+Argentina,4375|Macri,lexico,NEG
+Argentina,4377|Macri,lexico,NEG
+Argentina,4599|Macri,lexico,NEU
+Argentina,4599|Alberto Fernández,lexico,NEU
+Argentina,4607|Macri,lexico,NEG
+Argentina,4609|Macri,lexico,NEU
+Argentina,4656|Macri,lexico,NEG
+Argentina,4656|Fernández,lexico,NEG
+Argentina,4657|Miguel Pichetto,lexico,NEU
+Argentina,4657|Macri,lexico,NEU
+Argentina,4686|Macri,lexico,NEU
+Argentina,4736|Lavagna,lexico,NEG
+Argentina,4783|Nico del Caño,lexico,NEU
+Argentina,4793|Macri,lexico,POS
+Argentina,4840|Alberto Fernández,lexico,NEU
+Argentina,4840|kirchnerismo,lexico,NEU
+Argentina,4852|Frente de Todos,lexico,NEG
+Argentina,4852|Alberto Fernández,lexico,NEG
+Argentina,4855|Alberto Fernández,lexico,NEG
+Argentina,4857|Mauricio Macri,lexico,NEG
+Argentina,4857|Cristina,lexico,NEG
+Argentina,4892|Macri,lexico,NEG
+Argentina,4892|Alberto Fernández,lexico,NEG
+Argentina,4898|peronismo,lexico,NEG
+Argentina,5069|Macri,lexico,NEU
+Argentina,5075|Mauricio Macri,lexico,NEG
+Argentina,5078|Miguel Pichetto,lexico,NEG
+Argentina,5122|Alberto Fernández,lexico,POS
+Argentina,5122|Cristina,lexico,POS
+Argentina,5286|Urtubey,lexico,POS
+Argentina,5286|Alberto Fernández,lexico,POS
+Argentina,5355|Pichetto,lexico,NEG
+Argentina,5437|FIT,lexico,NEU
+Argentina,5453|Alberto,lexico,NEG
+Argentina,5465|Alberto Fernández,lexico,NEG
+Argentina,5512|Macri,lexico,NEG
+Argentina,5543|Macri,lexico,POS
+Argentina,5571|Alberto Fernández,lexico,NEG
+Argentina,5582|Cristina,lexico,NEG
+Argentina,5584|Macri,lexico,NEG
+Argentina,5611|Pichetto,lexico,NEG
+Argentina,5620|Macri,lexico,NEG
+Argentina,5630|Alberto Fernández,lexico,NEU
+Argentina,5703|Nicolás del Caño,lexico,NEG
+Argentina,5707|Frente de Izquierda,lexico,NEG
+Argentina,5784|Urtubey,lexico,NEU
+Argentina,5804|este gobierno,lexico,NEU
+Argentina,5804|Alberto Fernández,lexico,NEU
+Argentina,5804|gobierno k,lexico,NEU
+Argentina,5876|Macri,lexico,NEU
+Argentina,6004|Mauricio Macri,lexico,NEG
+Argentina,6011|Mauricio Macri,lexico,POS
+Argentina,6283|Macri,lexico,POS
+Argentina,6411|Macri,lexico,NEU
+Argentina,6413|Espert,lexico,NEU
+Argentina,6413|Alberto Fernández,lexico,NEU
+Argentina,6437|Alberto Fernández,lexico,NEU
+Argentina,6464|Macri,lexico,NEU
+Argentina,6475|Alberto Fernández,lexico,NEU
+Argentina,6500|Macri,lexico,NEG
+Argentina,6501|Cambiemos,lexico,NEG
+Argentina,6519|Alberto F,lexico,NEU
+Argentina,6522|Pichetto,lexico,NEG
+Argentina,6535|Espert,lexico,NEU
+Argentina,6547|Alberto Fernández,lexico,NEU
+Argentina,6643|Alberto Fernández,lexico,NEU
+Argentina,6664|fit,lexico,NEG
+Argentina,6680|Mauricio Macri,lexico,NEU
+Argentina,6699|Macri,lexico,NEG
+Argentina,6867|Mauricio Macri,lexico,NEG
+Argentina,6871|Frente de Izquierda,lexico,NEU
+Argentina,6905|Macri,lexico,POS
+Argentina,7057|Mauricio Macri,lexico,NEG
+Argentina,7057|Alberto Fernández,lexico,NEG
+Argentina,7158|Lavagna,lexico,NEG
+Argentina,7186|Macri,lexico,NEU
+Argentina,7198|FIT,lexico,NEU
+Argentina,7214|Macri,lexico,POS
+Argentina,7226|Alberto Fernández,lexico,NEG
+Argentina,7230|Frente de Izquierda,lexico,NEG
+Argentina,7243|Frente de Izquierda Unidad,lexico,POS
+Argentina,7248|Macri,lexico,NEU
+Argentina,7248|Pichetto,lexico,NEU
+Argentina,7253|FIT Unidad,lexico,POS
+Argentina,7256|Pichetto,lexico,NEG
+Argentina,7263|Frente de Izquierda Unidad,lexico,POS
+Argentina,7341|Juan Manuel Urtubey,lexico,POS
+Argentina,7427|Mauricio Macri,lexico,NEU
+Argentina,7427|Alberto Fernández,lexico,NEU
+Argentina,7437|Cristina Kirchner,lexico,POS
+Argentina,7502|Alberto F,lexico,NEU
+Argentina,7667|Mauricio Macri,lexico,NEG
+Argentina,7667|Alberto Fernández,lexico,NEG
+Argentina,7689|Alberto Fernández,lexico,NEG
+Argentina,7740|Macri,lexico,NEU
+Argentina,7746|Alberto Fernández,lexico,NEU
+Argentina,7786|Macri,lexico,POS
+Argentina,7794|La izquierda,lexico,NEU
+Argentina,7794|peronismo,lexico,NEU
+Argentina,7796|Macri,lexico,NEG
+Argentina,7796|Cristina,lexico,NEG
+Argentina,7797|Macri,lexico,NEG
+Argentina,7884|Pichetto,lexico,NEU
+Argentina,7896|lista Unidad del Frente de Izquierda,lexico,POS
+Argentina,7936|Mauricio Macri,lexico,POS
+Argentina,7946|Mauricio Macri,lexico,POS
+Argentina,7946|Alberto Fernández,lexico,POS
+Argentina,8062|Alberto Fernández,lexico,NEG
+Argentina,8072|Mauricio Macri,lexico,NEG
+Argentina,8288|Alberto Fernández,lexico,NEG
+Argentina,8301|Alberto Fernández,lexico,NEG
+Argentina,8313|Macri,lexico,NEU
+Argentina,8314|Alberto Fernández,lexico,NEG
+Argentina,8315|Pichetto,lexico,NEG
+Argentina,8317|Lavagna,lexico,NEG
+Argentina,8392|Pichetto,lexico,POS
+Argentina,8396|Cristina,lexico,NEU
+Argentina,8398|Macri,lexico,NEU
+Argentina,8403|Lavagna,lexico,NEU
+Argentina,8403|Macri,lexico,NEU
+Argentina,8407|Macri,lexico,NEU
+Argentina,8513|Macri,lexico,NEG
+Argentina,8563|FIT Unidad,lexico,NEG
+Argentina,8564|Macri,lexico,NEG
+Argentina,8641|Mauricio Macri,lexico,NEG
+Argentina,8671|Alberto Fernández,lexico,NEU
+Argentina,8678|Alberto Fernández,lexico,NEU
+Argentina,8811|Alberto Fernández,lexico,NEG
+Argentina,8868|Alberto Fernández,lexico,POS
+Argentina,8876|Mauricio Macri,lexico,NEU
+Argentina,8913|FIT,lexico,NEG
+Argentina,8947|Macri,lexico,NEU
+Argentina,8948|Alberto Fernández,lexico,NEG
+Argentina,9172|Mauricio Macri,lexico,POS
+Argentina,9175|peronismo,lexico,NEG
+Argentina,9260|Alberto,lexico,NEU
+Argentina,9262|Alberto Fernández,lexico,NEU
+Argentina,9277|Macri,lexico,NEG
+Argentina,9308|PRO,lexico,NEU
+Argentina,9348|Lavagna,lexico,NEG
+Argentina,9348|Macri,lexico,NEG
+Argentina,9348|Alberto Fernández,lexico,NEG
+Argentina,9392|Alberto Fernández,lexico,NEU
+Argentina,9395|Macri,lexico,POS
+Argentina,9415|Alberto Fernández,lexico,NEG
+Argentina,9470|Alberto Fernández,lexico,POS
+Argentina,9520|Macri,lexico,NEG
+Argentina,9577|FIT,lexico,POS
+Argentina,9702|Frente de Izquierda,lexico,NEU
+Argentina,9887|Alberto F,lexico,NEG
+Argentina,10113|Macri,lexico,POS
+Argentina,10113|Alberto,lexico,POS
+Argentina,10137|Mauricio Macri,lexico,NEU
+Argentina,10208|Macri,lexico,NEG
+Argentina,10208|Alberto,lexico,NEG
+Argentina,10209|Macri,lexico,NEU
+Argentina,10210|Macri,lexico,POS
+Argentina,10249|Alberto Fernández,lexico,POS
+Argentina,10249|peronismo,lexico,POS
+Argentina,10282|Alberto Fernández,lexico,NEU
+Argentina,10295|Macri,lexico,NEG
+Argentina,10310|Macri,lexico,NEG
+Argentina,10317|Mauricio,lexico,NEG
+Argentina,10317|Alberto,lexico,NEG
+Argentina,10357|Macri,lexico,NEG
+Argentina,10369|Lavagna,lexico,NEG
+Argentina,10443|la izquierda,lexico,NEU
+Argentina,10472|Macri,lexico,NEU
+Argentina,10549|Macri,lexico,NEU
+Argentina,10747|Mauricio Macri,lexico,NEG
+Argentina,10748|gobierno,lexico,NEU
+Argentina,10748|Alberto Fernández,lexico,NEU
+Argentina,10771|Mauricio Macri,lexico,NEG
+Argentina,10773|Mauricio Macri,lexico,POS
+Argentina,10857|Macri,lexico,NEG
+Argentina,10865|Macri,lexico,POS
+Argentina,10865|Alberto Fernández,lexico,POS
+Argentina,10983|Alberto Fernández,lexico,NEU
+Argentina,11031|PRO,lexico,NEG
+Argentina,11032|Mauricio Macri,lexico,NEG
+Argentina,11034|Macri,lexico,NEG
+Argentina,11035|Alberto Fernández,lexico,NEG
+Argentina,11043|Mauricio Macri,lexico,NEG
+Argentina,11115|peronismo,lexico,NEG
+Argentina,11159|Alberto,lexico,NEG
+Argentina,11199|Macri,lexico,NEG
+Argentina,11257|Macri,lexico,NEU
+Argentina,11257|Alberto Fernández,lexico,NEU
+Argentina,11271|Alberto Fernández,lexico,NEU
+Argentina,11271|Cristina,lexico,NEU
+Argentina,11280|Macri,lexico,POS
+Argentina,11386|Del Caño,lexico,NEU
+Argentina,11392|Alberto,lexico,NEG
+Argentina,11504|Mauricio Macri,lexico,POS
+Argentina,11520|Juntos por el Cambio,lexico,NEG
+Argentina,11682|Alberto,lexico,NEG
+Argentina,11724|Alberto Fernández,lexico,NEG
+Argentina,11841|Macri,lexico,NEU
+Argentina,11936|Miguel Ángel Pichetto,lexico,POS
+Argentina,11936|kirchnerismo,lexico,POS
+Argentina,11990|Alberto Fernández,lexico,NEG
+Argentina,12119|Urtubey,lexico,POS
+Argentina,12143|Macri,lexico,NEU
+Argentina,12305|Mauricio Macri,lexico,NEG
+Argentina,12340|Alberto Fernández,lexico,NEG
+Argentina,12345|Macri,lexico,NEG
+Argentina,12406|Mauricio Macri,lexico,POS
+Argentina,12475|Mauricio Macri,lexico,NEG
+Argentina,12475|Alberto Fernández,lexico,NEG
+Argentina,12477|Roberto Lavagna,lexico,NEU
+Argentina,12677|Alberto Fernández,lexico,NEU
+Argentina,12688|Mauricio Macri,lexico,NEU
+Argentina,12756|Mauricio Macri,lexico,NEG
+Argentina,12757|Lavagna,lexico,POS
+Argentina,12866|Macri,lexico,POS
+Argentina,12918|Macri,lexico,NEU
+Argentina,12937|Cristina Fernández de Kirchner,lexico,NEU
+Argentina,12944|Mauricio Macri,lexico,NEG
+Argentina,12962|Mauricio Macri,lexico,NEG
+Argentina,12964|Mauricio Macri,lexico,NEU
+Argentina,13060|Alberto Fernández,lexico,NEU
+Argentina,13061|Alberto Fernández,lexico,POS
+Argentina,13074|Miguel Ángel Pichetto,lexico,POS
+Argentina,13082|Mauricio Macri,lexico,NEU
+Argentina,13082|Alberto Fernández,lexico,NEU
+Argentina,13083|Alberto Fernández,lexico,NEU
+Argentina,13149|Macri,lexico,NEG
+Argentina,13153|Lavagna,lexico,NEU
+Argentina,13153|Macri,lexico,NEU
+Argentina,13153|Alberto F,lexico,NEU
+Argentina,13153|CFK,lexico,NEU
+Argentina,13352|Alberto Fernández,lexico,NEG
+Argentina,13376|Mauricio Macri,lexico,NEG
+Argentina,13376|Alberto Fernández,lexico,NEG
+Argentina,13432|Macri,lexico,NEG
+Argentina,13432|Alberto,lexico,NEG
+Argentina,13434|Del Caño,lexico,NEG
+Argentina,13434|FIT,lexico,NEG
+Argentina,13487|José Luis Espert,lexico,NEG
+Argentina,13523|Del Caño,lexico,NEG
+Argentina,13526|Macri,lexico,NEU
+Argentina,13563|Macri,lexico,NEU
+Argentina,13563|Alberto,lexico,NEU
+Argentina,13575|Mauricio Macri,lexico,NEU
+Argentina,13575|Alberto Fernández,lexico,NEU
+Argentina,13620|Del Caño,lexico,POS
+Argentina,13659|Lavagna,lexico,NEU
+Argentina,13681|Macri,lexico,NEG
+Argentina,13793|Mauricio Macri,lexico,NEG
+Argentina,13793|Alberto Fernández,lexico,NEG
+Argentina,13801|Mauricio Macri,lexico,NEG
+Argentina,13801|Alberto Fernández,lexico,NEG
+Argentina,13807|Mauricio Macri,lexico,NEG
+Argentina,13808|Alberto Fernández,lexico,NEG
+Argentina,13814|Mauricio Macri,lexico,NEU
+Argentina,13816|Mauricio Macri,lexico,NEU
+Argentina,13816|Alberto Fernández,lexico,NEU
+Argentina,13874|Lavagna,lexico,NEU
+Argentina,13874|Alberto,lexico,NEU
+Argentina,14029|Alberto Fernández,lexico,NEG
+Argentina,14065|Macri,lexico,NEU
+Argentina,14076|Cristina Kirchner,lexico,NEU
+Argentina,14085|Alberto Fernández,lexico,NEU
+Argentina,14158|Macri,lexico,NEU
+Argentina,14162|Cambiemos,lexico,NEG
+Argentina,14187|Macri,lexico,NEU
+Argentina,14237|José Luis Espert,lexico,POS
+Argentina,14239|Macri,lexico,NEG
+Argentina,14239|Nicolás del Caño,lexico,NEG
+Argentina,14239|Fernández,lexico,NEG
+Argentina,14240|Macri,lexico,NEG
+Argentina,14240|Fernández,lexico,NEG
+Argentina,14241|Cristina Kirchner,lexico,POS
+Argentina,14331|Macri,lexico,POS
+Argentina,14331|Fernández,lexico,POS
+Argentina,14333|Del Caño,lexico,POS
+Argentina,14335|Macri,lexico,NEG
+Argentina,14335|Frente de Izquierda,lexico,NEG
+Argentina,14335|peronismo,lexico,NEG
+Argentina,14336|Del Caño,lexico,NEG
+Argentina,14337|Del Caño,lexico,NEG
+Argentina,14359|Macri,lexico,NEG
+Argentina,14359|Fernández,lexico,NEG
+Argentina,14394|Miguel Ángel Pichetto,lexico,POS
+Argentina,14395|Mauricio Macri,lexico,NEG
+Argentina,14436|Macri,lexico,NEG
+Argentina,14440|Cristina Kirchner,lexico,NEU
+Argentina,14508|Mauricio Macri,lexico,NEU
+Argentina,14599|Mauricio Macri,lexico,NEG
+Argentina,14599|Alberto Fernández,lexico,NEG
+Argentina,14655|Alberto Fernández,lexico,NEU
+Argentina,14793|Alberto Fernández,lexico,NEU
+Argentina,14820|Alberto Fernández,lexico,NEG
+Argentina,14937|Macri,lexico,NEU
+Argentina,15008|Cambiemos,lexico,NEG
+Argentina,15124|Macri,lexico,NEU
+Argentina,15150|Lavagna,lexico,POS
+Argentina,15171|Macri,lexico,POS
+Argentina,15236|Mauricio Macri,lexico,NEU
+Argentina,15236|Cristina Kirchner,lexico,NEU
+Argentina,15273|Macri,lexico,NEG
+Argentina,15308|Macri,lexico,NEU
+Argentina,15308|Cristina,lexico,NEU
+Argentina,15341|Cristina,lexico,NEG
+Argentina,15360|Macri,lexico,NEG
+Argentina,15360|Alberto,lexico,NEG
+Argentina,15363|Mauricio Macri,lexico,POS
+Argentina,15507|Fernández,lexico,NEG
+Argentina,15529|Alberto Fernández,lexico,NEG
+Argentina,15567|Macri,lexico,POS
+Argentina,15586|Alberto Fernández,lexico,POS
+Argentina,15587|Cristina,lexico,NEG
+Argentina,15843|Alberto Fernández,lexico,NEG
+Argentina,15843|kirchnerismo,lexico,NEG
+Argentina,15844|Mauricio Macri,lexico,NEG
+Argentina,15856|Roberto Lavagna,lexico,NEG
+Argentina,15856|Gobierno,lexico,NEG
+Argentina,15910|Macri,lexico,NEU
+Argentina,16050|Lavagna,lexico,NEG
+Argentina,16050|Urtubey,lexico,NEG
+Argentina,16050|Macri,lexico,NEG
+Argentina,16050|Fernández,lexico,NEG
+Argentina,16134|Lavagna,lexico,NEG
+Argentina,16134|Gobierno,lexico,NEG
+Argentina,16139|Macri,lexico,NEG
+Argentina,16167|Macri,lexico,POS
+Argentina,16206|Pichetto,lexico,NEU
+Argentina,16232|Macri,lexico,NEU
+Argentina,16237|Macri,lexico,POS
+Argentina,16255|Gobierno,lexico,NEG
+Argentina,16255|Macri,lexico,NEG
+Argentina,16279|Alberto Fernández,lexico,NEU
+Argentina,16314|Nicolás del Caño,lexico,NEU
+Argentina,16356|la izquierda,lexico,NEG
+Argentina,16359|Mauricio Macri,lexico,NEG
+Argentina,16387|Roberto Lavagna,lexico,NEU
+Argentina,16411|Alberto Fernández,lexico,NEG
+Argentina,16411|Cristina Kirchner,lexico,NEG
+Argentina,16421|Mauricio Macri,lexico,NEU
+Argentina,16517|Alberto Fernández,lexico,NEU
+Argentina,16517|Cristina,lexico,NEU
+Argentina,16519|Cambiemos,lexico,NEG
+Argentina,16541|Macri,lexico,NEU
+Argentina,16666|Cambiemos,lexico,NEG
+Argentina,16666|kirchnerismo,lexico,NEG
+Argentina,16840|Macri,lexico,NEU
+Argentina,16856|FIT Unidad,lexico,NEU
+Argentina,16956|Fit,lexico,NEG
+Argentina,17177|Macri,lexico,NEG
+Argentina,17177|Fernández,lexico,NEG
+Argentina,17191|Del Caño,lexico,NEG
+Argentina,17195|Del Caño,lexico,POS
+Argentina,17195|la izquierda,lexico,POS
+Argentina,17198|FIT Unidad,lexico,NEU
+Argentina,17276|Mauricio Macri,lexico,NEG
+Argentina,17276|Alberto Fernández,lexico,NEG
+Argentina,17279|Alberto Fernández,lexico,POS
+Argentina,17279|Cristina Kirchner,lexico,POS
+Argentina,17350|Mauricio Macri,lexico,NEG
+Argentina,17350|Alberto Fernández,lexico,NEG
+Argentina,17375|Macri,lexico,POS
+Argentina,17468|Del Caño,lexico,NEG
+Argentina,17658|Mauricio Macri,lexico,NEG
+Argentina,17661|Macri,lexico,NEG
+Argentina,17661|Alberto F,lexico,NEG
+Argentina,17663|Roberto Lavagna,lexico,NEG
+Argentina,17692|CFK,lexico,NEG
+Argentina,17865|Mauricio Macri,lexico,NEU
+Argentina,17865|kirchnerismo,lexico,NEU
+Argentina,18053|Macri,lexico,NEG
+Argentina,18219|Pichetto,lexico,NEG
+Argentina,18241|Alberto Fernández,lexico,NEG
+Argentina,18447|Alberto Fernández,lexico,NEG
+Argentina,18448|Alberto Fernández,lexico,NEG
+Argentina,18448|Cristina Kirchner,lexico,NEG
+Argentina,18469|Mauricio Macri,lexico,NEG
+Argentina,18469|Gómez Centurión,lexico,NEG
+Argentina,18480|Roberto Lavagna,lexico,NEG
+Argentina,18498|Alberto Fernández,lexico,POS
+Argentina,18501|Lavagna,lexico,NEG
+Argentina,18513|Macri,lexico,NEU
+Argentina,18534|Macri,lexico,NEG
+Argentina,18580|Alberto Fernández,lexico,NEU
+Argentina,18730|Macri,lexico,NEG
+Argentina,18776|Macri,lexico,NEU
+Argentina,18776|Cristina Kirchner,lexico,NEU
+Argentina,18806|Macri,lexico,NEG
+Argentina,18848|Alberto Fernández,lexico,NEG
+Argentina,18853|Cristina,lexico,NEU
+Argentina,18853|Alberto,lexico,NEU
+Argentina,18858|Alberto,lexico,NEU
+Argentina,18861|Lavagna,lexico,NEG
+Argentina,18916|Cristina Kirchner,lexico,NEG
+Argentina,18917|Alberto Fernández,lexico,POS
+Argentina,18955|Alberto Fernández,lexico,POS
+Argentina,18986|Alberto Fernández,lexico,POS
+Argentina,18999|Macri,lexico,NEG
+Argentina,18999|Frente NOS,lexico,NEG
+Argentina,18999|Gómez Centurión,lexico,NEG
+Argentina,19002|Macri,lexico,NEU
+Argentina,19017|peronismo,lexico,NEG
+Argentina,19033|Alberto Fernández,lexico,NEG
+Argentina,19053|Cristina Kirchner,lexico,NEU
+Argentina,19071|Alberto Fernández,lexico,NEU
+Argentina,19094|FIT Unidad,lexico,NEU
+Argentina,19102|La izquierda,lexico,NEG
+Argentina,19125|Macri,lexico,NEU
+Argentina,19126|Mauricio Macri,lexico,NEG
+Argentina,19221|la izquierda,lexico,NEG
+Argentina,19279|Lavagna,lexico,POS
+Argentina,19279|Pichetto,lexico,POS
+Argentina,19307|Alberto Fernández,lexico,NEU
+Argentina,19429|Alberto Fernández,lexico,POS
+Argentina,19429|Cristina Kirchner,lexico,POS
+Argentina,19449|Roberto Lavagna,lexico,NEG
+Argentina,19461|Mauricio Macri,lexico,NEG
+Argentina,19504|FIT,lexico,POS
+Argentina,19543|Macri,lexico,NEG
+Argentina,19701|Macri,lexico,NEU
+Argentina,19701|Alberto Fernández,lexico,NEU
+Argentina,19701|CFK,lexico,NEU
+Argentina,19703|Alberto Fernández,lexico,POS
+Argentina,19703|Cristina,lexico,POS
+Argentina,19722|Macri,lexico,NEG
+Argentina,19732|Roberto Lavagna,lexico,NEG
+Argentina,19850|Macri,lexico,NEU
+Argentina,19941|Macri,lexico,NEG
+Argentina,19963|Macri,lexico,NEG
+Argentina,19970|Fernández,lexico,POS
+Argentina,19970|Cristina,lexico,POS
+Argentina,19972|Macri,lexico,NEU
+Argentina,20019|la izquierda,lexico,NEG
+Argentina,20022|Del Caño,lexico,NEG
+Argentina,20023|Frente de Izquierda,lexico,NEG
+Argentina,20026|Frente de Izquierda Unidad,lexico,NEU
+Argentina,20028|Macri,lexico,POS
+Argentina,20028|Alberto Fernández,lexico,POS
+Argentina,20028|CFK,lexico,POS
+Argentina,20153|Mauricio Macri,lexico,NEG
+Argentina,20206|Alberto,lexico,NEG
+Argentina,20206|Cristina,lexico,NEG
+Argentina,20230|Frente de Izquierda,lexico,NEU
+Argentina,20232|Mauricio Macri,lexico,NEU
+Argentina,20340|Alberto Fernández,lexico,NEU
+Argentina,20607|Macri,lexico,NEG
+Argentina,20689|Cristina,lexico,NEG
+Argentina,20689|Alberto,lexico,NEG
+Argentina,20871|Espert,lexico,NEG
+Argentina,20885|Frente de Izquierda Unidad,lexico,NEU
+Argentina,21073|Cristina Fernández de Kirchner,lexico,NEU
+Argentina,21091|Mauricio Macri,lexico,NEU
+Argentina,21170|Alberto Fernández,lexico,NEG
+Argentina,21209|peronismo,lexico,NEU
+Argentina,21233|Mauricio Macri,lexico,POS
+Argentina,21233|Alberto Fernández,lexico,POS
+Argentina,21361|Mauricio Macri,lexico,NEU
+Argentina,21361|Alberto Fernández,lexico,NEU
+Argentina,21368|Alberto Fernández,lexico,NEG
+Argentina,21372|Alberto Fernández,lexico,NEG
+Argentina,21412|Alberto Fernández,lexico,NEU
+Argentina,21481|Cristina,lexico,NEU
+Argentina,21535|Cristina,lexico,NEU
+Argentina,21535|Frente de Todos,lexico,NEU
+Argentina,21576|la izquierda,lexico,NEG
+Argentina,21622|Mauricio Macri,lexico,NEU
+Argentina,21622|Alberto Fernández,lexico,NEU
+Argentina,21713|Alberto Fernández,lexico,POS
+Argentina,21718|Macri,lexico,NEU
+Argentina,21718|Cristina Kirchner,lexico,NEU
+Argentina,21776|José Luis Espert,lexico,NEG
+Argentina,21780|Mauricio Macri,lexico,NEG
+Argentina,21827|Alberto F,lexico,NEG
+Argentina,21848|Macri,lexico,POS
+Argentina,21848|Frente de Todos,lexico,POS
+Argentina,21894|Macri,lexico,NEG
+Argentina,21894|Fernández,lexico,NEG
+Argentina,21928|Alberto Fernández,lexico,NEG
+Argentina,22066|Alberto Fernández,lexico,NEU
+Argentina,22068|Alberto Fernández,lexico,POS
+Argentina,22104|Mauricio Macri,lexico,NEU
+Argentina,22111|Juntos por el Cambio,lexico,NEG
+Argentina,22145|Alberto Fernández,lexico,NEG
+Argentina,22154|Macri,lexico,NEU
+Argentina,22154|Alberto,lexico,NEU
+Argentina,22176|Alberto Fernández,lexico,NEG
+Argentina,22192|Macri,lexico,POS
+Argentina,22202|Alberto,lexico,POS
+Argentina,22225|Cambiemos,lexico,NEU
+Argentina,22335|Alberto Fernández,lexico,NEG
+Argentina,22336|Cristina,lexico,NEU
+Argentina,22381|Alberto Fernández,lexico,NEG
+Argentina,22388|Macri,lexico,NEU
+Argentina,22388|Alberto Fernández,lexico,NEU
+Argentina,22405|Alberto,lexico,POS
+Argentina,22428|Juntos por el Cambio,lexico,NEU
+Argentina,22429|peronismo,lexico,NEU
+Argentina,22442|FIT - Unidad,lexico,POS
+Argentina,22450|Alberto Fernández,lexico,NEG
+Argentina,22496|Mauricio Macri,lexico,NEG
+Argentina,22497|Macri,lexico,NEG
+Argentina,22545|peronismo,lexico,NEG
+Argentina,22573|Alberto Fernández,lexico,NEG
+Argentina,22577|Mauricio Macri,lexico,NEU
+Argentina,22611|Alberto Fernández,lexico,POS
+Colombia,1,pysentimiento,NEG
+Colombia,2,pysentimiento,NEG
+Colombia,3,pysentimiento,NEU
+Colombia,4,pysentimiento,POS
+Colombia,5,pysentimiento,NEU
+Colombia,6,pysentimiento,NEU
+Colombia,7,pysentimiento,NEG
+Colombia,8,pysentimiento,NEG
+Colombia,9,pysentimiento,NEG
+Colombia,10,pysentimiento,POS
+Colombia,11,pysentimiento,POS
+Colombia,12,pysentimiento,NEG
+Colombia,13,pysentimiento,NEG
+Colombia,14,pysentimiento,POS
+Colombia,15,pysentimiento,NEU
+Colombia,16,pysentimiento,POS
+Colombia,17,pysentimiento,NEU
+Colombia,18,pysentimiento,NEU
+Colombia,19,pysentimiento,POS
+Colombia,20,pysentimiento,NEG
+Colombia,21,pysentimiento,NEG
+Colombia,22,pysentimiento,NEU
+Colombia,23,pysentimiento,POS
+Colombia,24,pysentimiento,NEG
+Colombia,25,pysentimiento,NEU
+Colombia,26,pysentimiento,NEU
+Colombia,27,pysentimiento,NEG
+Colombia,28,pysentimiento,POS
+Colombia,29,pysentimiento,NEU
+Colombia,30,pysentimiento,POS
+Colombia,31,pysentimiento,NEG
+Colombia,32,pysentimiento,NEU
+Colombia,33,pysentimiento,POS
+Colombia,34,pysentimiento,NEU
+Colombia,35,pysentimiento,NEG
+Colombia,36,pysentimiento,POS
+Colombia,37,pysentimiento,NEG
+Colombia,38,pysentimiento,POS
+Colombia,39,pysentimiento,NEG
+Colombia,40,pysentimiento,NEG
+Colombia,41,pysentimiento,POS
+Colombia,42,pysentimiento,POS
+Colombia,43,pysentimiento,POS
+Colombia,44,pysentimiento,NEU
+Colombia,45,pysentimiento,POS
+Colombia,46,pysentimiento,POS
+Colombia,47,pysentimiento,NEU
+Colombia,48,pysentimiento,NEG
+Colombia,49,pysentimiento,NEU
+Colombia,50,pysentimiento,NEU
+Colombia,51,pysentimiento,POS
+Colombia,52,pysentimiento,POS
+Colombia,53,pysentimiento,NEG
+Colombia,54,pysentimiento,NEG
+Colombia,55,pysentimiento,NEU
+Colombia,56,pysentimiento,POS
+Colombia,57,pysentimiento,POS
+Colombia,58,pysentimiento,NEG
+Colombia,59,pysentimiento,NEG
+Colombia,60,pysentimiento,NEG
+Colombia,61,pysentimiento,NEG
+Colombia,62,pysentimiento,NEG
+Colombia,63,pysentimiento,NEG
+Colombia,64,pysentimiento,POS
+Colombia,65,pysentimiento,POS
+Colombia,66,pysentimiento,NEU
+Colombia,67,pysentimiento,POS
+Colombia,68,pysentimiento,POS
+Colombia,69,pysentimiento,POS
+Colombia,70,pysentimiento,POS
+Colombia,71,pysentimiento,NEG
+Colombia,72,pysentimiento,POS
+Colombia,73,pysentimiento,POS
+Colombia,74,pysentimiento,POS
+Colombia,75,pysentimiento,NEG
+Colombia,76,pysentimiento,NEG
+Colombia,77,pysentimiento,NEU
+Colombia,78,pysentimiento,NEG
+Colombia,79,pysentimiento,NEG
+Colombia,80,pysentimiento,NEU
+Colombia,81,pysentimiento,POS
+Colombia,82,pysentimiento,POS
+Colombia,83,pysentimiento,NEG
+Colombia,84,pysentimiento,POS
+Colombia,85,pysentimiento,POS
+Colombia,86,pysentimiento,NEU
+Colombia,87,pysentimiento,NEG
+Colombia,88,pysentimiento,POS
+Colombia,89,pysentimiento,NEU
+Colombia,90,pysentimiento,NEG
+Colombia,91,pysentimiento,POS
+Colombia,92,pysentimiento,POS
+Colombia,93,pysentimiento,NEU
+Colombia,94,pysentimiento,NEU
+Colombia,95,pysentimiento,POS
+Colombia,96,pysentimiento,NEU
+Colombia,97,pysentimiento,POS
+Colombia,98,pysentimiento,POS
+Colombia,99,pysentimiento,POS
+Colombia,100,pysentimiento,POS
+Colombia,101,pysentimiento,NEG
+Colombia,102,pysentimiento,NEG
+Colombia,103,pysentimiento,NEG
+Colombia,104,pysentimiento,NEU
+Colombia,105,pysentimiento,POS
+Colombia,106,pysentimiento,NEG
+Colombia,107,pysentimiento,POS
+Colombia,108,pysentimiento,NEG
+Colombia,109,pysentimiento,POS
+Colombia,110,pysentimiento,POS
+Colombia,111,pysentimiento,NEG
+Colombia,112,pysentimiento,NEG
+Colombia,113,pysentimiento,NEG
+Colombia,114,pysentimiento,POS
+Colombia,115,pysentimiento,NEG
+Colombia,116,pysentimiento,NEG
+Colombia,117,pysentimiento,NEU
+Colombia,118,pysentimiento,NEU
+Colombia,119,pysentimiento,POS
+Colombia,120,pysentimiento,NEU
+Colombia,121,pysentimiento,POS
+Colombia,122,pysentimiento,POS
+Colombia,123,pysentimiento,NEG
+Colombia,124,pysentimiento,POS
+Colombia,125,pysentimiento,POS
+Colombia,126,pysentimiento,POS
+Colombia,127,pysentimiento,POS
+Colombia,128,pysentimiento,NEG
+Colombia,129,pysentimiento,NEG
+Colombia,130,pysentimiento,NEU
+Colombia,131,pysentimiento,POS
+Colombia,132,pysentimiento,NEG
+Colombia,133,pysentimiento,NEG
+Colombia,134,pysentimiento,POS
+Colombia,135,pysentimiento,NEG
+Colombia,136,pysentimiento,POS
+Colombia,137,pysentimiento,NEU
+Colombia,138,pysentimiento,NEU
+Colombia,139,pysentimiento,NEG
+Colombia,140,pysentimiento,NEU
+Colombia,141,pysentimiento,NEG
+Colombia,142,pysentimiento,NEG
+Colombia,143,pysentimiento,POS
+Colombia,144,pysentimiento,NEU
+Colombia,145,pysentimiento,POS
+Colombia,146,pysentimiento,NEU
+Colombia,147,pysentimiento,POS
+Colombia,148,pysentimiento,NEU
+Colombia,149,pysentimiento,POS
+Colombia,150,pysentimiento,NEG
+Argentina,82|izquierda,pysentimiento,POS
+Argentina,84|Urtubey,pysentimiento,NEG
+Argentina,263|Frente de Izquierda,pysentimiento,POS
+Argentina,270|izquierda,pysentimiento,POS
+Argentina,367|La izquierda,pysentimiento,NEU
+Argentina,375|Alberto Fernández,pysentimiento,NEU
+Argentina,469|Frente de Izquierda Unidad,pysentimiento,POS
+Argentina,488|Alberto Fernández,pysentimiento,NEU
+Argentina,635|Alberto Fernández,pysentimiento,POS
+Argentina,637|peronismo,pysentimiento,NEG
+Argentina,639|Alberto,pysentimiento,NEU
+Argentina,687|Macri,pysentimiento,POS
+Argentina,695|Lavagna,pysentimiento,NEG
+Argentina,704|Macri,pysentimiento,NEG
+Argentina,705|Frente de Izquierda Unidad,pysentimiento,POS
+Argentina,784|Alberto Fernández,pysentimiento,NEG
+Argentina,785|Alberto Fernández,pysentimiento,POS
+Argentina,1030|Macri,pysentimiento,NEG
+Argentina,1034|la izquierda,pysentimiento,POS
+Argentina,1080|Alberto Fernández,pysentimiento,POS
+Argentina,1089|Alberto Fernández,pysentimiento,POS
+Argentina,1266|Mauricio Macri,pysentimiento,POS
+Argentina,1278|Mauricio Macri,pysentimiento,POS
+Argentina,1286|Roberto Lavagna,pysentimiento,POS
+Argentina,1286|Mauricio Macri,pysentimiento,NEG
+Argentina,1337|Alberto Fernández,pysentimiento,POS
+Argentina,1337|Cristina,pysentimiento,POS
+Argentina,1436|peronismo,pysentimiento,POS
+Argentina,1437|Mauricio Macri,pysentimiento,POS
+Argentina,1517|Alberto Fernández,pysentimiento,NEU
+Argentina,1517|Cristina,pysentimiento,NEU
+Argentina,1518|Macri,pysentimiento,POS
+Argentina,1549|Macri,pysentimiento,NEG
+Argentina,1549|Alberto Fernández,pysentimiento,POS
+Argentina,1642|Macri,pysentimiento,NEG
+Argentina,1670|Mauricio Macri,pysentimiento,POS
+Argentina,1676|Alberto Fernández,pysentimiento,NEU
+Argentina,1754|Mauricio Macri,pysentimiento,NEG
+Argentina,1754|Alberto Fernández,pysentimiento,NEG
+Argentina,1758|Mauricio Macri,pysentimiento,POS
+Argentina,1762|Mauricio Macri,pysentimiento,POS
+Argentina,1762|Cambiemos,pysentimiento,POS
+Argentina,1772|Cambiemos,pysentimiento,NEU
+Argentina,2046|Mauricio Macri,pysentimiento,NEG
+Argentina,2061|Cambiemos,pysentimiento,POS
+Argentina,2061|kirchnerismo,pysentimiento,NEG
+Argentina,2109|Alberto,pysentimiento,NEG
+Argentina,2170|FIT,pysentimiento,POS
+Argentina,2233|Frente de Izquierda,pysentimiento,NEU
+Argentina,2233|FIT-U,pysentimiento,NEU
+Argentina,2381|Cambiemos,pysentimiento,POS
+Argentina,2423|Gobierno,pysentimiento,POS
+Argentina,2423|Alberto Fernández,pysentimiento,NEG
+Argentina,2425|Mauricio Macri,pysentimiento,NEG
+Argentina,2436|Alberto Fernández,pysentimiento,NEG
+Argentina,2438|Alberto Fernández,pysentimiento,NEU
+Argentina,2479|Macri,pysentimiento,NEU
+Argentina,2502|Macri,pysentimiento,NEG
+Argentina,2508|Macri,pysentimiento,NEG
+Argentina,2635|Roberto Lavagna,pysentimiento,NEU
+Argentina,2706|Alberto Fernández,pysentimiento,POS
+Argentina,2707|Alberto Fernández,pysentimiento,NEG
+Argentina,2719|Cristina Kirchner,pysentimiento,NEG
+Argentina,2724|Mauricio Macri,pysentimiento,NEG
+Argentina,2793|Alberto,pysentimiento,NEG
+Argentina,2794|Alberto,pysentimiento,NEU
+Argentina,2818|Alberto F,pysentimiento,POS
+Argentina,2821|Macri,pysentimiento,NEU
+Argentina,2829|Macri,pysentimiento,POS
+Argentina,2891|Alberto Fernández,pysentimiento,POS
+Argentina,2898|Mauricio Macri,pysentimiento,POS
+Argentina,2974|Macri,pysentimiento,NEG
+Argentina,3022|Macri,pysentimiento,POS
+Argentina,3024|Macri,pysentimiento,NEG
+Argentina,3034|Alberto Fernández,pysentimiento,POS
+Argentina,3052|Lavagna,pysentimiento,NEG
+Argentina,3068|la izquierda,pysentimiento,POS
+Argentina,3079|Macri,pysentimiento,POS
+Argentina,3207|Mauricio Macri,pysentimiento,POS
+Argentina,3213|Macri,pysentimiento,NEU
+Argentina,3388|Roberto Lavagna,pysentimiento,NEU
+Argentina,3388|Mauricio Macri,pysentimiento,NEU
+Argentina,3388|Alberto Fernández,pysentimiento,NEU
+Argentina,3399|Roberto Lavagna,pysentimiento,POS
+Argentina,3436|Macri,pysentimiento,NEG
+Argentina,3714|Roberto Lavagna,pysentimiento,POS
+Argentina,3714|Macri,pysentimiento,NEG
+Argentina,3799|Macri,pysentimiento,POS
+Argentina,3803|Macri,pysentimiento,POS
+Argentina,3807|Macri,pysentimiento,NEG
+Argentina,3872|Macri,pysentimiento,NEU
+Argentina,3872|Alberto,pysentimiento,NEU
+Argentina,3872|Cristina,pysentimiento,NEU
+Argentina,3952|Pichetto,pysentimiento,POS
+Argentina,3952|Macri,pysentimiento,NEG
+Argentina,4012|Alberto Fernández,pysentimiento,NEU
+Argentina,4021|Del Caño,pysentimiento,POS
+Argentina,4021|izquierda,pysentimiento,POS
+Argentina,4026|Macri,pysentimiento,NEG
+Argentina,4056|Alberto Fernández,pysentimiento,NEG
+Argentina,4110|Mauricio Macri,pysentimiento,NEG
+Argentina,4184|Macri,pysentimiento,NEU
+Argentina,4209|Miguel Pichetto,pysentimiento,NEU
+Argentina,4244|Mauricio Macri,pysentimiento,POS
+Argentina,4375|Macri,pysentimiento,NEG
+Argentina,4377|Macri,pysentimiento,NEG
+Argentina,4599|Macri,pysentimiento,NEG
+Argentina,4599|Alberto Fernández,pysentimiento,POS
+Argentina,4607|Macri,pysentimiento,NEG
+Argentina,4609|Macri,pysentimiento,NEU
+Argentina,4656|Macri,pysentimiento,NEG
+Argentina,4656|Fernández,pysentimiento,NEG
+Argentina,4657|Miguel Pichetto,pysentimiento,NEU
+Argentina,4657|Macri,pysentimiento,NEG
+Argentina,4686|Macri,pysentimiento,NEG
+Argentina,4736|Lavagna,pysentimiento,POS
+Argentina,4783|Nico del Caño,pysentimiento,NEU
+Argentina,4793|Macri,pysentimiento,NEG
+Argentina,4840|Alberto Fernández,pysentimiento,NEG
+Argentina,4840|kirchnerismo,pysentimiento,NEG
+Argentina,4852|Frente de Todos,pysentimiento,NEG
+Argentina,4852|Alberto Fernández,pysentimiento,NEG
+Argentina,4855|Alberto Fernández,pysentimiento,NEU
+Argentina,4857|Mauricio Macri,pysentimiento,POS
+Argentina,4857|Cristina,pysentimiento,POS
+Argentina,4892|Macri,pysentimiento,NEG
+Argentina,4892|Alberto Fernández,pysentimiento,NEG
+Argentina,4898|peronismo,pysentimiento,NEG
+Argentina,5069|Macri,pysentimiento,NEG
+Argentina,5075|Mauricio Macri,pysentimiento,NEU
+Argentina,5078|Miguel Pichetto,pysentimiento,NEG
+Argentina,5122|Alberto Fernández,pysentimiento,POS
+Argentina,5122|Cristina,pysentimiento,POS
+Argentina,5286|Urtubey,pysentimiento,NEU
+Argentina,5286|Alberto Fernández,pysentimiento,NEU
+Argentina,5355|Pichetto,pysentimiento,POS
+Argentina,5437|FIT,pysentimiento,NEU
+Argentina,5453|Alberto,pysentimiento,POS
+Argentina,5465|Alberto Fernández,pysentimiento,NEU
+Argentina,5512|Macri,pysentimiento,NEU
+Argentina,5543|Macri,pysentimiento,POS
+Argentina,5571|Alberto Fernández,pysentimiento,NEG
+Argentina,5582|Cristina,pysentimiento,NEU
+Argentina,5584|Macri,pysentimiento,NEU
+Argentina,5611|Pichetto,pysentimiento,POS
+Argentina,5620|Macri,pysentimiento,NEG
+Argentina,5630|Alberto Fernández,pysentimiento,POS
+Argentina,5703|Nicolás del Caño,pysentimiento,POS
+Argentina,5707|Frente de Izquierda,pysentimiento,NEU
+Argentina,5784|Urtubey,pysentimiento,NEU
+Argentina,5804|este gobierno,pysentimiento,NEG
+Argentina,5804|Alberto Fernández,pysentimiento,NEG
+Argentina,5804|gobierno k,pysentimiento,NEG
+Argentina,5876|Macri,pysentimiento,NEU
+Argentina,6004|Mauricio Macri,pysentimiento,POS
+Argentina,6011|Mauricio Macri,pysentimiento,NEG
+Argentina,6283|Macri,pysentimiento,NEG
+Argentina,6411|Macri,pysentimiento,NEG
+Argentina,6413|Espert,pysentimiento,NEG
+Argentina,6413|Alberto Fernández,pysentimiento,NEU
+Argentina,6437|Alberto Fernández,pysentimiento,NEU
+Argentina,6464|Macri,pysentimiento,NEU
+Argentina,6475|Alberto Fernández,pysentimiento,NEU
+Argentina,6500|Macri,pysentimiento,POS
+Argentina,6501|Cambiemos,pysentimiento,NEG
+Argentina,6519|Alberto F,pysentimiento,NEU
+Argentina,6522|Pichetto,pysentimiento,NEG
+Argentina,6535|Espert,pysentimiento,NEG
+Argentina,6547|Alberto Fernández,pysentimiento,NEU
+Argentina,6643|Alberto Fernández,pysentimiento,NEG
+Argentina,6664|fit,pysentimiento,NEU
+Argentina,6680|Mauricio Macri,pysentimiento,POS
+Argentina,6699|Macri,pysentimiento,POS
+Argentina,6867|Mauricio Macri,pysentimiento,POS
+Argentina,6871|Frente de Izquierda,pysentimiento,NEU
+Argentina,6905|Macri,pysentimiento,NEG
+Argentina,7057|Mauricio Macri,pysentimiento,POS
+Argentina,7057|Alberto Fernández,pysentimiento,NEG
+Argentina,7158|Lavagna,pysentimiento,POS
+Argentina,7186|Macri,pysentimiento,NEG
+Argentina,7198|FIT,pysentimiento,POS
+Argentina,7214|Macri,pysentimiento,POS
+Argentina,7226|Alberto Fernández,pysentimiento,POS
+Argentina,7230|Frente de Izquierda,pysentimiento,NEU
+Argentina,7243|Frente de Izquierda Unidad,pysentimiento,NEU
+Argentina,7248|Macri,pysentimiento,NEG
+Argentina,7248|Pichetto,pysentimiento,NEG
+Argentina,7253|FIT Unidad,pysentimiento,POS
+Argentina,7256|Pichetto,pysentimiento,NEU
+Argentina,7263|Frente de Izquierda Unidad,pysentimiento,POS
+Argentina,7341|Juan Manuel Urtubey,pysentimiento,POS
+Argentina,7427|Mauricio Macri,pysentimiento,NEG
+Argentina,7427|Alberto Fernández,pysentimiento,POS
+Argentina,7437|Cristina Kirchner,pysentimiento,NEG
+Argentina,7502|Alberto F,pysentimiento,POS
+Argentina,7667|Mauricio Macri,pysentimiento,NEG
+Argentina,7667|Alberto Fernández,pysentimiento,NEG
+Argentina,7689|Alberto Fernández,pysentimiento,NEU
+Argentina,7740|Macri,pysentimiento,POS
+Argentina,7746|Alberto Fernández,pysentimiento,POS
+Argentina,7786|Macri,pysentimiento,NEG
+Argentina,7794|La izquierda,pysentimiento,POS
+Argentina,7794|peronismo,pysentimiento,NEG
+Argentina,7796|Macri,pysentimiento,NEU
+Argentina,7796|Cristina,pysentimiento,NEU
+Argentina,7797|Macri,pysentimiento,NEG
+Argentina,7884|Pichetto,pysentimiento,NEG
+Argentina,7896|lista Unidad del Frente de Izquierda,pysentimiento,NEU
+Argentina,7936|Mauricio Macri,pysentimiento,POS
+Argentina,7946|Mauricio Macri,pysentimiento,NEG
+Argentina,7946|Alberto Fernández,pysentimiento,POS
+Argentina,8062|Alberto Fernández,pysentimiento,NEU
+Argentina,8072|Mauricio Macri,pysentimiento,POS
+Argentina,8288|Alberto Fernández,pysentimiento,NEU
+Argentina,8301|Alberto Fernández,pysentimiento,POS
+Argentina,8313|Macri,pysentimiento,NEG
+Argentina,8314|Alberto Fernández,pysentimiento,NEG
+Argentina,8315|Pichetto,pysentimiento,NEG
+Argentina,8317|Lavagna,pysentimiento,POS
+Argentina,8392|Pichetto,pysentimiento,NEG
+Argentina,8396|Cristina,pysentimiento,NEU
+Argentina,8398|Macri,pysentimiento,POS
+Argentina,8403|Lavagna,pysentimiento,NEU
+Argentina,8403|Macri,pysentimiento,NEU
+Argentina,8407|Macri,pysentimiento,NEG
+Argentina,8513|Macri,pysentimiento,NEG
+Argentina,8563|FIT Unidad,pysentimiento,POS
+Argentina,8564|Macri,pysentimiento,NEG
+Argentina,8641|Mauricio Macri,pysentimiento,NEU
+Argentina,8671|Alberto Fernández,pysentimiento,POS
+Argentina,8678|Alberto Fernández,pysentimiento,NEU
+Argentina,8811|Alberto Fernández,pysentimiento,NEG
+Argentina,8868|Alberto Fernández,pysentimiento,POS
+Argentina,8876|Mauricio Macri,pysentimiento,NEG
+Argentina,8913|FIT,pysentimiento,POS
+Argentina,8947|Macri,pysentimiento,NEG
+Argentina,8948|Alberto Fernández,pysentimiento,POS
+Argentina,9172|Mauricio Macri,pysentimiento,NEU
+Argentina,9175|peronismo,pysentimiento,NEU
+Argentina,9260|Alberto,pysentimiento,POS
+Argentina,9262|Alberto Fernández,pysentimiento,NEU
+Argentina,9277|Macri,pysentimiento,POS
+Argentina,9308|PRO,pysentimiento,NEU
+Argentina,9348|Lavagna,pysentimiento,POS
+Argentina,9348|Macri,pysentimiento,NEG
+Argentina,9348|Alberto Fernández,pysentimiento,NEG
+Argentina,9392|Alberto Fernández,pysentimiento,POS
+Argentina,9395|Macri,pysentimiento,NEG
+Argentina,9415|Alberto Fernández,pysentimiento,POS
+Argentina,9470|Alberto Fernández,pysentimiento,NEU
+Argentina,9520|Macri,pysentimiento,NEG
+Argentina,9577|FIT,pysentimiento,POS
+Argentina,9702|Frente de Izquierda,pysentimiento,POS
+Argentina,9887|Alberto F,pysentimiento,NEU
+Argentina,10113|Macri,pysentimiento,NEG
+Argentina,10113|Alberto,pysentimiento,NEG
+Argentina,10137|Mauricio Macri,pysentimiento,NEU
+Argentina,10208|Macri,pysentimiento,NEG
+Argentina,10208|Alberto,pysentimiento,NEG
+Argentina,10209|Macri,pysentimiento,NEG
+Argentina,10210|Macri,pysentimiento,POS
+Argentina,10249|Alberto Fernández,pysentimiento,POS
+Argentina,10249|peronismo,pysentimiento,POS
+Argentina,10282|Alberto Fernández,pysentimiento,NEU
+Argentina,10295|Macri,pysentimiento,NEG
+Argentina,10310|Macri,pysentimiento,NEU
+Argentina,10317|Mauricio,pysentimiento,NEU
+Argentina,10317|Alberto,pysentimiento,NEU
+Argentina,10357|Macri,pysentimiento,NEU
+Argentina,10369|Lavagna,pysentimiento,POS
+Argentina,10443|la izquierda,pysentimiento,NEU
+Argentina,10472|Macri,pysentimiento,NEG
+Argentina,10549|Macri,pysentimiento,NEU
+Argentina,10747|Mauricio Macri,pysentimiento,NEU
+Argentina,10748|gobierno,pysentimiento,NEG
+Argentina,10748|Alberto Fernández,pysentimiento,POS
+Argentina,10771|Mauricio Macri,pysentimiento,NEG
+Argentina,10773|Mauricio Macri,pysentimiento,POS
+Argentina,10857|Macri,pysentimiento,NEG
+Argentina,10865|Macri,pysentimiento,NEG
+Argentina,10865|Alberto Fernández,pysentimiento,POS
+Argentina,10983|Alberto Fernández,pysentimiento,NEU
+Argentina,11031|PRO,pysentimiento,NEG
+Argentina,11032|Mauricio Macri,pysentimiento,POS
+Argentina,11034|Macri,pysentimiento,NEG
+Argentina,11035|Alberto Fernández,pysentimiento,POS
+Argentina,11043|Mauricio Macri,pysentimiento,NEU
+Argentina,11115|peronismo,pysentimiento,NEG
+Argentina,11159|Alberto,pysentimiento,NEU
+Argentina,11199|Macri,pysentimiento,POS
+Argentina,11257|Macri,pysentimiento,NEG
+Argentina,11257|Alberto Fernández,pysentimiento,NEG
+Argentina,11271|Alberto Fernández,pysentimiento,POS
+Argentina,11271|Cristina,pysentimiento,POS
+Argentina,11280|Macri,pysentimiento,NEG
+Argentina,11386|Del Caño,pysentimiento,POS
+Argentina,11392|Alberto,pysentimiento,NEU
+Argentina,11504|Mauricio Macri,pysentimiento,POS
+Argentina,11520|Juntos por el Cambio,pysentimiento,NEG
+Argentina,11682|Alberto,pysentimiento,NEU
+Argentina,11724|Alberto Fernández,pysentimiento,POS
+Argentina,11841|Macri,pysentimiento,NEG
+Argentina,11936|Miguel Ángel Pichetto,pysentimiento,POS
+Argentina,11936|kirchnerismo,pysentimiento,NEG
+Argentina,11990|Alberto Fernández,pysentimiento,NEU
+Argentina,12119|Urtubey,pysentimiento,POS
+Argentina,12143|Macri,pysentimiento,NEG
+Argentina,12305|Mauricio Macri,pysentimiento,POS
+Argentina,12340|Alberto Fernández,pysentimiento,POS
+Argentina,12345|Macri,pysentimiento,NEG
+Argentina,12406|Mauricio Macri,pysentimiento,POS
+Argentina,12475|Mauricio Macri,pysentimiento,POS
+Argentina,12475|Alberto Fernández,pysentimiento,POS
+Argentina,12477|Roberto Lavagna,pysentimiento,NEU
+Argentina,12677|Alberto Fernández,pysentimiento,NEG
+Argentina,12688|Mauricio Macri,pysentimiento,NEU
+Argentina,12756|Mauricio Macri,pysentimiento,NEU
+Argentina,12757|Lavagna,pysentimiento,POS
+Argentina,12866|Macri,pysentimiento,NEU
+Argentina,12918|Macri,pysentimiento,NEG
+Argentina,12937|Cristina Fernández de Kirchner,pysentimiento,NEU
+Argentina,12944|Mauricio Macri,pysentimiento,NEU
+Argentina,12962|Mauricio Macri,pysentimiento,NEU
+Argentina,12964|Mauricio Macri,pysentimiento,POS
+Argentina,13060|Alberto Fernández,pysentimiento,POS
+Argentina,13061|Alberto Fernández,pysentimiento,NEU
+Argentina,13074|Miguel Ángel Pichetto,pysentimiento,NEU
+Argentina,13082|Mauricio Macri,pysentimiento,NEU
+Argentina,13082|Alberto Fernández,pysentimiento,NEU
+Argentina,13083|Alberto Fernández,pysentimiento,NEG
+Argentina,13149|Macri,pysentimiento,NEG
+Argentina,13153|Lavagna,pysentimiento,NEU
+Argentina,13153|Macri,pysentimiento,NEG
+Argentina,13153|Alberto F,pysentimiento,NEU
+Argentina,13153|CFK,pysentimiento,NEU
+Argentina,13352|Alberto Fernández,pysentimiento,NEU
+Argentina,13376|Mauricio Macri,pysentimiento,NEU
+Argentina,13376|Alberto Fernández,pysentimiento,NEU
+Argentina,13432|Macri,pysentimiento,NEU
+Argentina,13432|Alberto,pysentimiento,NEU
+Argentina,13434|Del Caño,pysentimiento,POS
+Argentina,13434|FIT,pysentimiento,NEU
+Argentina,13487|José Luis Espert,pysentimiento,POS
+Argentina,13523|Del Caño,pysentimiento,NEU
+Argentina,13526|Macri,pysentimiento,NEU
+Argentina,13563|Macri,pysentimiento,NEG
+Argentina,13563|Alberto,pysentimiento,NEG
+Argentina,13575|Mauricio Macri,pysentimiento,NEG
+Argentina,13575|Alberto Fernández,pysentimiento,NEG
+Argentina,13620|Del Caño,pysentimiento,POS
+Argentina,13659|Lavagna,pysentimiento,POS
+Argentina,13681|Macri,pysentimiento,NEG
+Argentina,13793|Mauricio Macri,pysentimiento,NEG
+Argentina,13793|Alberto Fernández,pysentimiento,NEG
+Argentina,13801|Mauricio Macri,pysentimiento,POS
+Argentina,13801|Alberto Fernández,pysentimiento,NEG
+Argentina,13807|Mauricio Macri,pysentimiento,POS
+Argentina,13808|Alberto Fernández,pysentimiento,NEG
+Argentina,13814|Mauricio Macri,pysentimiento,NEU
+Argentina,13816|Mauricio Macri,pysentimiento,POS
+Argentina,13816|Alberto Fernández,pysentimiento,POS
+Argentina,13874|Lavagna,pysentimiento,NEU
+Argentina,13874|Alberto,pysentimiento,NEG
+Argentina,14029|Alberto Fernández,pysentimiento,NEG
+Argentina,14065|Macri,pysentimiento,NEG
+Argentina,14076|Cristina Kirchner,pysentimiento,POS
+Argentina,14085|Alberto Fernández,pysentimiento,NEG
+Argentina,14158|Macri,pysentimiento,NEG
+Argentina,14162|Cambiemos,pysentimiento,NEG
+Argentina,14187|Macri,pysentimiento,NEG
+Argentina,14237|José Luis Espert,pysentimiento,POS
+Argentina,14239|Macri,pysentimiento,NEG
+Argentina,14239|Nicolás del Caño,pysentimiento,POS
+Argentina,14239|Fernández,pysentimiento,NEG
+Argentina,14240|Macri,pysentimiento,NEG
+Argentina,14240|Fernández,pysentimiento,NEG
+Argentina,14241|Cristina Kirchner,pysentimiento,NEU
+Argentina,14331|Macri,pysentimiento,NEG
+Argentina,14331|Fernández,pysentimiento,POS
+Argentina,14333|Del Caño,pysentimiento,POS
+Argentina,14335|Macri,pysentimiento,NEG
+Argentina,14335|Frente de Izquierda,pysentimiento,POS
+Argentina,14335|peronismo,pysentimiento,NEG
+Argentina,14336|Del Caño,pysentimiento,POS
+Argentina,14337|Del Caño,pysentimiento,NEU
+Argentina,14359|Macri,pysentimiento,NEU
+Argentina,14359|Fernández,pysentimiento,NEG
+Argentina,14394|Miguel Ángel Pichetto,pysentimiento,NEU
+Argentina,14395|Mauricio Macri,pysentimiento,POS
+Argentina,14436|Macri,pysentimiento,POS
+Argentina,14440|Cristina Kirchner,pysentimiento,POS
+Argentina,14508|Mauricio Macri,pysentimiento,NEU
+Argentina,14599|Mauricio Macri,pysentimiento,NEU
+Argentina,14599|Alberto Fernández,pysentimiento,NEU
+Argentina,14655|Alberto Fernández,pysentimiento,NEU
+Argentina,14793|Alberto Fernández,pysentimiento,NEU
+Argentina,14820|Alberto Fernández,pysentimiento,NEU
+Argentina,14937|Macri,pysentimiento,NEG
+Argentina,15008|Cambiemos,pysentimiento,NEU
+Argentina,15124|Macri,pysentimiento,POS
+Argentina,15150|Lavagna,pysentimiento,POS
+Argentina,15171|Macri,pysentimiento,NEG
+Argentina,15236|Mauricio Macri,pysentimiento,NEG
+Argentina,15236|Cristina Kirchner,pysentimiento,POS
+Argentina,15273|Macri,pysentimiento,NEU
+Argentina,15308|Macri,pysentimiento,NEG
+Argentina,15308|Cristina,pysentimiento,NEU
+Argentina,15341|Cristina,pysentimiento,NEG
+Argentina,15360|Macri,pysentimiento,NEG
+Argentina,15360|Alberto,pysentimiento,NEG
+Argentina,15363|Mauricio Macri,pysentimiento,POS
+Argentina,15507|Fernández,pysentimiento,NEG
+Argentina,15529|Alberto Fernández,pysentimiento,POS
+Argentina,15567|Macri,pysentimiento,POS
+Argentina,15586|Alberto Fernández,pysentimiento,POS
+Argentina,15587|Cristina,pysentimiento,NEU
+Argentina,15843|Alberto Fernández,pysentimiento,POS
+Argentina,15843|kirchnerismo,pysentimiento,NEG
+Argentina,15844|Mauricio Macri,pysentimiento,NEU
+Argentina,15856|Roberto Lavagna,pysentimiento,POS
+Argentina,15856|Gobierno,pysentimiento,NEG
+Argentina,15910|Macri,pysentimiento,NEG
+Argentina,16050|Lavagna,pysentimiento,POS
+Argentina,16050|Urtubey,pysentimiento,POS
+Argentina,16050|Macri,pysentimiento,NEG
+Argentina,16050|Fernández,pysentimiento,NEG
+Argentina,16134|Lavagna,pysentimiento,POS
+Argentina,16134|Gobierno,pysentimiento,NEG
+Argentina,16139|Macri,pysentimiento,NEG
+Argentina,16167|Macri,pysentimiento,POS
+Argentina,16206|Pichetto,pysentimiento,NEU
+Argentina,16232|Macri,pysentimiento,NEG
+Argentina,16237|Macri,pysentimiento,NEG
+Argentina,16255|Gobierno,pysentimiento,NEG
+Argentina,16255|Macri,pysentimiento,NEG
+Argentina,16279|Alberto Fernández,pysentimiento,POS
+Argentina,16314|Nicolás del Caño,pysentimiento,NEG
+Argentina,16356|la izquierda,pysentimiento,POS
+Argentina,16359|Mauricio Macri,pysentimiento,POS
+Argentina,16387|Roberto Lavagna,pysentimiento,POS
+Argentina,16411|Alberto Fernández,pysentimiento,POS
+Argentina,16411|Cristina Kirchner,pysentimiento,POS
+Argentina,16421|Mauricio Macri,pysentimiento,POS
+Argentina,16517|Alberto Fernández,pysentimiento,POS
+Argentina,16517|Cristina,pysentimiento,POS
+Argentina,16519|Cambiemos,pysentimiento,NEG
+Argentina,16541|Macri,pysentimiento,NEG
+Argentina,16666|Cambiemos,pysentimiento,NEG
+Argentina,16666|kirchnerismo,pysentimiento,POS
+Argentina,16840|Macri,pysentimiento,NEG
+Argentina,16856|FIT Unidad,pysentimiento,POS
+Argentina,16956|Fit,pysentimiento,NEU
+Argentina,17177|Macri,pysentimiento,NEG
+Argentina,17177|Fernández,pysentimiento,NEU
+Argentina,17191|Del Caño,pysentimiento,POS
+Argentina,17195|Del Caño,pysentimiento,POS
+Argentina,17195|la izquierda,pysentimiento,POS
+Argentina,17198|FIT Unidad,pysentimiento,NEU
+Argentina,17276|Mauricio Macri,pysentimiento,NEG
+Argentina,17276|Alberto Fernández,pysentimiento,NEU
+Argentina,17279|Alberto Fernández,pysentimiento,NEG
+Argentina,17279|Cristina Kirchner,pysentimiento,NEG
+Argentina,17350|Mauricio Macri,pysentimiento,NEU
+Argentina,17350|Alberto Fernández,pysentimiento,NEU
+Argentina,17375|Macri,pysentimiento,NEU
+Argentina,17468|Del Caño,pysentimiento,NEG
+Argentina,17658|Mauricio Macri,pysentimiento,POS
+Argentina,17661|Macri,pysentimiento,NEU
+Argentina,17661|Alberto F,pysentimiento,NEU
+Argentina,17663|Roberto Lavagna,pysentimiento,POS
+Argentina,17692|CFK,pysentimiento,NEU
+Argentina,17865|Mauricio Macri,pysentimiento,POS
+Argentina,17865|kirchnerismo,pysentimiento,NEG
+Argentina,18053|Macri,pysentimiento,NEG
+Argentina,18219|Pichetto,pysentimiento,POS
+Argentina,18241|Alberto Fernández,pysentimiento,NEG
+Argentina,18447|Alberto Fernández,pysentimiento,NEU
+Argentina,18448|Alberto Fernández,pysentimiento,NEU
+Argentina,18448|Cristina Kirchner,pysentimiento,NEU
+Argentina,18469|Mauricio Macri,pysentimiento,NEG
+Argentina,18469|Gómez Centurión,pysentimiento,NEG
+Argentina,18480|Roberto Lavagna,pysentimiento,POS
+Argentina,18498|Alberto Fernández,pysentimiento,NEU
+Argentina,18501|Lavagna,pysentimiento,NEU
+Argentina,18513|Macri,pysentimiento,POS
+Argentina,18534|Macri,pysentimiento,NEU
+Argentina,18580|Alberto Fernández,pysentimiento,POS
+Argentina,18730|Macri,pysentimiento,NEG
+Argentina,18776|Macri,pysentimiento,NEG
+Argentina,18776|Cristina Kirchner,pysentimiento,POS
+Argentina,18806|Macri,pysentimiento,NEU
+Argentina,18848|Alberto Fernández,pysentimiento,POS
+Argentina,18853|Cristina,pysentimiento,NEG
+Argentina,18853|Alberto,pysentimiento,NEG
+Argentina,18858|Alberto,pysentimiento,POS
+Argentina,18861|Lavagna,pysentimiento,POS
+Argentina,18916|Cristina Kirchner,pysentimiento,NEG
+Argentina,18917|Alberto Fernández,pysentimiento,POS
+Argentina,18955|Alberto Fernández,pysentimiento,POS
+Argentina,18986|Alberto Fernández,pysentimiento,NEU
+Argentina,18999|Macri,pysentimiento,POS
+Argentina,18999|Frente NOS,pysentimiento,NEG
+Argentina,18999|Gómez Centurión,pysentimiento,NEG
+Argentina,19002|Macri,pysentimiento,NEU
+Argentina,19017|peronismo,pysentimiento,NEU
+Argentina,19033|Alberto Fernández,pysentimiento,NEG
+Argentina,19053|Cristina Kirchner,pysentimiento,POS
+Argentina,19071|Alberto Fernández,pysentimiento,POS
+Argentina,19094|FIT Unidad,pysentimiento,NEU
+Argentina,19102|La izquierda,pysentimiento,POS
+Argentina,19125|Macri,pysentimiento,NEG
+Argentina,19126|Mauricio Macri,pysentimiento,NEG
+Argentina,19221|la izquierda,pysentimiento,NEU
+Argentina,19279|Lavagna,pysentimiento,NEG
+Argentina,19279|Pichetto,pysentimiento,POS
+Argentina,19307|Alberto Fernández,pysentimiento,POS
+Argentina,19429|Alberto Fernández,pysentimiento,POS
+Argentina,19429|Cristina Kirchner,pysentimiento,POS
+Argentina,19449|Roberto Lavagna,pysentimiento,POS
+Argentina,19461|Mauricio Macri,pysentimiento,POS
+Argentina,19504|FIT,pysentimiento,POS
+Argentina,19543|Macri,pysentimiento,NEU
+Argentina,19701|Macri,pysentimiento,NEG
+Argentina,19701|Alberto Fernández,pysentimiento,POS
+Argentina,19701|CFK,pysentimiento,POS
+Argentina,19703|Alberto Fernández,pysentimiento,NEU
+Argentina,19703|Cristina,pysentimiento,NEU
+Argentina,19722|Macri,pysentimiento,NEG
+Argentina,19732|Roberto Lavagna,pysentimiento,POS
+Argentina,19850|Macri,pysentimiento,NEG
+Argentina,19941|Macri,pysentimiento,NEU
+Argentina,19963|Macri,pysentimiento,POS
+Argentina,19970|Fernández,pysentimiento,NEU
+Argentina,19970|Cristina,pysentimiento,NEU
+Argentina,19972|Macri,pysentimiento,NEU
+Argentina,20019|la izquierda,pysentimiento,POS
+Argentina,20022|Del Caño,pysentimiento,POS
+Argentina,20023|Frente de Izquierda,pysentimiento,POS
+Argentina,20026|Frente de Izquierda Unidad,pysentimiento,POS
+Argentina,20028|Macri,pysentimiento,NEU
+Argentina,20028|Alberto Fernández,pysentimiento,NEU
+Argentina,20028|CFK,pysentimiento,NEU
+Argentina,20153|Mauricio Macri,pysentimiento,NEU
+Argentina,20206|Alberto,pysentimiento,POS
+Argentina,20206|Cristina,pysentimiento,POS
+Argentina,20230|Frente de Izquierda,pysentimiento,POS
+Argentina,20232|Mauricio Macri,pysentimiento,POS
+Argentina,20340|Alberto Fernández,pysentimiento,NEU
+Argentina,20607|Macri,pysentimiento,NEU
+Argentina,20689|Cristina,pysentimiento,NEG
+Argentina,20689|Alberto,pysentimiento,NEG
+Argentina,20871|Espert,pysentimiento,NEG
+Argentina,20885|Frente de Izquierda Unidad,pysentimiento,NEU
+Argentina,21073|Cristina Fernández de Kirchner,pysentimiento,NEU
+Argentina,21091|Mauricio Macri,pysentimiento,NEU
+Argentina,21170|Alberto Fernández,pysentimiento,NEU
+Argentina,21209|peronismo,pysentimiento,POS
+Argentina,21233|Mauricio Macri,pysentimiento,NEU
+Argentina,21233|Alberto Fernández,pysentimiento,NEU
+Argentina,21361|Mauricio Macri,pysentimiento,NEG
+Argentina,21361|Alberto Fernández,pysentimiento,POS
+Argentina,21368|Alberto Fernández,pysentimiento,NEU
+Argentina,21372|Alberto Fernández,pysentimiento,NEU
+Argentina,21412|Alberto Fernández,pysentimiento,NEU
+Argentina,21481|Cristina,pysentimiento,NEU
+Argentina,21535|Cristina,pysentimiento,NEU
+Argentina,21535|Frente de Todos,pysentimiento,NEU
+Argentina,21576|la izquierda,pysentimiento,NEU
+Argentina,21622|Mauricio Macri,pysentimiento,NEU
+Argentina,21622|Alberto Fernández,pysentimiento,NEU
+Argentina,21713|Alberto Fernández,pysentimiento,POS
+Argentina,21718|Macri,pysentimiento,POS
+Argentina,21718|Cristina Kirchner,pysentimiento,POS
+Argentina,21776|José Luis Espert,pysentimiento,NEU
+Argentina,21780|Mauricio Macri,pysentimiento,NEU
+Argentina,21827|Alberto F,pysentimiento,POS
+Argentina,21848|Macri,pysentimiento,NEU
+Argentina,21848|Frente de Todos,pysentimiento,NEU
+Argentina,21894|Macri,pysentimiento,POS
+Argentina,21894|Fernández,pysentimiento,POS
+Argentina,21928|Alberto Fernández,pysentimiento,POS
+Argentina,22066|Alberto Fernández,pysentimiento,NEU
+Argentina,22068|Alberto Fernández,pysentimiento,POS
+Argentina,22104|Mauricio Macri,pysentimiento,POS
+Argentina,22111|Juntos por el Cambio,pysentimiento,NEU
+Argentina,22145|Alberto Fernández,pysentimiento,NEU
+Argentina,22154|Macri,pysentimiento,POS
+Argentina,22154|Alberto,pysentimiento,POS
+Argentina,22176|Alberto Fernández,pysentimiento,POS
+Argentina,22192|Macri,pysentimiento,NEG
+Argentina,22202|Alberto,pysentimiento,POS
+Argentina,22225|Cambiemos,pysentimiento,NEU
+Argentina,22335|Alberto Fernández,pysentimiento,POS
+Argentina,22336|Cristina,pysentimiento,NEU
+Argentina,22381|Alberto Fernández,pysentimiento,NEG
+Argentina,22388|Macri,pysentimiento,NEG
+Argentina,22388|Alberto Fernández,pysentimiento,POS
+Argentina,22405|Alberto,pysentimiento,NEU
+Argentina,22428|Juntos por el Cambio,pysentimiento,NEU
+Argentina,22429|peronismo,pysentimiento,POS
+Argentina,22442|FIT - Unidad,pysentimiento,POS
+Argentina,22450|Alberto Fernández,pysentimiento,POS
+Argentina,22496|Mauricio Macri,pysentimiento,NEU
+Argentina,22497|Macri,pysentimiento,NEU
+Argentina,22545|peronismo,pysentimiento,NEG
+Argentina,22573|Alberto Fernández,pysentimiento,POS
+Argentina,22577|Mauricio Macri,pysentimiento,POS
+Argentina,22611|Alberto Fernández,pysentimiento,POS
+Colombia,1,haiku,NEU
+Colombia,2,haiku,NEG
+Colombia,3,haiku,NEG
+Colombia,4,haiku,NEU
+Colombia,5,haiku,NEU
+Colombia,6,haiku,NEU
+Colombia,7,haiku,NEU
+Colombia,8,haiku,NEG
+Colombia,9,haiku,NEU
+Colombia,10,haiku,NEU
+Colombia,11,haiku,NEU
+Colombia,12,haiku,NEU
+Colombia,13,haiku,NEU
+Colombia,14,haiku,POS
+Colombia,15,haiku,NEU
+Colombia,16,haiku,NEU
+Colombia,17,haiku,NEU
+Colombia,18,haiku,NEU
+Colombia,19,haiku,NEU
+Colombia,20,haiku,NEU
+Colombia,21,haiku,NEG
+Colombia,22,haiku,NEG
+Colombia,23,haiku,NEU
+Colombia,24,haiku,NEG
+Colombia,25,haiku,POS
+Colombia,26,haiku,NEU
+Colombia,27,haiku,NEU
+Colombia,28,haiku,NEU
+Colombia,29,haiku,NEU
+Colombia,30,haiku,NEU
+Colombia,31,haiku,POS
+Colombia,32,haiku,NEU
+Colombia,33,haiku,NEU
+Colombia,34,haiku,NEU
+Colombia,35,haiku,NEG
+Colombia,36,haiku,NEU
+Colombia,37,haiku,NEU
+Colombia,38,haiku,NEG
+Colombia,39,haiku,NEG
+Colombia,40,haiku,NEU
+Colombia,41,haiku,NEU
+Colombia,42,haiku,NEU
+Colombia,43,haiku,NEU
+Colombia,44,haiku,NEU
+Colombia,45,haiku,NEU
+Colombia,46,haiku,POS
+Colombia,47,haiku,NEU
+Colombia,48,haiku,NEU
+Colombia,49,haiku,NEU
+Colombia,50,haiku,NEG
+Colombia,51,haiku,NEU
+Colombia,52,haiku,NEU
+Colombia,53,haiku,NEG
+Colombia,54,haiku,NEU
+Colombia,55,haiku,NEU
+Colombia,56,haiku,NEU
+Colombia,57,haiku,NEU
+Colombia,58,haiku,NEG
+Colombia,59,haiku,NEG
+Colombia,60,haiku,NEU
+Colombia,61,haiku,NEU
+Colombia,62,haiku,NEG
+Colombia,63,haiku,NEG
+Colombia,64,haiku,NEU
+Colombia,65,haiku,NEU
+Colombia,66,haiku,NEU
+Colombia,67,haiku,NEU
+Colombia,68,haiku,POS
+Colombia,69,haiku,NEU
+Colombia,70,haiku,NEU
+Colombia,71,haiku,NEU
+Colombia,72,haiku,NEU
+Colombia,73,haiku,NEG
+Colombia,74,haiku,NEU
+Colombia,75,haiku,NEG
+Colombia,76,haiku,NEG
+Colombia,77,haiku,NEU
+Colombia,78,haiku,NEU
+Colombia,79,haiku,NEU
+Colombia,80,haiku,NEU
+Colombia,81,haiku,NEU
+Colombia,82,haiku,NEG
+Colombia,83,haiku,NEU
+Colombia,84,haiku,NEU
+Colombia,85,haiku,POS
+Colombia,86,haiku,NEU
+Colombia,87,haiku,NEU
+Colombia,88,haiku,NEU
+Colombia,89,haiku,NEU
+Colombia,90,haiku,NEG
+Colombia,91,haiku,NEU
+Colombia,92,haiku,NEU
+Colombia,93,haiku,NEU
+Colombia,94,haiku,NEU
+Colombia,95,haiku,NEU
+Colombia,96,haiku,POS
+Colombia,97,haiku,NEU
+Colombia,98,haiku,NEU
+Colombia,99,haiku,NEU
+Colombia,100,haiku,NEU
+Colombia,101,haiku,NEU
+Colombia,102,haiku,NEG
+Colombia,103,haiku,NEU
+Colombia,104,haiku,NEU
+Colombia,105,haiku,POS
+Colombia,106,haiku,NEG
+Colombia,107,haiku,NEU
+Colombia,108,haiku,NEG
+Colombia,109,haiku,POS
+Colombia,110,haiku,NEU
+Colombia,111,haiku,NEU
+Colombia,112,haiku,NEU
+Colombia,113,haiku,NEU
+Colombia,114,haiku,NEU
+Colombia,115,haiku,NEU
+Colombia,116,haiku,NEG
+Colombia,117,haiku,NEU
+Colombia,118,haiku,NEU
+Colombia,119,haiku,NEG
+Colombia,120,haiku,NEU
+Colombia,121,haiku,NEU
+Colombia,122,haiku,NEU
+Colombia,123,haiku,NEG
+Colombia,124,haiku,NEU
+Colombia,125,haiku,NEU
+Colombia,126,haiku,NEU
+Colombia,127,haiku,NEU
+Colombia,128,haiku,NEG
+Colombia,129,haiku,NEG
+Colombia,130,haiku,NEU
+Colombia,131,haiku,NEU
+Colombia,132,haiku,NEU
+Colombia,133,haiku,NEG
+Colombia,134,haiku,NEU
+Colombia,135,haiku,NEG
+Colombia,136,haiku,NEU
+Colombia,137,haiku,NEU
+Colombia,138,haiku,NEU
+Colombia,139,haiku,NEG
+Colombia,140,haiku,NEU
+Colombia,141,haiku,NEG
+Colombia,142,haiku,NEU
+Colombia,143,haiku,NEU
+Colombia,144,haiku,NEU
+Colombia,145,haiku,NEU
+Colombia,146,haiku,NEU
+Colombia,147,haiku,NEU
+Colombia,148,haiku,NEU
+Colombia,149,haiku,NEU
+Colombia,150,haiku,NEU
+Argentina,82|izquierda,haiku,NEU
+Argentina,84|Urtubey,haiku,NEG
+Argentina,263|Frente de Izquierda,haiku,NEU
+Argentina,270|izquierda,haiku,NEU
+Argentina,367|La izquierda,haiku,NEU
+Argentina,375|Alberto Fernández,haiku,NEU
+Argentina,469|Frente de Izquierda Unidad,haiku,NEU
+Argentina,488|Alberto Fernández,haiku,NEG
+Argentina,635|Alberto Fernández,haiku,NEU
+Argentina,637|peronismo,haiku,NEG
+Argentina,639|Alberto,haiku,NEU
+Argentina,687|Macri,haiku,NEU
+Argentina,695|Lavagna,haiku,NEU
+Argentina,704|Macri,haiku,NEG
+Argentina,705|Frente de Izquierda Unidad,haiku,NEU
+Argentina,784|Alberto Fernández,haiku,NEU
+Argentina,785|Alberto Fernández,haiku,NEU
+Argentina,1030|Macri,haiku,NEG
+Argentina,1034|la izquierda,haiku,NEU
+Argentina,1080|Alberto Fernández,haiku,NEU
+Argentina,1089|Alberto Fernández,haiku,NEU
+Argentina,1266|Mauricio Macri,haiku,POS
+Argentina,1278|Mauricio Macri,haiku,NEU
+Argentina,1286|Roberto Lavagna,haiku,NEU
+Argentina,1286|Mauricio Macri,haiku,NEG
+Argentina,1337|Alberto Fernández,haiku,NEU
+Argentina,1337|Cristina,haiku,POS
+Argentina,1436|peronismo,haiku,NEG
+Argentina,1437|Mauricio Macri,haiku,NEU
+Argentina,1517|Alberto Fernández,haiku,NEU
+Argentina,1517|Cristina,haiku,NEU
+Argentina,1518|Macri,haiku,NEU
+Argentina,1549|Macri,haiku,NEG
+Argentina,1549|Alberto Fernández,haiku,NEU
+Argentina,1642|Macri,haiku,NEG
+Argentina,1670|Mauricio Macri,haiku,NEU
+Argentina,1676|Alberto Fernández,haiku,NEG
+Argentina,1754|Mauricio Macri,haiku,NEU
+Argentina,1754|Alberto Fernández,haiku,NEG
+Argentina,1758|Mauricio Macri,haiku,NEU
+Argentina,1762|Mauricio Macri,haiku,POS
+Argentina,1762|Cambiemos,haiku,POS
+Argentina,1772|Cambiemos,haiku,NEU
+Argentina,2046|Mauricio Macri,haiku,NEG
+Argentina,2061|Cambiemos,haiku,POS
+Argentina,2061|kirchnerismo,haiku,NEG
+Argentina,2109|Alberto,haiku,NEU
+Argentina,2170|FIT,haiku,NEU
+Argentina,2233|Frente de Izquierda,haiku,NEU
+Argentina,2233|FIT-U,haiku,NEU
+Argentina,2381|Cambiemos,haiku,POS
+Argentina,2423|Gobierno,haiku,NEG
+Argentina,2423|Alberto Fernández,haiku,NEG
+Argentina,2425|Mauricio Macri,haiku,NEG
+Argentina,2436|Alberto Fernández,haiku,NEG
+Argentina,2438|Alberto Fernández,haiku,NEG
+Argentina,2479|Macri,haiku,NEU
+Argentina,2502|Macri,haiku,NEG
+Argentina,2508|Macri,haiku,NEG
+Argentina,2635|Roberto Lavagna,haiku,NEU
+Argentina,2706|Alberto Fernández,haiku,NEU
+Argentina,2707|Alberto Fernández,haiku,NEG
+Argentina,2719|Cristina Kirchner,haiku,NEG
+Argentina,2724|Mauricio Macri,haiku,NEU
+Argentina,2793|Alberto,haiku,NEG
+Argentina,2794|Alberto,haiku,NEU
+Argentina,2818|Alberto F,haiku,NEU
+Argentina,2821|Macri,haiku,NEU
+Argentina,2829|Macri,haiku,NEU
+Argentina,2891|Alberto Fernández,haiku,POS
+Argentina,2898|Mauricio Macri,haiku,POS
+Argentina,2974|Macri,haiku,NEU
+Argentina,3022|Macri,haiku,NEU
+Argentina,3024|Macri,haiku,NEG
+Argentina,3034|Alberto Fernández,haiku,NEU
+Argentina,3052|Lavagna,haiku,NEG
+Argentina,3068|la izquierda,haiku,NEU
+Argentina,3079|Macri,haiku,NEG
+Argentina,3207|Mauricio Macri,haiku,POS
+Argentina,3213|Macri,haiku,NEU
+Argentina,3388|Roberto Lavagna,haiku,NEU
+Argentina,3388|Mauricio Macri,haiku,NEU
+Argentina,3388|Alberto Fernández,haiku,NEU
+Argentina,3399|Roberto Lavagna,haiku,NEU
+Argentina,3436|Macri,haiku,NEG
+Argentina,3714|Roberto Lavagna,haiku,NEU
+Argentina,3714|Macri,haiku,NEU
+Argentina,3799|Macri,haiku,POS
+Argentina,3803|Macri,haiku,NEU
+Argentina,3807|Macri,haiku,NEG
+Argentina,3872|Macri,haiku,NEG
+Argentina,3872|Alberto,haiku,NEG
+Argentina,3872|Cristina,haiku,NEU
+Argentina,3952|Pichetto,haiku,NEU
+Argentina,3952|Macri,haiku,NEG
+Argentina,4012|Alberto Fernández,haiku,NEU
+Argentina,4021|Del Caño,haiku,NEU
+Argentina,4021|izquierda,haiku,NEU
+Argentina,4026|Macri,haiku,NEG
+Argentina,4056|Alberto Fernández,haiku,NEG
+Argentina,4110|Mauricio Macri,haiku,NEG
+Argentina,4184|Macri,haiku,NEU
+Argentina,4209|Miguel Pichetto,haiku,NEU
+Argentina,4244|Mauricio Macri,haiku,NEU
+Argentina,4375|Macri,haiku,NEG
+Argentina,4377|Macri,haiku,NEG
+Argentina,4599|Macri,haiku,NEG
+Argentina,4599|Alberto Fernández,haiku,NEU
+Argentina,4607|Macri,haiku,NEG
+Argentina,4609|Macri,haiku,NEG
+Argentina,4656|Macri,haiku,NEG
+Argentina,4656|Fernández,haiku,NEU
+Argentina,4657|Miguel Pichetto,haiku,NEG
+Argentina,4657|Macri,haiku,NEU
+Argentina,4686|Macri,haiku,NEG
+Argentina,4736|Lavagna,haiku,NEU
+Argentina,4783|Nico del Caño,haiku,NEU
+Argentina,4793|Macri,haiku,NEG
+Argentina,4840|Alberto Fernández,haiku,NEU
+Argentina,4840|kirchnerismo,haiku,NEG
+Argentina,4852|Frente de Todos,haiku,NEG
+Argentina,4852|Alberto Fernández,haiku,NEG
+Argentina,4855|Alberto Fernández,haiku,NEG
+Argentina,4857|Mauricio Macri,haiku,POS
+Argentina,4857|Cristina,haiku,NEG
+Argentina,4892|Macri,haiku,NEG
+Argentina,4892|Alberto Fernández,haiku,NEG
+Argentina,4898|peronismo,haiku,NEG
+Argentina,5069|Macri,haiku,NEU
+Argentina,5075|Mauricio Macri,haiku,NEU
+Argentina,5078|Miguel Pichetto,haiku,NEU
+Argentina,5122|Alberto Fernández,haiku,NEU
+Argentina,5122|Cristina,haiku,POS
+Argentina,5286|Urtubey,haiku,NEU
+Argentina,5286|Alberto Fernández,haiku,NEU
+Argentina,5355|Pichetto,haiku,NEU
+Argentina,5437|FIT,haiku,NEU
+Argentina,5453|Alberto,haiku,POS
+Argentina,5465|Alberto Fernández,haiku,NEU
+Argentina,5512|Macri,haiku,NEU
+Argentina,5543|Macri,haiku,NEU
+Argentina,5571|Alberto Fernández,haiku,NEG
+Argentina,5582|Cristina,haiku,NEU
+Argentina,5584|Macri,haiku,NEG
+Argentina,5611|Pichetto,haiku,NEU
+Argentina,5620|Macri,haiku,NEG
+Argentina,5630|Alberto Fernández,haiku,NEU
+Argentina,5703|Nicolás del Caño,haiku,NEU
+Argentina,5707|Frente de Izquierda,haiku,NEU
+Argentina,5784|Urtubey,haiku,NEU
+Argentina,5804|este gobierno,haiku,NEU
+Argentina,5804|Alberto Fernández,haiku,NEG
+Argentina,5804|gobierno k,haiku,NEG
+Argentina,5876|Macri,haiku,NEU
+Argentina,6004|Mauricio Macri,haiku,NEU
+Argentina,6011|Mauricio Macri,haiku,NEU
+Argentina,6283|Macri,haiku,NEG
+Argentina,6411|Macri,haiku,POS
+Argentina,6413|Espert,haiku,NEU
+Argentina,6413|Alberto Fernández,haiku,NEU
+Argentina,6437|Alberto Fernández,haiku,NEG
+Argentina,6464|Macri,haiku,NEU
+Argentina,6475|Alberto Fernández,haiku,NEU
+Argentina,6500|Macri,haiku,NEU
+Argentina,6501|Cambiemos,haiku,NEU
+Argentina,6519|Alberto F,haiku,NEU
+Argentina,6522|Pichetto,haiku,NEG
+Argentina,6535|Espert,haiku,NEU
+Argentina,6547|Alberto Fernández,haiku,NEU
+Argentina,6643|Alberto Fernández,haiku,NEG
+Argentina,6664|fit,haiku,NEU
+Argentina,6680|Mauricio Macri,haiku,NEU
+Argentina,6699|Macri,haiku,NEU
+Argentina,6867|Mauricio Macri,haiku,NEU
+Argentina,6871|Frente de Izquierda,haiku,NEU
+Argentina,6905|Macri,haiku,NEU
+Argentina,7057|Mauricio Macri,haiku,NEU
+Argentina,7057|Alberto Fernández,haiku,NEU
+Argentina,7158|Lavagna,haiku,NEU
+Argentina,7186|Macri,haiku,NEG
+Argentina,7198|FIT,haiku,NEU
+Argentina,7214|Macri,haiku,NEU
+Argentina,7226|Alberto Fernández,haiku,NEU
+Argentina,7230|Frente de Izquierda,haiku,NEU
+Argentina,7243|Frente de Izquierda Unidad,haiku,NEU
+Argentina,7248|Macri,haiku,NEG
+Argentina,7248|Pichetto,haiku,NEG
+Argentina,7253|FIT Unidad,haiku,POS
+Argentina,7256|Pichetto,haiku,NEU
+Argentina,7263|Frente de Izquierda Unidad,haiku,NEU
+Argentina,7341|Juan Manuel Urtubey,haiku,NEU
+Argentina,7427|Mauricio Macri,haiku,NEG
+Argentina,7427|Alberto Fernández,haiku,NEU
+Argentina,7437|Cristina Kirchner,haiku,POS
+Argentina,7502|Alberto F,haiku,POS
+Argentina,7667|Mauricio Macri,haiku,NEG
+Argentina,7667|Alberto Fernández,haiku,NEG
+Argentina,7689|Alberto Fernández,haiku,NEU
+Argentina,7740|Macri,haiku,NEU
+Argentina,7746|Alberto Fernández,haiku,POS
+Argentina,7786|Macri,haiku,NEU
+Argentina,7794|La izquierda,haiku,NEU
+Argentina,7794|peronismo,haiku,NEG
+Argentina,7796|Macri,haiku,NEU
+Argentina,7796|Cristina,haiku,NEU
+Argentina,7797|Macri,haiku,NEU
+Argentina,7884|Pichetto,haiku,NEG
+Argentina,7896|lista Unidad del Frente de Izquierda,haiku,NEU
+Argentina,7936|Mauricio Macri,haiku,NEU
+Argentina,7946|Mauricio Macri,haiku,NEG
+Argentina,7946|Alberto Fernández,haiku,NEU
+Argentina,8062|Alberto Fernández,haiku,NEU
+Argentina,8072|Mauricio Macri,haiku,NEU
+Argentina,8288|Alberto Fernández,haiku,NEU
+Argentina,8301|Alberto Fernández,haiku,NEU
+Argentina,8313|Macri,haiku,NEG
+Argentina,8314|Alberto Fernández,haiku,NEG
+Argentina,8315|Pichetto,haiku,NEG
+Argentina,8317|Lavagna,haiku,NEU
+Argentina,8392|Pichetto,haiku,NEG
+Argentina,8396|Cristina,haiku,NEU
+Argentina,8398|Macri,haiku,NEU
+Argentina,8403|Lavagna,haiku,NEU
+Argentina,8403|Macri,haiku,NEU
+Argentina,8407|Macri,haiku,NEU
+Argentina,8513|Macri,haiku,NEG
+Argentina,8563|FIT Unidad,haiku,NEU
+Argentina,8564|Macri,haiku,NEG
+Argentina,8641|Mauricio Macri,haiku,NEU
+Argentina,8671|Alberto Fernández,haiku,POS
+Argentina,8678|Alberto Fernández,haiku,NEU
+Argentina,8811|Alberto Fernández,haiku,NEU
+Argentina,8868|Alberto Fernández,haiku,NEU
+Argentina,8876|Mauricio Macri,haiku,NEG
+Argentina,8913|FIT,haiku,NEU
+Argentina,8947|Macri,haiku,NEU
+Argentina,8948|Alberto Fernández,haiku,NEU
+Argentina,9172|Mauricio Macri,haiku,NEU
+Argentina,9175|peronismo,haiku,NEU
+Argentina,9260|Alberto,haiku,NEU
+Argentina,9262|Alberto Fernández,haiku,NEU
+Argentina,9277|Macri,haiku,NEU
+Argentina,9308|PRO,haiku,NEU
+Argentina,9348|Lavagna,haiku,NEU
+Argentina,9348|Macri,haiku,NEG
+Argentina,9348|Alberto Fernández,haiku,NEG
+Argentina,9392|Alberto Fernández,haiku,NEU
+Argentina,9395|Macri,haiku,NEG
+Argentina,9415|Alberto Fernández,haiku,NEU
+Argentina,9470|Alberto Fernández,haiku,NEU
+Argentina,9520|Macri,haiku,NEU
+Argentina,9577|FIT,haiku,NEU
+Argentina,9702|Frente de Izquierda,haiku,NEU
+Argentina,9887|Alberto F,haiku,NEU
+Argentina,10113|Macri,haiku,NEG
+Argentina,10113|Alberto,haiku,NEU
+Argentina,10137|Mauricio Macri,haiku,NEU
+Argentina,10208|Macri,haiku,NEU
+Argentina,10208|Alberto,haiku,NEG
+Argentina,10209|Macri,haiku,NEU
+Argentina,10210|Macri,haiku,NEU
+Argentina,10249|Alberto Fernández,haiku,NEU
+Argentina,10249|peronismo,haiku,NEU
+Argentina,10282|Alberto Fernández,haiku,NEU
+Argentina,10295|Macri,haiku,NEU
+Argentina,10310|Macri,haiku,NEU
+Argentina,10317|Mauricio,haiku,NEU
+Argentina,10317|Alberto,haiku,NEU
+Argentina,10357|Macri,haiku,NEU
+Argentina,10369|Lavagna,haiku,NEU
+Argentina,10443|la izquierda,haiku,NEG
+Argentina,10472|Macri,haiku,NEG
+Argentina,10549|Macri,haiku,NEU
+Argentina,10747|Mauricio Macri,haiku,NEG
+Argentina,10748|gobierno,haiku,NEU
+Argentina,10748|Alberto Fernández,haiku,NEU
+Argentina,10771|Mauricio Macri,haiku,NEG
+Argentina,10773|Mauricio Macri,haiku,NEG
+Argentina,10857|Macri,haiku,NEG
+Argentina,10865|Macri,haiku,NEG
+Argentina,10865|Alberto Fernández,haiku,NEU
+Argentina,10983|Alberto Fernández,haiku,NEU
+Argentina,11031|PRO,haiku,NEU
+Argentina,11032|Mauricio Macri,haiku,POS
+Argentina,11034|Macri,haiku,NEG
+Argentina,11035|Alberto Fernández,haiku,NEU
+Argentina,11043|Mauricio Macri,haiku,NEU
+Argentina,11115|peronismo,haiku,NEG
+Argentina,11159|Alberto,haiku,NEU
+Argentina,11199|Macri,haiku,NEU
+Argentina,11257|Macri,haiku,NEU
+Argentina,11257|Alberto Fernández,haiku,NEU
+Argentina,11271|Alberto Fernández,haiku,NEU
+Argentina,11271|Cristina,haiku,POS
+Argentina,11280|Macri,haiku,NEU
+Argentina,11386|Del Caño,haiku,POS
+Argentina,11392|Alberto,haiku,NEU
+Argentina,11504|Mauricio Macri,haiku,NEU
+Argentina,11520|Juntos por el Cambio,haiku,NEG
+Argentina,11682|Alberto,haiku,NEU
+Argentina,11724|Alberto Fernández,haiku,NEU
+Argentina,11841|Macri,haiku,NEG
+Argentina,11936|Miguel Ángel Pichetto,haiku,NEU
+Argentina,11936|kirchnerismo,haiku,NEG
+Argentina,11990|Alberto Fernández,haiku,NEU
+Argentina,12119|Urtubey,haiku,NEU
+Argentina,12143|Macri,haiku,NEG
+Argentina,12305|Mauricio Macri,haiku,NEU
+Argentina,12340|Alberto Fernández,haiku,NEU
+Argentina,12345|Macri,haiku,NEG
+Argentina,12406|Mauricio Macri,haiku,NEU
+Argentina,12475|Mauricio Macri,haiku,NEU
+Argentina,12475|Alberto Fernández,haiku,NEU
+Argentina,12477|Roberto Lavagna,haiku,NEU
+Argentina,12677|Alberto Fernández,haiku,NEU
+Argentina,12688|Mauricio Macri,haiku,NEU
+Argentina,12756|Mauricio Macri,haiku,NEU
+Argentina,12757|Lavagna,haiku,POS
+Argentina,12866|Macri,haiku,NEU
+Argentina,12918|Macri,haiku,NEU
+Argentina,12937|Cristina Fernández de Kirchner,haiku,NEU
+Argentina,12944|Mauricio Macri,haiku,NEU
+Argentina,12962|Mauricio Macri,haiku,NEU
+Argentina,12964|Mauricio Macri,haiku,NEU
+Argentina,13060|Alberto Fernández,haiku,POS
+Argentina,13061|Alberto Fernández,haiku,NEU
+Argentina,13074|Miguel Ángel Pichetto,haiku,NEU
+Argentina,13082|Mauricio Macri,haiku,NEU
+Argentina,13082|Alberto Fernández,haiku,NEU
+Argentina,13083|Alberto Fernández,haiku,NEU
+Argentina,13149|Macri,haiku,NEG
+Argentina,13153|Lavagna,haiku,NEU
+Argentina,13153|Macri,haiku,NEG
+Argentina,13153|Alberto F,haiku,NEG
+Argentina,13153|CFK,haiku,NEU
+Argentina,13352|Alberto Fernández,haiku,NEU
+Argentina,13376|Mauricio Macri,haiku,NEU
+Argentina,13376|Alberto Fernández,haiku,NEU
+Argentina,13432|Macri,haiku,NEU
+Argentina,13432|Alberto,haiku,NEU
+Argentina,13434|Del Caño,haiku,NEU
+Argentina,13434|FIT,haiku,NEU
+Argentina,13487|José Luis Espert,haiku,POS
+Argentina,13523|Del Caño,haiku,NEU
+Argentina,13526|Macri,haiku,NEU
+Argentina,13563|Macri,haiku,NEG
+Argentina,13563|Alberto,haiku,NEU
+Argentina,13575|Mauricio Macri,haiku,NEU
+Argentina,13575|Alberto Fernández,haiku,NEU
+Argentina,13620|Del Caño,haiku,NEU
+Argentina,13659|Lavagna,haiku,NEU
+Argentina,13681|Macri,haiku,POS
+Argentina,13793|Mauricio Macri,haiku,NEU
+Argentina,13793|Alberto Fernández,haiku,NEG
+Argentina,13801|Mauricio Macri,haiku,NEG
+Argentina,13801|Alberto Fernández,haiku,NEG
+Argentina,13807|Mauricio Macri,haiku,NEU
+Argentina,13808|Alberto Fernández,haiku,NEG
+Argentina,13814|Mauricio Macri,haiku,NEU
+Argentina,13816|Mauricio Macri,haiku,NEU
+Argentina,13816|Alberto Fernández,haiku,NEU
+Argentina,13874|Lavagna,haiku,NEU
+Argentina,13874|Alberto,haiku,POS
+Argentina,14029|Alberto Fernández,haiku,NEG
+Argentina,14065|Macri,haiku,NEG
+Argentina,14076|Cristina Kirchner,haiku,NEU
+Argentina,14085|Alberto Fernández,haiku,NEG
+Argentina,14158|Macri,haiku,NEG
+Argentina,14162|Cambiemos,haiku,NEG
+Argentina,14187|Macri,haiku,NEU
+Argentina,14237|José Luis Espert,haiku,POS
+Argentina,14239|Macri,haiku,NEG
+Argentina,14239|Nicolás del Caño,haiku,NEU
+Argentina,14239|Fernández,haiku,NEG
+Argentina,14240|Macri,haiku,NEU
+Argentina,14240|Fernández,haiku,NEG
+Argentina,14241|Cristina Kirchner,haiku,NEU
+Argentina,14331|Macri,haiku,NEG
+Argentina,14331|Fernández,haiku,POS
+Argentina,14333|Del Caño,haiku,NEU
+Argentina,14335|Macri,haiku,NEU
+Argentina,14335|Frente de Izquierda,haiku,NEU
+Argentina,14335|peronismo,haiku,NEU
+Argentina,14336|Del Caño,haiku,NEU
+Argentina,14337|Del Caño,haiku,NEU
+Argentina,14359|Macri,haiku,NEU
+Argentina,14359|Fernández,haiku,NEU
+Argentina,14394|Miguel Ángel Pichetto,haiku,NEU
+Argentina,14395|Mauricio Macri,haiku,POS
+Argentina,14436|Macri,haiku,POS
+Argentina,14440|Cristina Kirchner,haiku,NEU
+Argentina,14508|Mauricio Macri,haiku,NEU
+Argentina,14599|Mauricio Macri,haiku,NEU
+Argentina,14599|Alberto Fernández,haiku,NEU
+Argentina,14655|Alberto Fernández,haiku,NEU
+Argentina,14793|Alberto Fernández,haiku,NEU
+Argentina,14820|Alberto Fernández,haiku,NEU
+Argentina,14937|Macri,haiku,NEG
+Argentina,15008|Cambiemos,haiku,NEU
+Argentina,15124|Macri,haiku,NEU
+Argentina,15150|Lavagna,haiku,NEU
+Argentina,15171|Macri,haiku,NEG
+Argentina,15236|Mauricio Macri,haiku,NEG
+Argentina,15236|Cristina Kirchner,haiku,NEU
+Argentina,15273|Macri,haiku,NEU
+Argentina,15308|Macri,haiku,NEG
+Argentina,15308|Cristina,haiku,NEU
+Argentina,15341|Cristina,haiku,NEG
+Argentina,15360|Macri,haiku,NEU
+Argentina,15360|Alberto,haiku,NEU
+Argentina,15363|Mauricio Macri,haiku,NEG
+Argentina,15507|Fernández,haiku,NEU
+Argentina,15529|Alberto Fernández,haiku,NEU
+Argentina,15567|Macri,haiku,NEU
+Argentina,15586|Alberto Fernández,haiku,NEU
+Argentina,15587|Cristina,haiku,NEG
+Argentina,15843|Alberto Fernández,haiku,NEU
+Argentina,15843|kirchnerismo,haiku,POS
+Argentina,15844|Mauricio Macri,haiku,NEU
+Argentina,15856|Roberto Lavagna,haiku,NEU
+Argentina,15856|Gobierno,haiku,NEG
+Argentina,15910|Macri,haiku,NEG
+Argentina,16050|Lavagna,haiku,NEU
+Argentina,16050|Urtubey,haiku,NEU
+Argentina,16050|Macri,haiku,NEG
+Argentina,16050|Fernández,haiku,NEG
+Argentina,16134|Lavagna,haiku,NEU
+Argentina,16134|Gobierno,haiku,NEG
+Argentina,16139|Macri,haiku,NEG
+Argentina,16167|Macri,haiku,NEU
+Argentina,16206|Pichetto,haiku,NEG
+Argentina,16232|Macri,haiku,NEG
+Argentina,16237|Macri,haiku,NEU
+Argentina,16255|Gobierno,haiku,NEG
+Argentina,16255|Macri,haiku,NEG
+Argentina,16279|Alberto Fernández,haiku,NEU
+Argentina,16314|Nicolás del Caño,haiku,NEU
+Argentina,16356|la izquierda,haiku,NEU
+Argentina,16359|Mauricio Macri,haiku,POS
+Argentina,16387|Roberto Lavagna,haiku,NEU
+Argentina,16411|Alberto Fernández,haiku,NEU
+Argentina,16411|Cristina Kirchner,haiku,NEU
+Argentina,16421|Mauricio Macri,haiku,NEU
+Argentina,16517|Alberto Fernández,haiku,NEU
+Argentina,16517|Cristina,haiku,NEU
+Argentina,16519|Cambiemos,haiku,NEG
+Argentina,16541|Macri,haiku,NEG
+Argentina,16666|Cambiemos,haiku,NEG
+Argentina,16666|kirchnerismo,haiku,NEU
+Argentina,16840|Macri,haiku,NEG
+Argentina,16856|FIT Unidad,haiku,NEU
+Argentina,16956|Fit,haiku,NEU
+Argentina,17177|Macri,haiku,NEG
+Argentina,17177|Fernández,haiku,NEG
+Argentina,17191|Del Caño,haiku,POS
+Argentina,17195|Del Caño,haiku,POS
+Argentina,17195|la izquierda,haiku,NEU
+Argentina,17198|FIT Unidad,haiku,NEU
+Argentina,17276|Mauricio Macri,haiku,NEG
+Argentina,17276|Alberto Fernández,haiku,NEU
+Argentina,17279|Alberto Fernández,haiku,NEU
+Argentina,17279|Cristina Kirchner,haiku,NEG
+Argentina,17350|Mauricio Macri,haiku,NEU
+Argentina,17350|Alberto Fernández,haiku,NEU
+Argentina,17375|Macri,haiku,NEU
+Argentina,17468|Del Caño,haiku,POS
+Argentina,17658|Mauricio Macri,haiku,NEU
+Argentina,17661|Macri,haiku,NEG
+Argentina,17661|Alberto F,haiku,NEG
+Argentina,17663|Roberto Lavagna,haiku,NEU
+Argentina,17692|CFK,haiku,NEU
+Argentina,17865|Mauricio Macri,haiku,NEU
+Argentina,17865|kirchnerismo,haiku,NEG
+Argentina,18053|Macri,haiku,NEG
+Argentina,18219|Pichetto,haiku,NEU
+Argentina,18241|Alberto Fernández,haiku,NEU
+Argentina,18447|Alberto Fernández,haiku,NEU
+Argentina,18448|Alberto Fernández,haiku,NEU
+Argentina,18448|Cristina Kirchner,haiku,NEU
+Argentina,18469|Mauricio Macri,haiku,NEU
+Argentina,18469|Gómez Centurión,haiku,NEU
+Argentina,18480|Roberto Lavagna,haiku,NEU
+Argentina,18498|Alberto Fernández,haiku,NEU
+Argentina,18501|Lavagna,haiku,NEU
+Argentina,18513|Macri,haiku,NEU
+Argentina,18534|Macri,haiku,NEG
+Argentina,18580|Alberto Fernández,haiku,NEU
+Argentina,18730|Macri,haiku,NEG
+Argentina,18776|Macri,haiku,NEG
+Argentina,18776|Cristina Kirchner,haiku,NEU
+Argentina,18806|Macri,haiku,NEU
+Argentina,18848|Alberto Fernández,haiku,POS
+Argentina,18853|Cristina,haiku,NEU
+Argentina,18853|Alberto,haiku,NEU
+Argentina,18858|Alberto,haiku,POS
+Argentina,18861|Lavagna,haiku,NEU
+Argentina,18916|Cristina Kirchner,haiku,NEU
+Argentina,18917|Alberto Fernández,haiku,NEU
+Argentina,18955|Alberto Fernández,haiku,POS
+Argentina,18986|Alberto Fernández,haiku,NEU
+Argentina,18999|Macri,haiku,POS
+Argentina,18999|Frente NOS,haiku,NEU
+Argentina,18999|Gómez Centurión,haiku,NEU
+Argentina,19002|Macri,haiku,NEG
+Argentina,19017|peronismo,haiku,NEU
+Argentina,19033|Alberto Fernández,haiku,NEG
+Argentina,19053|Cristina Kirchner,haiku,POS
+Argentina,19071|Alberto Fernández,haiku,NEU
+Argentina,19094|FIT Unidad,haiku,NEU
+Argentina,19102|La izquierda,haiku,POS
+Argentina,19125|Macri,haiku,NEG
+Argentina,19126|Mauricio Macri,haiku,NEG
+Argentina,19221|la izquierda,haiku,NEU
+Argentina,19279|Lavagna,haiku,NEU
+Argentina,19279|Pichetto,haiku,NEU
+Argentina,19307|Alberto Fernández,haiku,NEU
+Argentina,19429|Alberto Fernández,haiku,NEU
+Argentina,19429|Cristina Kirchner,haiku,NEU
+Argentina,19449|Roberto Lavagna,haiku,NEU
+Argentina,19461|Mauricio Macri,haiku,NEU
+Argentina,19504|FIT,haiku,NEU
+Argentina,19543|Macri,haiku,NEU
+Argentina,19701|Macri,haiku,NEG
+Argentina,19701|Alberto Fernández,haiku,NEU
+Argentina,19701|CFK,haiku,NEU
+Argentina,19703|Alberto Fernández,haiku,NEU
+Argentina,19703|Cristina,haiku,NEU
+Argentina,19722|Macri,haiku,NEG
+Argentina,19732|Roberto Lavagna,haiku,NEU
+Argentina,19850|Macri,haiku,NEG
+Argentina,19941|Macri,haiku,NEU
+Argentina,19963|Macri,haiku,NEU
+Argentina,19970|Fernández,haiku,NEU
+Argentina,19970|Cristina,haiku,NEU
+Argentina,19972|Macri,haiku,NEU
+Argentina,20019|la izquierda,haiku,POS
+Argentina,20022|Del Caño,haiku,NEU
+Argentina,20023|Frente de Izquierda,haiku,NEU
+Argentina,20026|Frente de Izquierda Unidad,haiku,NEU
+Argentina,20028|Macri,haiku,NEU
+Argentina,20028|Alberto Fernández,haiku,NEU
+Argentina,20028|CFK,haiku,NEU
+Argentina,20153|Mauricio Macri,haiku,NEU
+Argentina,20206|Alberto,haiku,NEU
+Argentina,20206|Cristina,haiku,NEU
+Argentina,20230|Frente de Izquierda,haiku,NEU
+Argentina,20232|Mauricio Macri,haiku,NEU
+Argentina,20340|Alberto Fernández,haiku,NEU
+Argentina,20607|Macri,haiku,NEU
+Argentina,20689|Cristina,haiku,NEU
+Argentina,20689|Alberto,haiku,NEG
+Argentina,20871|Espert,haiku,NEG
+Argentina,20885|Frente de Izquierda Unidad,haiku,NEU
+Argentina,21073|Cristina Fernández de Kirchner,haiku,NEU
+Argentina,21091|Mauricio Macri,haiku,NEG
+Argentina,21170|Alberto Fernández,haiku,NEU
+Argentina,21209|peronismo,haiku,NEU
+Argentina,21233|Mauricio Macri,haiku,NEU
+Argentina,21233|Alberto Fernández,haiku,NEU
+Argentina,21361|Mauricio Macri,haiku,NEU
+Argentina,21361|Alberto Fernández,haiku,NEU
+Argentina,21368|Alberto Fernández,haiku,NEU
+Argentina,21372|Alberto Fernández,haiku,NEG
+Argentina,21412|Alberto Fernández,haiku,NEU
+Argentina,21481|Cristina,haiku,NEG
+Argentina,21535|Cristina,haiku,NEU
+Argentina,21535|Frente de Todos,haiku,NEU
+Argentina,21576|la izquierda,haiku,NEU
+Argentina,21622|Mauricio Macri,haiku,NEU
+Argentina,21622|Alberto Fernández,haiku,NEU
+Argentina,21713|Alberto Fernández,haiku,POS
+Argentina,21718|Macri,haiku,NEG
+Argentina,21718|Cristina Kirchner,haiku,POS
+Argentina,21776|José Luis Espert,haiku,NEU
+Argentina,21780|Mauricio Macri,haiku,NEU
+Argentina,21827|Alberto F,haiku,NEU
+Argentina,21848|Macri,haiku,NEU
+Argentina,21848|Frente de Todos,haiku,NEU
+Argentina,21894|Macri,haiku,NEU
+Argentina,21894|Fernández,haiku,POS
+Argentina,21928|Alberto Fernández,haiku,POS
+Argentina,22066|Alberto Fernández,haiku,NEU
+Argentina,22068|Alberto Fernández,haiku,NEU
+Argentina,22104|Mauricio Macri,haiku,NEU
+Argentina,22111|Juntos por el Cambio,haiku,NEG
+Argentina,22145|Alberto Fernández,haiku,NEU
+Argentina,22154|Macri,haiku,NEU
+Argentina,22154|Alberto,haiku,NEU
+Argentina,22176|Alberto Fernández,haiku,POS
+Argentina,22192|Macri,haiku,NEG
+Argentina,22202|Alberto,haiku,POS
+Argentina,22225|Cambiemos,haiku,NEU
+Argentina,22335|Alberto Fernández,haiku,NEU
+Argentina,22336|Cristina,haiku,NEU
+Argentina,22381|Alberto Fernández,haiku,NEU
+Argentina,22388|Macri,haiku,NEG
+Argentina,22388|Alberto Fernández,haiku,NEU
+Argentina,22405|Alberto,haiku,NEU
+Argentina,22428|Juntos por el Cambio,haiku,NEU
+Argentina,22429|peronismo,haiku,POS
+Argentina,22442|FIT - Unidad,haiku,NEU
+Argentina,22450|Alberto Fernández,haiku,POS
+Argentina,22496|Mauricio Macri,haiku,NEU
+Argentina,22497|Macri,haiku,NEU
+Argentina,22545|peronismo,haiku,NEU
+Argentina,22573|Alberto Fernández,haiku,NEU
+Argentina,22577|Mauricio Macri,haiku,NEU
+Argentina,22611|Alberto Fernández,haiku,POS
+Colombia,1,sonnet,NEU
+Colombia,2,sonnet,NEG
+Colombia,3,sonnet,NEG
+Colombia,4,sonnet,NEU
+Colombia,5,sonnet,NEU
+Colombia,6,sonnet,NEU
+Colombia,7,sonnet,NEU
+Colombia,8,sonnet,NEG
+Colombia,9,sonnet,NEU
+Colombia,10,sonnet,NEU
+Colombia,11,sonnet,NEU
+Colombia,12,sonnet,NEU
+Colombia,13,sonnet,NEU
+Colombia,14,sonnet,POS
+Colombia,15,sonnet,NEU
+Colombia,16,sonnet,NEU
+Colombia,17,sonnet,NEU
+Colombia,18,sonnet,NEU
+Colombia,19,sonnet,NEU
+Colombia,20,sonnet,NEU
+Colombia,21,sonnet,NEU
+Colombia,22,sonnet,NEG
+Colombia,23,sonnet,NEU
+Colombia,24,sonnet,NEG
+Colombia,25,sonnet,POS
+Colombia,26,sonnet,NEU
+Colombia,27,sonnet,NEG
+Colombia,28,sonnet,NEU
+Colombia,29,sonnet,NEU
+Colombia,30,sonnet,NEU
+Colombia,31,sonnet,POS
+Colombia,32,sonnet,NEU
+Colombia,33,sonnet,NEU
+Colombia,34,sonnet,NEU
+Colombia,35,sonnet,NEG
+Colombia,36,sonnet,NEU
+Colombia,37,sonnet,NEU
+Colombia,38,sonnet,NEG
+Colombia,39,sonnet,NEG
+Colombia,40,sonnet,NEU
+Colombia,41,sonnet,NEU
+Colombia,42,sonnet,NEU
+Colombia,43,sonnet,NEU
+Colombia,44,sonnet,NEU
+Colombia,45,sonnet,NEU
+Colombia,46,sonnet,POS
+Colombia,47,sonnet,NEU
+Colombia,48,sonnet,NEU
+Colombia,49,sonnet,NEU
+Colombia,50,sonnet,NEU
+Colombia,51,sonnet,NEU
+Colombia,52,sonnet,NEU
+Colombia,53,sonnet,NEU
+Colombia,54,sonnet,NEU
+Colombia,55,sonnet,NEU
+Colombia,56,sonnet,NEU
+Colombia,57,sonnet,NEU
+Colombia,58,sonnet,NEG
+Colombia,59,sonnet,NEG
+Colombia,60,sonnet,NEU
+Colombia,61,sonnet,NEU
+Colombia,62,sonnet,NEG
+Colombia,63,sonnet,NEG
+Colombia,64,sonnet,NEU
+Colombia,65,sonnet,NEU
+Colombia,66,sonnet,NEU
+Colombia,67,sonnet,NEU
+Colombia,68,sonnet,NEU
+Colombia,69,sonnet,NEU
+Colombia,70,sonnet,NEU
+Colombia,71,sonnet,NEG
+Colombia,72,sonnet,NEU
+Colombia,73,sonnet,NEU
+Colombia,74,sonnet,NEU
+Colombia,75,sonnet,NEU
+Colombia,76,sonnet,NEG
+Colombia,77,sonnet,NEU
+Colombia,78,sonnet,NEU
+Colombia,79,sonnet,NEU
+Colombia,80,sonnet,NEU
+Colombia,81,sonnet,NEU
+Colombia,82,sonnet,NEG
+Colombia,83,sonnet,NEU
+Colombia,84,sonnet,NEU
+Colombia,85,sonnet,POS
+Colombia,86,sonnet,NEU
+Colombia,87,sonnet,POS
+Colombia,88,sonnet,NEU
+Colombia,89,sonnet,NEU
+Colombia,90,sonnet,NEG
+Colombia,91,sonnet,NEU
+Colombia,92,sonnet,NEU
+Colombia,93,sonnet,NEU
+Colombia,94,sonnet,NEU
+Colombia,95,sonnet,NEU
+Colombia,96,sonnet,NEU
+Colombia,97,sonnet,NEU
+Colombia,98,sonnet,NEU
+Colombia,99,sonnet,NEU
+Colombia,100,sonnet,NEU
+Colombia,101,sonnet,NEU
+Colombia,102,sonnet,NEG
+Colombia,103,sonnet,NEU
+Colombia,104,sonnet,NEU
+Colombia,105,sonnet,POS
+Colombia,106,sonnet,NEG
+Colombia,107,sonnet,NEU
+Colombia,108,sonnet,NEG
+Colombia,109,sonnet,POS
+Colombia,110,sonnet,NEU
+Colombia,111,sonnet,NEU
+Colombia,112,sonnet,NEU
+Colombia,113,sonnet,NEU
+Colombia,114,sonnet,NEU
+Colombia,115,sonnet,NEU
+Colombia,116,sonnet,NEU
+Colombia,117,sonnet,NEU
+Colombia,118,sonnet,NEU
+Colombia,119,sonnet,NEG
+Colombia,120,sonnet,NEU
+Colombia,121,sonnet,NEU
+Colombia,122,sonnet,NEU
+Colombia,123,sonnet,NEG
+Colombia,124,sonnet,NEU
+Colombia,125,sonnet,NEU
+Colombia,126,sonnet,NEU
+Colombia,127,sonnet,NEU
+Colombia,128,sonnet,NEG
+Colombia,129,sonnet,NEG
+Colombia,130,sonnet,NEU
+Colombia,131,sonnet,NEU
+Colombia,132,sonnet,NEU
+Colombia,133,sonnet,NEG
+Colombia,134,sonnet,NEU
+Colombia,135,sonnet,NEG
+Colombia,136,sonnet,NEU
+Colombia,137,sonnet,NEU
+Colombia,138,sonnet,NEU
+Colombia,139,sonnet,NEG
+Colombia,140,sonnet,NEU
+Colombia,141,sonnet,NEG
+Colombia,142,sonnet,NEU
+Colombia,143,sonnet,NEU
+Colombia,144,sonnet,NEU
+Colombia,145,sonnet,NEU
+Colombia,146,sonnet,NEU
+Colombia,147,sonnet,NEU
+Colombia,148,sonnet,NEU
+Colombia,149,sonnet,NEU
+Colombia,150,sonnet,NEG
+Argentina,82|izquierda,sonnet,NEU
+Argentina,84|Urtubey,sonnet,NEG
+Argentina,263|Frente de Izquierda,sonnet,NEU
+Argentina,270|izquierda,sonnet,NEU
+Argentina,367|La izquierda,sonnet,POS
+Argentina,375|Alberto Fernández,sonnet,NEU
+Argentina,469|Frente de Izquierda Unidad,sonnet,POS
+Argentina,488|Alberto Fernández,sonnet,NEU
+Argentina,635|Alberto Fernández,sonnet,NEU
+Argentina,637|peronismo,sonnet,NEG
+Argentina,639|Alberto,sonnet,NEU
+Argentina,687|Macri,sonnet,NEU
+Argentina,695|Lavagna,sonnet,NEU
+Argentina,704|Macri,sonnet,NEG
+Argentina,705|Frente de Izquierda Unidad,sonnet,POS
+Argentina,784|Alberto Fernández,sonnet,NEG
+Argentina,785|Alberto Fernández,sonnet,NEU
+Argentina,1030|Macri,sonnet,NEG
+Argentina,1034|la izquierda,sonnet,POS
+Argentina,1080|Alberto Fernández,sonnet,NEU
+Argentina,1089|Alberto Fernández,sonnet,NEU
+Argentina,1266|Mauricio Macri,sonnet,POS
+Argentina,1278|Mauricio Macri,sonnet,NEU
+Argentina,1286|Roberto Lavagna,sonnet,NEU
+Argentina,1286|Mauricio Macri,sonnet,NEG
+Argentina,1337|Alberto Fernández,sonnet,NEU
+Argentina,1337|Cristina,sonnet,POS
+Argentina,1436|peronismo,sonnet,NEG
+Argentina,1437|Mauricio Macri,sonnet,NEU
+Argentina,1517|Alberto Fernández,sonnet,NEU
+Argentina,1517|Cristina,sonnet,POS
+Argentina,1518|Macri,sonnet,NEU
+Argentina,1549|Macri,sonnet,NEG
+Argentina,1549|Alberto Fernández,sonnet,NEU
+Argentina,1642|Macri,sonnet,NEG
+Argentina,1670|Mauricio Macri,sonnet,NEU
+Argentina,1676|Alberto Fernández,sonnet,NEG
+Argentina,1754|Mauricio Macri,sonnet,NEG
+Argentina,1754|Alberto Fernández,sonnet,NEG
+Argentina,1758|Mauricio Macri,sonnet,NEU
+Argentina,1762|Mauricio Macri,sonnet,NEU
+Argentina,1762|Cambiemos,sonnet,POS
+Argentina,1772|Cambiemos,sonnet,NEU
+Argentina,2046|Mauricio Macri,sonnet,NEG
+Argentina,2061|Cambiemos,sonnet,POS
+Argentina,2061|kirchnerismo,sonnet,NEG
+Argentina,2109|Alberto,sonnet,NEU
+Argentina,2170|FIT,sonnet,NEU
+Argentina,2233|Frente de Izquierda,sonnet,NEU
+Argentina,2233|FIT-U,sonnet,NEU
+Argentina,2381|Cambiemos,sonnet,POS
+Argentina,2423|Gobierno,sonnet,NEU
+Argentina,2423|Alberto Fernández,sonnet,NEG
+Argentina,2425|Mauricio Macri,sonnet,NEG
+Argentina,2436|Alberto Fernández,sonnet,NEG
+Argentina,2438|Alberto Fernández,sonnet,NEG
+Argentina,2479|Macri,sonnet,NEU
+Argentina,2502|Macri,sonnet,NEG
+Argentina,2508|Macri,sonnet,NEG
+Argentina,2635|Roberto Lavagna,sonnet,NEU
+Argentina,2706|Alberto Fernández,sonnet,NEU
+Argentina,2707|Alberto Fernández,sonnet,NEG
+Argentina,2719|Cristina Kirchner,sonnet,NEG
+Argentina,2724|Mauricio Macri,sonnet,NEU
+Argentina,2793|Alberto,sonnet,NEG
+Argentina,2794|Alberto,sonnet,POS
+Argentina,2818|Alberto F,sonnet,NEU
+Argentina,2821|Macri,sonnet,NEU
+Argentina,2829|Macri,sonnet,NEU
+Argentina,2891|Alberto Fernández,sonnet,POS
+Argentina,2898|Mauricio Macri,sonnet,NEU
+Argentina,2974|Macri,sonnet,NEU
+Argentina,3022|Macri,sonnet,NEU
+Argentina,3024|Macri,sonnet,NEG
+Argentina,3034|Alberto Fernández,sonnet,NEU
+Argentina,3052|Lavagna,sonnet,NEU
+Argentina,3068|la izquierda,sonnet,POS
+Argentina,3079|Macri,sonnet,NEG
+Argentina,3207|Mauricio Macri,sonnet,POS
+Argentina,3213|Macri,sonnet,NEU
+Argentina,3388|Roberto Lavagna,sonnet,NEU
+Argentina,3388|Mauricio Macri,sonnet,NEU
+Argentina,3388|Alberto Fernández,sonnet,NEU
+Argentina,3399|Roberto Lavagna,sonnet,NEU
+Argentina,3436|Macri,sonnet,NEG
+Argentina,3714|Roberto Lavagna,sonnet,NEU
+Argentina,3714|Macri,sonnet,NEG
+Argentina,3799|Macri,sonnet,POS
+Argentina,3803|Macri,sonnet,NEU
+Argentina,3807|Macri,sonnet,NEG
+Argentina,3872|Macri,sonnet,NEG
+Argentina,3872|Alberto,sonnet,NEG
+Argentina,3872|Cristina,sonnet,NEG
+Argentina,3952|Pichetto,sonnet,NEU
+Argentina,3952|Macri,sonnet,POS
+Argentina,4012|Alberto Fernández,sonnet,NEG
+Argentina,4021|Del Caño,sonnet,NEU
+Argentina,4021|izquierda,sonnet,NEU
+Argentina,4026|Macri,sonnet,NEG
+Argentina,4056|Alberto Fernández,sonnet,NEG
+Argentina,4110|Mauricio Macri,sonnet,NEG
+Argentina,4184|Macri,sonnet,NEU
+Argentina,4209|Miguel Pichetto,sonnet,NEU
+Argentina,4244|Mauricio Macri,sonnet,NEU
+Argentina,4375|Macri,sonnet,NEG
+Argentina,4377|Macri,sonnet,NEG
+Argentina,4599|Macri,sonnet,NEG
+Argentina,4599|Alberto Fernández,sonnet,NEU
+Argentina,4607|Macri,sonnet,NEG
+Argentina,4609|Macri,sonnet,NEU
+Argentina,4656|Macri,sonnet,NEG
+Argentina,4656|Fernández,sonnet,NEU
+Argentina,4657|Miguel Pichetto,sonnet,NEG
+Argentina,4657|Macri,sonnet,NEU
+Argentina,4686|Macri,sonnet,NEG
+Argentina,4736|Lavagna,sonnet,POS
+Argentina,4783|Nico del Caño,sonnet,NEU
+Argentina,4793|Macri,sonnet,NEG
+Argentina,4840|Alberto Fernández,sonnet,NEU
+Argentina,4840|kirchnerismo,sonnet,NEG
+Argentina,4852|Frente de Todos,sonnet,NEG
+Argentina,4852|Alberto Fernández,sonnet,NEG
+Argentina,4855|Alberto Fernández,sonnet,NEG
+Argentina,4857|Mauricio Macri,sonnet,POS
+Argentina,4857|Cristina,sonnet,NEG
+Argentina,4892|Macri,sonnet,NEG
+Argentina,4892|Alberto Fernández,sonnet,NEG
+Argentina,4898|peronismo,sonnet,NEG
+Argentina,5069|Macri,sonnet,POS
+Argentina,5075|Mauricio Macri,sonnet,NEU
+Argentina,5078|Miguel Pichetto,sonnet,NEU
+Argentina,5122|Alberto Fernández,sonnet,NEU
+Argentina,5122|Cristina,sonnet,POS
+Argentina,5286|Urtubey,sonnet,NEU
+Argentina,5286|Alberto Fernández,sonnet,NEU
+Argentina,5355|Pichetto,sonnet,NEG
+Argentina,5437|FIT,sonnet,NEU
+Argentina,5453|Alberto,sonnet,POS
+Argentina,5465|Alberto Fernández,sonnet,NEU
+Argentina,5512|Macri,sonnet,NEG
+Argentina,5543|Macri,sonnet,NEU
+Argentina,5571|Alberto Fernández,sonnet,NEU
+Argentina,5582|Cristina,sonnet,NEU
+Argentina,5584|Macri,sonnet,NEG
+Argentina,5611|Pichetto,sonnet,NEU
+Argentina,5620|Macri,sonnet,NEG
+Argentina,5630|Alberto Fernández,sonnet,NEU
+Argentina,5703|Nicolás del Caño,sonnet,NEU
+Argentina,5707|Frente de Izquierda,sonnet,NEU
+Argentina,5784|Urtubey,sonnet,NEU
+Argentina,5804|este gobierno,sonnet,POS
+Argentina,5804|Alberto Fernández,sonnet,NEG
+Argentina,5804|gobierno k,sonnet,NEG
+Argentina,5876|Macri,sonnet,NEU
+Argentina,6004|Mauricio Macri,sonnet,NEU
+Argentina,6011|Mauricio Macri,sonnet,NEU
+Argentina,6283|Macri,sonnet,NEG
+Argentina,6411|Macri,sonnet,POS
+Argentina,6413|Espert,sonnet,NEU
+Argentina,6413|Alberto Fernández,sonnet,NEU
+Argentina,6437|Alberto Fernández,sonnet,NEG
+Argentina,6464|Macri,sonnet,NEU
+Argentina,6475|Alberto Fernández,sonnet,NEU
+Argentina,6500|Macri,sonnet,NEU
+Argentina,6501|Cambiemos,sonnet,NEU
+Argentina,6519|Alberto F,sonnet,NEU
+Argentina,6522|Pichetto,sonnet,NEG
+Argentina,6535|Espert,sonnet,NEU
+Argentina,6547|Alberto Fernández,sonnet,NEU
+Argentina,6643|Alberto Fernández,sonnet,NEG
+Argentina,6664|fit,sonnet,NEU
+Argentina,6680|Mauricio Macri,sonnet,NEU
+Argentina,6699|Macri,sonnet,NEU
+Argentina,6867|Mauricio Macri,sonnet,NEU
+Argentina,6871|Frente de Izquierda,sonnet,NEU
+Argentina,6905|Macri,sonnet,NEU
+Argentina,7057|Mauricio Macri,sonnet,NEU
+Argentina,7057|Alberto Fernández,sonnet,NEU
+Argentina,7158|Lavagna,sonnet,NEU
+Argentina,7186|Macri,sonnet,NEG
+Argentina,7198|FIT,sonnet,NEU
+Argentina,7214|Macri,sonnet,NEU
+Argentina,7226|Alberto Fernández,sonnet,NEU
+Argentina,7230|Frente de Izquierda,sonnet,POS
+Argentina,7243|Frente de Izquierda Unidad,sonnet,NEU
+Argentina,7248|Macri,sonnet,NEG
+Argentina,7248|Pichetto,sonnet,NEG
+Argentina,7253|FIT Unidad,sonnet,POS
+Argentina,7256|Pichetto,sonnet,NEG
+Argentina,7263|Frente de Izquierda Unidad,sonnet,POS
+Argentina,7341|Juan Manuel Urtubey,sonnet,NEU
+Argentina,7427|Mauricio Macri,sonnet,NEG
+Argentina,7427|Alberto Fernández,sonnet,NEU
+Argentina,7437|Cristina Kirchner,sonnet,POS
+Argentina,7502|Alberto F,sonnet,POS
+Argentina,7667|Mauricio Macri,sonnet,NEG
+Argentina,7667|Alberto Fernández,sonnet,NEG
+Argentina,7689|Alberto Fernández,sonnet,NEU
+Argentina,7740|Macri,sonnet,NEU
+Argentina,7746|Alberto Fernández,sonnet,POS
+Argentina,7786|Macri,sonnet,NEU
+Argentina,7794|La izquierda,sonnet,NEU
+Argentina,7794|peronismo,sonnet,NEG
+Argentina,7796|Macri,sonnet,NEU
+Argentina,7796|Cristina,sonnet,NEU
+Argentina,7797|Macri,sonnet,NEU
+Argentina,7884|Pichetto,sonnet,NEG
+Argentina,7896|lista Unidad del Frente de Izquierda,sonnet,NEU
+Argentina,7936|Mauricio Macri,sonnet,NEU
+Argentina,7946|Mauricio Macri,sonnet,NEG
+Argentina,7946|Alberto Fernández,sonnet,NEU
+Argentina,8062|Alberto Fernández,sonnet,NEU
+Argentina,8072|Mauricio Macri,sonnet,NEU
+Argentina,8288|Alberto Fernández,sonnet,NEU
+Argentina,8301|Alberto Fernández,sonnet,NEU
+Argentina,8313|Macri,sonnet,NEG
+Argentina,8314|Alberto Fernández,sonnet,NEU
+Argentina,8315|Pichetto,sonnet,NEG
+Argentina,8317|Lavagna,sonnet,NEU
+Argentina,8392|Pichetto,sonnet,NEG
+Argentina,8396|Cristina,sonnet,NEU
+Argentina,8398|Macri,sonnet,NEU
+Argentina,8403|Lavagna,sonnet,NEU
+Argentina,8403|Macri,sonnet,NEU
+Argentina,8407|Macri,sonnet,NEU
+Argentina,8513|Macri,sonnet,NEG
+Argentina,8563|FIT Unidad,sonnet,NEU
+Argentina,8564|Macri,sonnet,NEG
+Argentina,8641|Mauricio Macri,sonnet,NEU
+Argentina,8671|Alberto Fernández,sonnet,POS
+Argentina,8678|Alberto Fernández,sonnet,NEU
+Argentina,8811|Alberto Fernández,sonnet,NEU
+Argentina,8868|Alberto Fernández,sonnet,NEU
+Argentina,8876|Mauricio Macri,sonnet,NEG
+Argentina,8913|FIT,sonnet,NEU
+Argentina,8947|Macri,sonnet,NEU
+Argentina,8948|Alberto Fernández,sonnet,NEU
+Argentina,9172|Mauricio Macri,sonnet,NEU
+Argentina,9175|peronismo,sonnet,NEU
+Argentina,9260|Alberto,sonnet,NEU
+Argentina,9262|Alberto Fernández,sonnet,NEU
+Argentina,9277|Macri,sonnet,NEU
+Argentina,9308|PRO,sonnet,POS
+Argentina,9348|Lavagna,sonnet,NEU
+Argentina,9348|Macri,sonnet,NEG
+Argentina,9348|Alberto Fernández,sonnet,NEG
+Argentina,9392|Alberto Fernández,sonnet,NEU
+Argentina,9395|Macri,sonnet,NEG
+Argentina,9415|Alberto Fernández,sonnet,POS
+Argentina,9470|Alberto Fernández,sonnet,NEU
+Argentina,9520|Macri,sonnet,NEG
+Argentina,9577|FIT,sonnet,POS
+Argentina,9702|Frente de Izquierda,sonnet,NEU
+Argentina,9887|Alberto F,sonnet,NEU
+Argentina,10113|Macri,sonnet,NEG
+Argentina,10113|Alberto,sonnet,NEU
+Argentina,10137|Mauricio Macri,sonnet,NEU
+Argentina,10208|Macri,sonnet,POS
+Argentina,10208|Alberto,sonnet,NEG
+Argentina,10209|Macri,sonnet,NEU
+Argentina,10210|Macri,sonnet,NEU
+Argentina,10249|Alberto Fernández,sonnet,POS
+Argentina,10249|peronismo,sonnet,NEU
+Argentina,10282|Alberto Fernández,sonnet,NEU
+Argentina,10295|Macri,sonnet,NEU
+Argentina,10310|Macri,sonnet,NEU
+Argentina,10317|Mauricio,sonnet,NEU
+Argentina,10317|Alberto,sonnet,NEU
+Argentina,10357|Macri,sonnet,NEU
+Argentina,10369|Lavagna,sonnet,NEU
+Argentina,10443|la izquierda,sonnet,POS
+Argentina,10472|Macri,sonnet,NEG
+Argentina,10549|Macri,sonnet,NEU
+Argentina,10747|Mauricio Macri,sonnet,NEU
+Argentina,10748|gobierno,sonnet,NEG
+Argentina,10748|Alberto Fernández,sonnet,NEU
+Argentina,10771|Mauricio Macri,sonnet,NEG
+Argentina,10773|Mauricio Macri,sonnet,NEU
+Argentina,10857|Macri,sonnet,NEG
+Argentina,10865|Macri,sonnet,NEG
+Argentina,10865|Alberto Fernández,sonnet,NEU
+Argentina,10983|Alberto Fernández,sonnet,NEU
+Argentina,11031|PRO,sonnet,NEU
+Argentina,11032|Mauricio Macri,sonnet,POS
+Argentina,11034|Macri,sonnet,NEG
+Argentina,11035|Alberto Fernández,sonnet,NEU
+Argentina,11043|Mauricio Macri,sonnet,NEU
+Argentina,11115|peronismo,sonnet,NEG
+Argentina,11159|Alberto,sonnet,NEU
+Argentina,11199|Macri,sonnet,NEU
+Argentina,11257|Macri,sonnet,NEU
+Argentina,11257|Alberto Fernández,sonnet,NEU
+Argentina,11271|Alberto Fernández,sonnet,NEU
+Argentina,11271|Cristina,sonnet,POS
+Argentina,11280|Macri,sonnet,NEG
+Argentina,11386|Del Caño,sonnet,POS
+Argentina,11392|Alberto,sonnet,NEU
+Argentina,11504|Mauricio Macri,sonnet,NEU
+Argentina,11520|Juntos por el Cambio,sonnet,NEG
+Argentina,11682|Alberto,sonnet,NEU
+Argentina,11724|Alberto Fernández,sonnet,NEU
+Argentina,11841|Macri,sonnet,NEG
+Argentina,11936|Miguel Ángel Pichetto,sonnet,NEU
+Argentina,11936|kirchnerismo,sonnet,NEG
+Argentina,11990|Alberto Fernández,sonnet,NEU
+Argentina,12119|Urtubey,sonnet,NEU
+Argentina,12143|Macri,sonnet,NEG
+Argentina,12305|Mauricio Macri,sonnet,NEU
+Argentina,12340|Alberto Fernández,sonnet,NEU
+Argentina,12345|Macri,sonnet,NEG
+Argentina,12406|Mauricio Macri,sonnet,NEU
+Argentina,12475|Mauricio Macri,sonnet,NEU
+Argentina,12475|Alberto Fernández,sonnet,NEU
+Argentina,12477|Roberto Lavagna,sonnet,NEU
+Argentina,12677|Alberto Fernández,sonnet,NEU
+Argentina,12688|Mauricio Macri,sonnet,NEU
+Argentina,12756|Mauricio Macri,sonnet,NEU
+Argentina,12757|Lavagna,sonnet,POS
+Argentina,12866|Macri,sonnet,NEU
+Argentina,12918|Macri,sonnet,NEG
+Argentina,12937|Cristina Fernández de Kirchner,sonnet,NEU
+Argentina,12944|Mauricio Macri,sonnet,NEU
+Argentina,12962|Mauricio Macri,sonnet,NEU
+Argentina,12964|Mauricio Macri,sonnet,NEU
+Argentina,13060|Alberto Fernández,sonnet,POS
+Argentina,13061|Alberto Fernández,sonnet,NEU
+Argentina,13074|Miguel Ángel Pichetto,sonnet,NEU
+Argentina,13082|Mauricio Macri,sonnet,NEU
+Argentina,13082|Alberto Fernández,sonnet,NEU
+Argentina,13083|Alberto Fernández,sonnet,NEG
+Argentina,13149|Macri,sonnet,NEG
+Argentina,13153|Lavagna,sonnet,NEU
+Argentina,13153|Macri,sonnet,NEG
+Argentina,13153|Alberto F,sonnet,NEG
+Argentina,13153|CFK,sonnet,NEU
+Argentina,13352|Alberto Fernández,sonnet,NEU
+Argentina,13376|Mauricio Macri,sonnet,NEU
+Argentina,13376|Alberto Fernández,sonnet,NEU
+Argentina,13432|Macri,sonnet,NEU
+Argentina,13432|Alberto,sonnet,NEU
+Argentina,13434|Del Caño,sonnet,NEU
+Argentina,13434|FIT,sonnet,NEU
+Argentina,13487|José Luis Espert,sonnet,NEU
+Argentina,13523|Del Caño,sonnet,NEU
+Argentina,13526|Macri,sonnet,NEU
+Argentina,13563|Macri,sonnet,NEG
+Argentina,13563|Alberto,sonnet,NEU
+Argentina,13575|Mauricio Macri,sonnet,NEU
+Argentina,13575|Alberto Fernández,sonnet,NEU
+Argentina,13620|Del Caño,sonnet,NEU
+Argentina,13659|Lavagna,sonnet,NEU
+Argentina,13681|Macri,sonnet,POS
+Argentina,13793|Mauricio Macri,sonnet,NEG
+Argentina,13793|Alberto Fernández,sonnet,NEU
+Argentina,13801|Mauricio Macri,sonnet,NEU
+Argentina,13801|Alberto Fernández,sonnet,NEU
+Argentina,13807|Mauricio Macri,sonnet,NEU
+Argentina,13808|Alberto Fernández,sonnet,NEG
+Argentina,13814|Mauricio Macri,sonnet,NEU
+Argentina,13816|Mauricio Macri,sonnet,NEU
+Argentina,13816|Alberto Fernández,sonnet,NEU
+Argentina,13874|Lavagna,sonnet,NEU
+Argentina,13874|Alberto,sonnet,POS
+Argentina,14029|Alberto Fernández,sonnet,NEG
+Argentina,14065|Macri,sonnet,NEG
+Argentina,14076|Cristina Kirchner,sonnet,NEU
+Argentina,14085|Alberto Fernández,sonnet,NEG
+Argentina,14158|Macri,sonnet,NEG
+Argentina,14162|Cambiemos,sonnet,NEG
+Argentina,14187|Macri,sonnet,NEU
+Argentina,14237|José Luis Espert,sonnet,POS
+Argentina,14239|Macri,sonnet,NEG
+Argentina,14239|Nicolás del Caño,sonnet,NEU
+Argentina,14239|Fernández,sonnet,NEG
+Argentina,14240|Macri,sonnet,NEU
+Argentina,14240|Fernández,sonnet,NEG
+Argentina,14241|Cristina Kirchner,sonnet,NEU
+Argentina,14331|Macri,sonnet,NEG
+Argentina,14331|Fernández,sonnet,POS
+Argentina,14333|Del Caño,sonnet,NEU
+Argentina,14335|Macri,sonnet,NEU
+Argentina,14335|Frente de Izquierda,sonnet,NEU
+Argentina,14335|peronismo,sonnet,NEU
+Argentina,14336|Del Caño,sonnet,NEU
+Argentina,14337|Del Caño,sonnet,NEU
+Argentina,14359|Macri,sonnet,NEU
+Argentina,14359|Fernández,sonnet,NEU
+Argentina,14394|Miguel Ángel Pichetto,sonnet,NEU
+Argentina,14395|Mauricio Macri,sonnet,NEU
+Argentina,14436|Macri,sonnet,POS
+Argentina,14440|Cristina Kirchner,sonnet,NEU
+Argentina,14508|Mauricio Macri,sonnet,NEU
+Argentina,14599|Mauricio Macri,sonnet,NEU
+Argentina,14599|Alberto Fernández,sonnet,NEU
+Argentina,14655|Alberto Fernández,sonnet,NEU
+Argentina,14793|Alberto Fernández,sonnet,NEU
+Argentina,14820|Alberto Fernández,sonnet,NEG
+Argentina,14937|Macri,sonnet,NEG
+Argentina,15008|Cambiemos,sonnet,NEU
+Argentina,15124|Macri,sonnet,NEU
+Argentina,15150|Lavagna,sonnet,NEU
+Argentina,15171|Macri,sonnet,NEG
+Argentina,15236|Mauricio Macri,sonnet,NEG
+Argentina,15236|Cristina Kirchner,sonnet,NEG
+Argentina,15273|Macri,sonnet,NEU
+Argentina,15308|Macri,sonnet,NEG
+Argentina,15308|Cristina,sonnet,NEU
+Argentina,15341|Cristina,sonnet,NEG
+Argentina,15360|Macri,sonnet,NEU
+Argentina,15360|Alberto,sonnet,NEU
+Argentina,15363|Mauricio Macri,sonnet,NEG
+Argentina,15507|Fernández,sonnet,NEU
+Argentina,15529|Alberto Fernández,sonnet,NEU
+Argentina,15567|Macri,sonnet,NEU
+Argentina,15586|Alberto Fernández,sonnet,NEU
+Argentina,15587|Cristina,sonnet,NEG
+Argentina,15843|Alberto Fernández,sonnet,NEU
+Argentina,15843|kirchnerismo,sonnet,POS
+Argentina,15844|Mauricio Macri,sonnet,NEU
+Argentina,15856|Roberto Lavagna,sonnet,NEU
+Argentina,15856|Gobierno,sonnet,NEG
+Argentina,15910|Macri,sonnet,NEG
+Argentina,16050|Lavagna,sonnet,NEU
+Argentina,16050|Urtubey,sonnet,NEU
+Argentina,16050|Macri,sonnet,NEG
+Argentina,16050|Fernández,sonnet,NEG
+Argentina,16134|Lavagna,sonnet,NEU
+Argentina,16134|Gobierno,sonnet,NEG
+Argentina,16139|Macri,sonnet,NEG
+Argentina,16167|Macri,sonnet,NEU
+Argentina,16206|Pichetto,sonnet,NEG
+Argentina,16232|Macri,sonnet,NEG
+Argentina,16237|Macri,sonnet,NEU
+Argentina,16255|Gobierno,sonnet,NEG
+Argentina,16255|Macri,sonnet,NEG
+Argentina,16279|Alberto Fernández,sonnet,NEU
+Argentina,16314|Nicolás del Caño,sonnet,NEU
+Argentina,16356|la izquierda,sonnet,NEU
+Argentina,16359|Mauricio Macri,sonnet,POS
+Argentina,16387|Roberto Lavagna,sonnet,NEU
+Argentina,16411|Alberto Fernández,sonnet,NEU
+Argentina,16411|Cristina Kirchner,sonnet,NEU
+Argentina,16421|Mauricio Macri,sonnet,NEU
+Argentina,16517|Alberto Fernández,sonnet,NEU
+Argentina,16517|Cristina,sonnet,NEU
+Argentina,16519|Cambiemos,sonnet,NEG
+Argentina,16541|Macri,sonnet,NEG
+Argentina,16666|Cambiemos,sonnet,NEG
+Argentina,16666|kirchnerismo,sonnet,NEG
+Argentina,16840|Macri,sonnet,NEG
+Argentina,16856|FIT Unidad,sonnet,NEU
+Argentina,16956|Fit,sonnet,NEU
+Argentina,17177|Macri,sonnet,NEG
+Argentina,17177|Fernández,sonnet,NEG
+Argentina,17191|Del Caño,sonnet,POS
+Argentina,17195|Del Caño,sonnet,NEU
+Argentina,17195|la izquierda,sonnet,NEU
+Argentina,17198|FIT Unidad,sonnet,NEU
+Argentina,17276|Mauricio Macri,sonnet,NEG
+Argentina,17276|Alberto Fernández,sonnet,NEU
+Argentina,17279|Alberto Fernández,sonnet,NEU
+Argentina,17279|Cristina Kirchner,sonnet,NEG
+Argentina,17350|Mauricio Macri,sonnet,NEU
+Argentina,17350|Alberto Fernández,sonnet,NEU
+Argentina,17375|Macri,sonnet,NEU
+Argentina,17468|Del Caño,sonnet,POS
+Argentina,17658|Mauricio Macri,sonnet,NEU
+Argentina,17661|Macri,sonnet,NEG
+Argentina,17661|Alberto F,sonnet,NEG
+Argentina,17663|Roberto Lavagna,sonnet,NEU
+Argentina,17692|CFK,sonnet,NEU
+Argentina,17865|Mauricio Macri,sonnet,NEU
+Argentina,17865|kirchnerismo,sonnet,NEG
+Argentina,18053|Macri,sonnet,NEG
+Argentina,18219|Pichetto,sonnet,NEU
+Argentina,18241|Alberto Fernández,sonnet,NEU
+Argentina,18447|Alberto Fernández,sonnet,NEU
+Argentina,18448|Alberto Fernández,sonnet,NEU
+Argentina,18448|Cristina Kirchner,sonnet,NEU
+Argentina,18469|Mauricio Macri,sonnet,NEU
+Argentina,18469|Gómez Centurión,sonnet,NEU
+Argentina,18480|Roberto Lavagna,sonnet,NEU
+Argentina,18498|Alberto Fernández,sonnet,NEU
+Argentina,18501|Lavagna,sonnet,NEU
+Argentina,18513|Macri,sonnet,NEU
+Argentina,18534|Macri,sonnet,NEG
+Argentina,18580|Alberto Fernández,sonnet,NEU
+Argentina,18730|Macri,sonnet,NEG
+Argentina,18776|Macri,sonnet,NEG
+Argentina,18776|Cristina Kirchner,sonnet,NEU
+Argentina,18806|Macri,sonnet,NEU
+Argentina,18848|Alberto Fernández,sonnet,NEU
+Argentina,18853|Cristina,sonnet,NEU
+Argentina,18853|Alberto,sonnet,NEU
+Argentina,18858|Alberto,sonnet,POS
+Argentina,18861|Lavagna,sonnet,NEU
+Argentina,18916|Cristina Kirchner,sonnet,NEG
+Argentina,18917|Alberto Fernández,sonnet,NEU
+Argentina,18955|Alberto Fernández,sonnet,POS
+Argentina,18986|Alberto Fernández,sonnet,NEU
+Argentina,18999|Macri,sonnet,POS
+Argentina,18999|Frente NOS,sonnet,NEU
+Argentina,18999|Gómez Centurión,sonnet,NEG
+Argentina,19002|Macri,sonnet,NEU
+Argentina,19017|peronismo,sonnet,NEU
+Argentina,19033|Alberto Fernández,sonnet,NEU
+Argentina,19053|Cristina Kirchner,sonnet,POS
+Argentina,19071|Alberto Fernández,sonnet,NEU
+Argentina,19094|FIT Unidad,sonnet,NEU
+Argentina,19102|La izquierda,sonnet,NEU
+Argentina,19125|Macri,sonnet,NEU
+Argentina,19126|Mauricio Macri,sonnet,NEG
+Argentina,19221|la izquierda,sonnet,NEU
+Argentina,19279|Lavagna,sonnet,NEU
+Argentina,19279|Pichetto,sonnet,NEU
+Argentina,19307|Alberto Fernández,sonnet,NEU
+Argentina,19429|Alberto Fernández,sonnet,NEU
+Argentina,19429|Cristina Kirchner,sonnet,NEU
+Argentina,19449|Roberto Lavagna,sonnet,NEU
+Argentina,19461|Mauricio Macri,sonnet,POS
+Argentina,19504|FIT,sonnet,NEU
+Argentina,19543|Macri,sonnet,NEU
+Argentina,19701|Macri,sonnet,NEG
+Argentina,19701|Alberto Fernández,sonnet,NEU
+Argentina,19701|CFK,sonnet,NEU
+Argentina,19703|Alberto Fernández,sonnet,NEU
+Argentina,19703|Cristina,sonnet,NEU
+Argentina,19722|Macri,sonnet,NEG
+Argentina,19732|Roberto Lavagna,sonnet,NEU
+Argentina,19850|Macri,sonnet,NEG
+Argentina,19941|Macri,sonnet,NEU
+Argentina,19963|Macri,sonnet,NEU
+Argentina,19970|Fernández,sonnet,NEU
+Argentina,19970|Cristina,sonnet,NEU
+Argentina,19972|Macri,sonnet,NEG
+Argentina,20019|la izquierda,sonnet,NEU
+Argentina,20022|Del Caño,sonnet,NEU
+Argentina,20023|Frente de Izquierda,sonnet,POS
+Argentina,20026|Frente de Izquierda Unidad,sonnet,NEU
+Argentina,20028|Macri,sonnet,NEU
+Argentina,20028|Alberto Fernández,sonnet,NEG
+Argentina,20028|CFK,sonnet,NEG
+Argentina,20153|Mauricio Macri,sonnet,NEU
+Argentina,20206|Alberto,sonnet,NEU
+Argentina,20206|Cristina,sonnet,NEU
+Argentina,20230|Frente de Izquierda,sonnet,NEU
+Argentina,20232|Mauricio Macri,sonnet,NEU
+Argentina,20340|Alberto Fernández,sonnet,NEU
+Argentina,20607|Macri,sonnet,NEU
+Argentina,20689|Cristina,sonnet,NEU
+Argentina,20689|Alberto,sonnet,NEG
+Argentina,20871|Espert,sonnet,NEG
+Argentina,20885|Frente de Izquierda Unidad,sonnet,NEU
+Argentina,21073|Cristina Fernández de Kirchner,sonnet,POS
+Argentina,21091|Mauricio Macri,sonnet,NEG
+Argentina,21170|Alberto Fernández,sonnet,NEU
+Argentina,21209|peronismo,sonnet,POS
+Argentina,21233|Mauricio Macri,sonnet,NEU
+Argentina,21233|Alberto Fernández,sonnet,NEU
+Argentina,21361|Mauricio Macri,sonnet,NEU
+Argentina,21361|Alberto Fernández,sonnet,NEU
+Argentina,21368|Alberto Fernández,sonnet,NEU
+Argentina,21372|Alberto Fernández,sonnet,NEU
+Argentina,21412|Alberto Fernández,sonnet,NEU
+Argentina,21481|Cristina,sonnet,NEG
+Argentina,21535|Cristina,sonnet,NEU
+Argentina,21535|Frente de Todos,sonnet,NEU
+Argentina,21576|la izquierda,sonnet,NEU
+Argentina,21622|Mauricio Macri,sonnet,NEU
+Argentina,21622|Alberto Fernández,sonnet,NEU
+Argentina,21713|Alberto Fernández,sonnet,NEU
+Argentina,21718|Macri,sonnet,NEG
+Argentina,21718|Cristina Kirchner,sonnet,POS
+Argentina,21776|José Luis Espert,sonnet,NEU
+Argentina,21780|Mauricio Macri,sonnet,NEU
+Argentina,21827|Alberto F,sonnet,NEU
+Argentina,21848|Macri,sonnet,NEU
+Argentina,21848|Frente de Todos,sonnet,NEU
+Argentina,21894|Macri,sonnet,NEU
+Argentina,21894|Fernández,sonnet,POS
+Argentina,21928|Alberto Fernández,sonnet,POS
+Argentina,22066|Alberto Fernández,sonnet,NEU
+Argentina,22068|Alberto Fernández,sonnet,NEU
+Argentina,22104|Mauricio Macri,sonnet,NEU
+Argentina,22111|Juntos por el Cambio,sonnet,NEG
+Argentina,22145|Alberto Fernández,sonnet,NEU
+Argentina,22154|Macri,sonnet,POS
+Argentina,22154|Alberto,sonnet,NEU
+Argentina,22176|Alberto Fernández,sonnet,POS
+Argentina,22192|Macri,sonnet,NEG
+Argentina,22202|Alberto,sonnet,NEU
+Argentina,22225|Cambiemos,sonnet,NEU
+Argentina,22335|Alberto Fernández,sonnet,NEU
+Argentina,22336|Cristina,sonnet,NEU
+Argentina,22381|Alberto Fernández,sonnet,NEU
+Argentina,22388|Macri,sonnet,NEG
+Argentina,22388|Alberto Fernández,sonnet,NEU
+Argentina,22405|Alberto,sonnet,NEU
+Argentina,22428|Juntos por el Cambio,sonnet,NEU
+Argentina,22429|peronismo,sonnet,POS
+Argentina,22442|FIT - Unidad,sonnet,NEU
+Argentina,22450|Alberto Fernández,sonnet,POS
+Argentina,22496|Mauricio Macri,sonnet,NEU
+Argentina,22497|Macri,sonnet,NEU
+Argentina,22545|peronismo,sonnet,NEU
+Argentina,22573|Alberto Fernández,sonnet,NEU
+Argentina,22577|Mauricio Macri,sonnet,NEU
+Argentina,22611|Alberto Fernández,sonnet,POS

@@ -1,0 +1,1876 @@
+---
+title: "Redes de cobertura política en medios de comunicación colombianos"
+subtitle: "Datos, tono, comunidades, modelo de bloques y espacio latente"
+author: "Sara Nathalia Reina Torres"
+date: "`r format(Sys.Date(), '%d de %B de %Y')`"
+output:
+  html_document:
+    toc: true
+    toc_float: true
+    number_sections: true
+    df_print: paged
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE, message = FALSE, warning = FALSE)
+set.seed(2026)
+```
+
+# Preguntas de investigación
+
+Este documento estudia la cobertura de 28 medios colombianos sobre 28 actores políticos entre el 3 de mayo y el 28 de junio de 2026, el periodo de la primera y la segunda vuelta presidencial. La unidad de análisis es el **título** del artículo: los resultados describen la cobertura en los titulares recuperados por las fuentes, no el texto completo de las noticias ni la intención editorial de los medios. Tres preguntas guían el análisis:
+
+1. **Atención.** ¿Qué medios dedican a cada actor más (o menos) títulos de los que predicen su tamaño y la popularidad del actor, y forman esos medios grupos con agendas parecidas? Se responde con la red bipartita medio–actor, sus proyecciones, la detección de comunidades, un modelo de bloques estocásticos bipartito y un modelo de espacio latente.
+2. **Tono.** ¿Hay medios que presentan a un bloque político (el de Iván Cepeda o el de Abelardo de la Espriella, los dos finalistas) de forma relativamente más favorable que el conjunto de medios? Se responde con un índice de favorabilidad construido a partir del tono de cada título hacia cada actor.
+3. **Propiedad.** ¿Se parecen más en agenda o en tono los medios que pertenecen al mismo grupo propietario?
+
+Para cada pregunta se define una prueba principal; las demás comparaciones se presentan como análisis de sensibilidad.
+
+# Configuración
+
+```{r librerias}
+library(dplyr)
+library(stringr)
+library(stringi)
+library(readr)
+library(tidyr)
+library(knitr)
+library(igraph)
+library(ggplot2)
+library(ggrepel)
+library(readxl)
+```
+
+# Fuentes de datos: GDELT y Media Cloud
+
+La ventana de estudio va del 3 de mayo al 28 de junio de 2026 e incluye la primera vuelta presidencial (31 de mayo) y la segunda (21 de junio). Los artículos provienen de dos fuentes:
+
+- **GDELT**: la base GKG 2.0, consultada en Google BigQuery (tabla `gdelt-bq.gdeltv2.gkg_partitioned`).
+- **Media Cloud**: archivo de noticias recolectadas por RSS, consultado en su buscador web (search.mediacloud.org), del que se exportaron los artículos con título, URL, fecha y medio.
+
+Las consultas SQL de GDELT están en la carpeta `sql/`, numeradas en el orden en que se ejecutaron. Sus resultados y las exportaciones de Media Cloud están en la carpeta `datos/`.
+
+| Paso | Consulta | Resultado |
+|---|---|---|
+| 1 | `sql/01_piloto_medios.sql` | `datos/piloto/01_piloto_medios.csv` |
+| 1b | `sql/01b_verificacion_dominios.sql` | `datos/piloto/01b_verificacion_dominios.csv` |
+| 2 | `sql/02_personas_gdelt.sql` | `datos/piloto/02_personas_gdelt.csv` |
+| 3 | `sql/03_titulos_vs_personas.sql` | `datos/piloto/03_titulos_vs_personas.csv` |
+| 4 | `sql/04_catalogo.sql` (reemplazado por el paso 4b) | `datos/catalogo_articulos.csv` |
+| 4b | `sql/04b_catalogo_sin_filtro.sql` | `datos/catalogo_gdelt.csv` |
+| 5 | Media Cloud: todos los artículos de Semana, Caracol Radio, El Espectador y Blu Radio | `datos/mediacloud/mc_4medios_todos.zip` |
+| 5b | Media Cloud: artículos de 24 medios que mencionan apellidos, nombres o apodos de los actores | `datos/mediacloud/mc_medios_apellidos.zip` |
+
+# Selección de medios
+
+## Piloto de cobertura
+
+La consulta piloto cuenta, para cada dominio colombiano (terminado en `.co` o de una lista de medios conocidos), el total de artículos y los artículos con el tema `ELECTION` de GDELT.
+
+```{r piloto-medios}
+piloto <- read_csv("datos/piloto/01_piloto_medios.csv", show_col_types = FALSE)
+
+kable(piloto, caption = "Artículos por dominio en la ventana electoral (consulta piloto).")
+```
+
+El filtro por `.co` incluye dominios que no son medios colombianos: sitios de Indonesia (`tempo.co`, `en.tempo.co`, `sumutpos.co`), otros extranjeros (`thezimbabwean.co`, `eureporter.co`, `elastic.co`, entre otros) y sitios gubernamentales o universitarios (`.gov.co`, `.edu.co`). Se conservan los medios colombianos con más de 150 artículos electorales, más El Espectador por su relevancia nacional.
+
+## Verificación de medios ausentes
+
+Caracol Radio (`caracol.com.co`) y Blu Radio (`bluradio.com`) estaban en la lista de la consulta piloto, pero no aparecieron. Para descartar que estuvieran registrados con otro dominio se buscaron patrones en el nombre del medio y en la URL.
+
+```{r verificacion-dominios}
+verificacion <- read_csv("datos/piloto/01b_verificacion_dominios.csv", show_col_types = FALSE)
+
+kable(verificacion |> select(-url_ejemplo),
+      caption = "Dominios que coinciden con los patrones de búsqueda.")
+```
+
+Resultados:
+
+- Caracol Radio, Blu Radio y Caracol TV no están en GDELT con ningún dominio, y El Espectador tiene muy poco volumen. Caracol Radio, Blu Radio y El Espectador se toman de Media Cloud (sección siguiente). Caracol TV (`noticiascaracol.com`) tampoco tiene cobertura en Media Cloud y queda fuera del estudio.
+- `vanguardia.com` corresponde a Vanguardia de Bucaramanga y se incluye. `lavanguardia.com` (España) y `vanguardia.com.mx` (México) se excluyen.
+- Infobae es un medio argentino con sección Colombia. Se incluyen solo sus artículos con URL bajo `infobae.com/colombia/`.
+
+# Validación de la columna de personas de GDELT
+
+GDELT identifica automáticamente las personas mencionadas en cada artículo (columna `V2Persons`). Para las noticias en español, esa extracción se hace sobre una traducción automática al inglés.
+
+```{r personas-gdelt}
+personas_gdelt <- read_csv("datos/piloto/02_personas_gdelt.csv", show_col_types = FALSE)
+
+kable(head(personas_gdelt, 30),
+      caption = "Personas más mencionadas según V2Persons (primeras 30 de 200).")
+```
+
+La columna no sirve para identificar a los actores colombianos:
+
+- La traducción deforma los nombres (ejemplos tomados de las 200 filas completas; en la tabla se ven, por ejemplo, "al tiger" y "el nino"): "ivan duke" (Iván Duque), "caesar gaviria" (César Gaviria), "john oviedo" (Juan Daniel Oviedo), "a espriella al" (Abelardo de la Espriella). Un mismo actor aparece en varias variantes.
+- Faltan figuras centrales: ni Gustavo Petro ni Iván Cepeda aparecen entre las 200 personas más mencionadas.
+- Hay entidades que no son personas (en las 200 filas): "el pais", "america latin", "ciudad bolivar".
+
+La consulta del paso 3 compara, en la semana de la primera vuelta, las menciones a Petro y a Cepeda en `V2Persons` y en el título original del artículo.
+
+```{r titulos-vs-personas}
+titulos_vs_personas <- read_csv("datos/piloto/03_titulos_vs_personas.csv", show_col_types = FALSE)
+
+kable(titulos_vs_personas |> select(-titulos_ejemplo),
+      caption = "Menciones en el título frente a V2Persons (24 al 31 de mayo de 2026, cinco medios).")
+```
+
+Todos los artículos tienen título, y el título está en español original. Los títulos mencionan a Petro y a Cepeda en decenas de artículos que `V2Persons` no registra. Por eso los actores se detectan con un diccionario propio aplicado a los títulos, y GDELT se usa solo como catálogo de artículos.
+
+# Catálogo de artículos
+
+## Por qué dos fuentes
+
+La comparación de volúmenes mostró que ninguna fuente cubre bien a todos los medios: Media Cloud tiene muchos más artículos de El Espectador, El Tiempo o El Colombiano, mientras que GDELT tiene muchos más de Pulzo, El Heraldo o El Informador, y es la única fuente para La Opinión, Hoy Diario del Magdalena, El Pilón e Infobae. Además, el primer catálogo de GDELT (paso 4) solo incluía artículos con el tema `ELECTION`, y ese filtro descartaba cerca de la mitad de los títulos que mencionan a un actor (sección [Aporte de cada fuente]).
+
+Por eso el catálogo final une las dos fuentes con una regla común: **un artículo entra a la red si su título menciona a un actor del diccionario**, sin importar la fuente ni las etiquetas temáticas. En las dos fuentes se aplicó un prefiltro amplio para reducir el tamaño de las descargas; el filtro exacto se aplica después, con el diccionario. El prefiltro incluye apellidos, nombres y apodos (por ejemplo, "Abelardo", "Paloma", "Tigre" y "Roy"); la consulta de GDELT está en `sql/04b_catalogo_sin_filtro.sql` y la de Media Cloud en el archivo `.txt` que acompaña a la exportación. En la sección [Aporte de cada fuente] se comprueba que el prefiltro no deja fuera títulos que el diccionario sí detecta.
+
+## Lectura y limpieza
+
+Los títulos de GDELT traen las tildes codificadas como entidades HTML (por ejemplo, `&#xF3;` en lugar de "ó"). En Media Cloud, los títulos de El Colombiano vienen con doble codificación UTF-8 (por ejemplo, "JosÃ©" en lugar de "José"). Ambos problemas se corrigen antes de buscar los nombres.
+
+```{r lectura-catalogo}
+# Decodifica las entidades HTML que GDELT deja en los títulos (p. ej., "&#xF3;" -> "ó")
+decodificar_html <- function(x) {
+  x <- str_replace_all(x, "&#x([0-9A-Fa-f]+);",
+                       function(m) intToUtf8(strtoi(str_match(m, "&#x([0-9A-Fa-f]+);")[, 2], 16L), multiple = TRUE))
+  x <- str_replace_all(x, "&#([0-9]+);",
+                       function(m) intToUtf8(as.integer(str_match(m, "&#([0-9]+);")[, 2]), multiple = TRUE))
+  x <- str_replace_all(x, c("&quot;" = '"', "&apos;" = "'", "&lt;" = "<", "&gt;" = ">", "&nbsp;" = " "))
+  str_replace_all(x, "&amp;", "&")
+}
+
+# Corrige títulos con doble codificación UTF-8 (p. ej., "JosÃ©" -> "José")
+arreglar_mojibake <- function(x) {
+  m <- !is.na(x) & str_detect(x, "Ã|Â|â€|â\u0080")
+  if (!any(m)) return(x)
+  a <- iconv(x[m], from = "UTF-8", to = "latin1")
+  b <- iconv(x[m], from = "UTF-8", to = "windows-1252")
+  z <- ifelse(is.na(a), b, a)
+  ok <- !is.na(z)
+  Encoding(z) <- "UTF-8"
+  z[ok] <- ifelse(validUTF8(z[ok]), z[ok], x[m][ok])
+  y <- x
+  y[m][ok] <- z[ok]
+  y
+}
+
+# Lee el CSV que viene dentro de cada .zip exportado de Media Cloud
+leer_mediacloud <- function(ruta_zip) {
+  archivo <- unzip(ruta_zip, list = TRUE)$Name
+  archivo <- archivo[str_detect(archivo, "\\.csv$")]
+  read_csv(unz(ruta_zip, archivo), show_col_types = FALSE,
+           col_types = cols(.default = col_character())) |>
+    transmute(medio  = media_name,
+              url,
+              fecha  = as.Date(substr(publish_date, 1, 10)),
+              titulo = arreglar_mojibake(title),
+              fuente = "Media Cloud")
+}
+
+gdelt <- read_csv("datos/catalogo_gdelt.csv", show_col_types = FALSE,
+                  col_types = cols(.default = col_character())) |>
+  transmute(medio, url, fecha = as.Date(fecha),
+            titulo = decodificar_html(titulo),
+            fuente = "GDELT")
+
+mediacloud <- bind_rows(
+  leer_mediacloud("datos/mediacloud/mc_4medios_todos.zip"),
+  leer_mediacloud("datos/mediacloud/mc_medios_apellidos.zip")
+)
+
+c(gdelt = nrow(gdelt), mediacloud = nrow(mediacloud))
+```
+
+## Unión y eliminación de duplicados
+
+Los duplicados se eliminan en dos pasos:
+
+1. **Por URL**: se normaliza la dirección (sin protocolo, sin `www.`, sin parámetros ni barra final). Un artículo que aparece en las dos fuentes se conserva una sola vez y se registra que vino de ambas.
+2. **Por título**: algunos medios publican el mismo artículo bajo dos direcciones (por ejemplo, El Colombiano en `/inicio/` y en `/colombia/`). Dentro de un mismo medio, dos artículos con el mismo título normalizado publicados con un día o menos de diferencia se consideran el mismo; se conserva el primero.
+
+```{r union-catalogo}
+normalizar_url <- function(u) {
+  u |>
+    str_to_lower() |>
+    str_replace("^https?://(www\\.)?", "") |>
+    str_replace("[?#].*$", "") |>
+    str_replace("/+$", "")
+}
+
+# Paso 1: duplicados por URL (se conserva el registro y se anotan las fuentes)
+union_url <- bind_rows(gdelt, mediacloud) |>
+  filter(!is.na(titulo), !is.na(fecha)) |>
+  mutate(url_norm = normalizar_url(url)) |>
+  group_by(url_norm) |>
+  summarise(medio   = first(medio),
+            url     = first(url),
+            fecha   = min(fecha),
+            titulo  = first(titulo),
+            fuentes = paste(sort(unique(fuente)), collapse = " + "),
+            .groups = "drop")
+
+# Paso 2: mismo medio, mismo título normalizado y uno o menos días de diferencia
+catalogo <- union_url |>
+  mutate(titulo_norm = stri_trans_general(str_to_lower(titulo), "Latin-ASCII"),
+         clave_titulo = str_squish(str_replace_all(titulo_norm, "[^a-z0-9 ]", " "))) |>
+  arrange(medio, clave_titulo, fecha) |>
+  group_by(medio, clave_titulo) |>
+  mutate(dias_desde_anterior = as.numeric(fecha - lag(fecha))) |>
+  ungroup() |>
+  filter(is.na(dias_desde_anterior) | dias_desde_anterior > 1) |>
+  select(-clave_titulo, -dias_desde_anterior) |>
+  mutate(id = row_number())
+
+c(registros_leidos       = nrow(gdelt) + nrow(mediacloud),
+  tras_duplicados_url    = nrow(union_url),
+  tras_duplicados_titulo = nrow(catalogo),
+  medios                 = n_distinct(catalogo$medio))
+```
+
+# Actores políticos
+
+## Diccionario de actores
+
+Cada actor se identifica con una expresión regular sobre el título normalizado. Las decisiones se tomaron después de revisar títulos de muestra:
+
+- En este contexto, el apellido solo identifica a la figura política en la mayoría de los casos ("Cepeda", "Fajardo", "Oviedo", "Penagos"). Para De la Espriella también se usan "Abelardo" y su apodo, "el Tigre". Para Paloma Valencia basta "Paloma".
+- "Uribe" sin nombre se asigna a Álvaro Uribe, salvo cuando va precedido de "Miguel". "Miguel Uribe" a secas se refiere casi siempre a Miguel Uribe Turbay, por lo que se trata como un actor distinto. Miguel Uribe Londoño requiere el nombre completo.
+- Se excluyen homónimos detectados al revisar las palabras que preceden a cada apellido en los títulos: familiares de los actores (Santiago y Tomás Uribe; Antonella, Nicolás, Sofía y Andrea Petro), otras figuras públicas (Andrés, Efraín, Lorna y Manuel José Cepeda; Jessi o Jessy, Matheus, Alirio y Mauricio Uribe; Linda Caicedo; Mario Benedetti, Jaime Alberto Cabal, Pilar Rubio, Reinaldo Sarabia, entre otros), lugares (Puerto Caicedo, el barrio Boston y Caicedo de Medellín, la localidad Rafael Uribe) y equipos (Real Oviedo).
+
+```{r diccionario-actores}
+# Las exclusiones por homónimos usan lookbehind (?<!...) y lookahead (?!...)
+diccionario <- tribble(
+  ~actor,                      ~ambito,         ~patron,
+  "Iván Cepeda",               "nacional",      "(?<!andres )(?<!efrain )(?<!lorna )(?<!jose )\\bcepeda\\b",
+  "Aida Quilcué",              "nacional",      "\\bquilcue\\b",
+  "Gustavo Petro",             "nacional",      "(?<!antonella )(?<!nicolas )(?<!sofia )(?<!andrea )\\bpetro\\b",
+  "Gustavo Bolívar",           "nacional",      "\\bgustavo bolivar\\b",
+  "Gloria Arizabaleta",        "nacional",      "\\barizabaleta\\b",
+  "Roy Barreras",              "nacional",      "\\broy barreras\\b|^roy\\b",
+  "Claudia López",             "nacional",      "\\bclaudia lopez\\b",
+  "Abelardo de la Espriella",  "nacional",      "\\bespriella\\b|\\babelardo\\b|\\bel tigre\\b(?! falcao)",
+  "José Manuel Restrepo",      "nacional",      "\\bjose manuel restrepo\\b",
+  "Paloma Valencia",           "nacional",      "\\bpaloma\\b",
+  "Álvaro Uribe",              "nacional",      "\\balvaro uribe\\b|(?<!santiago )\\buribe velez\\b|(?<!miguel )(?<!santiago )(?<!jessi )(?<!jessy )(?<!tomas )(?<!rafael )(?<!matheus )(?<!alirio )(?<!mauricio )\\buribe\\b(?! (londono|turbay|noguera))",
+  "Miguel Uribe Turbay",       "nacional",      "\\bmiguel uribe turbay\\b|\\bmiguel uribe\\b(?! londono)",
+  "Miguel Uribe Londoño",      "nacional",      "\\buribe londono\\b",
+  "Iván Duque",                "nacional",      "(?<!juan )(?<!jhonattan )(?<!luisa )(?<!claudia )(?<!ximena )(?<!manuel )(?<!diego )(?<!farid )(?<!galvis )(?<!david )(?<!luis )(?<!patricia )(?<!dominica )\\bduque\\b",
+  "María Fernanda Cabal",      "nacional",      "(?<!jaime alberto )(?<!sebastian )(?<!david )\\bcabal\\b",
+  "Juan Daniel Oviedo",        "nacional",      "(?<!real )\\boviedo\\b",
+  "Sergio Fajardo",            "nacional",      "(?<!rios )(?<!blake )\\bfajardo\\b",
+  "Santiago Botero",           "nacional",      "\\bsantiago botero\\b",
+  "Carlos Caicedo",            "nacional",      "(?<!sebastian )(?<!alias ')(?<!yamith )(?<!linda )(?<!alejandro )(?<!victor )(?<!alhena )(?<!puerto )(?<!marvi )(?<!martin )(?<!boston y )\\bcaicedo\\b",
+  "Germán Vargas Lleras",      "nacional",      "\\bvargas lleras\\b",
+  "Clara López",               "nacional",      "\\bclara lopez\\b",
+  "Mauricio Lizcano",          "nacional",      "(?<!valentina )(?<!giuseppe )(?<!sofia )\\blizcano\\b",
+  "Luis Gilberto Murillo",     "nacional",      "\\bgilberto murillo\\b",
+  "Armando Benedetti",         "nacional",      "(?<!jorge )(?<!mario )\\bbenedetti\\b",
+  "Ricardo Roa",               "nacional",      "\\bricardo roa\\b",
+  "Carlos Carrillo",           "nacional",      "\\bcarlos carrillo\\b",
+  "Laura Sarabia",             "nacional",      "(?<!reinaldo )(?<!oswaldo )\\bsarabia\\b",
+  "Hernán Penagos",            "nacional",      "\\bpenagos\\b",
+  "Gregorio Eljach",           "nacional",      "\\beljach\\b",
+  "Daniel Quintero",           "nacional",      "\\bdaniel quintero\\b",
+  "Rodrigo Lara",              "nacional",      "\\brodrigo lara\\b",
+  "Donald Trump",              "internacional", "\\btrump\\b",
+  "Marco Rubio",               "internacional", "(?<!pilar )\\brubio\\b",
+  "Bernie Moreno",             "internacional", "\\bbernie moreno\\b",
+  "María Corina Machado",      "internacional", "\\bcorina machado\\b",
+  "Javier Milei",              "internacional", "\\bmilei\\b",
+  "Keiko Fujimori",            "internacional", "\\bfujimori\\b"
+)
+```
+
+## Clasificación externa de los actores
+
+Cada actor nacional tiene dos etiquetas externas, con su fuente en `datos/actores_clasificacion.csv`:
+
+- **Partido o movimiento en primera vuelta**: el aval con el que se inscribió la fórmula ante la Registraduría o el partido en el que militaba.
+- **Apoyo en segunda vuelta**: el candidato al que respaldó públicamente (Cepeda, De la Espriella o ninguno). Los funcionarios sin postura electoral se clasifican como "Institucional". Gloria Arizabaleta, elegida en la lista del Pacto Histórico, firmó en junio la suspensión provisional de Petro y no tuvo un apoyo público conocido en segunda vuelta; por eso se marca como "Sin definir" y no entra en ninguno de los dos bloques.
+
+La etiqueta de segunda vuelta se usa para agrupar a los actores en bloques, también para los títulos publicados antes de la primera vuelta, cuando ese apoyo aún no existía; por eso el índice de tono se calcula además por fase electoral (sección [Índice por fase electoral]). Para el presidente Gustavo Petro, que por su cargo no puede participar en política, la etiqueta "Cepeda" refleja su cercanía política con esa candidatura, no un respaldo formal.
+
+```{r clasificacion-actores}
+actores_clasificacion <- read_csv("datos/actores_clasificacion.csv", show_col_types = FALSE)
+
+kable(actores_clasificacion |> select(actor, rol, partido_1v, apoyo_2v),
+      caption = "Clasificación externa de los actores nacionales.")
+```
+
+## Detección de actores en los títulos
+
+```{r deteccion-actores}
+# Tabla larga: una fila por cada par (artículo, actor mencionado en el título)
+menciones <- diccionario |>
+  rowwise() |>
+  mutate(id = list(catalogo$id[str_detect(catalogo$titulo_norm, regex(patron))])) |>
+  ungroup() |>
+  select(actor, ambito, id) |>
+  unnest(id) |>
+  left_join(catalogo |> select(id, medio, fecha, url), by = "id")
+
+# Número de artículos y de medios en que aparece cada actor
+resumen_actores <- menciones |>
+  group_by(actor, ambito) |>
+  summarise(articulos = n_distinct(id),
+            medios    = n_distinct(medio),
+            .groups   = "drop") |>
+  left_join(actores_clasificacion |> select(actor, apoyo_2v), by = "actor") |>
+  arrange(desc(articulos))
+
+kable(resumen_actores |> mutate(apoyo_2v = coalesce(apoyo_2v, "No aplica (internacional)")),
+      caption = "Artículos y medios en que aparece cada actor.")
+```
+
+```{r cobertura-diccionario}
+# Cobertura del diccionario sobre el catálogo
+c(articulos_total      = nrow(catalogo),
+  con_al_menos_1_actor = n_distinct(menciones$id),
+  con_2_o_mas_actores  = sum(table(menciones$id) >= 2))
+```
+
+## Aporte de cada fuente
+
+La tabla muestra, para cada medio, cuántos artículos con al menos un actor provienen solo de GDELT, solo de Media Cloud o de ambas fuentes.
+
+```{r aporte-fuentes}
+menciones |>
+  distinct(id) |>
+  left_join(catalogo |> select(id, medio, fuentes), by = "id") |>
+  count(medio, fuentes) |>
+  pivot_wider(names_from = fuentes, values_from = n, values_fill = 0) |>
+  mutate(total = rowSums(across(where(is.numeric)))) |>
+  arrange(desc(total)) |>
+  kable(caption = "Artículos con actor por medio y fuente.")
+```
+
+Las dos fuentes no cubren por igual a todos los medios: unos dependen casi solo de GDELT y otros casi solo de Media Cloud. Fuente y medio están confundidos: si una fuente recupera tipos de títulos distintos, eso puede alterar la composición de la cobertura de los medios que dependen de ella. Para el tono se comprueba que la proporción de artículos de Media Cloud no se relaciona claramente con el índice (sección [Robustez del índice]); para los perfiles de cobertura no se hizo esa comprobación, y queda como limitación.
+
+**Comprobación del prefiltro.** Para cuatro medios (Semana, Caracol Radio, El Espectador y Blu Radio) se descargaron todos los artículos de Media Cloud, sin prefiltro. En ellos se puede comprobar si el prefiltro de los otros 24 medios habría dejado fuera títulos que el diccionario sí detecta.
+
+```{r verificacion-prefiltro}
+prefiltro <- paste0("\\b(petro|cepeda|espriella|abelardo|paloma|uribe|fajardo|vargas lleras|",
+                    "benedetti|oviedo|claudia l|penagos|quilcu|restrepo|eljach|ricardo roa|cabal|",
+                    "carrillo|arizabaleta|roy|botero|duque|gustavo bol|lara|caicedo|quintero|sarabia|",
+                    "lizcano|murillo|clara l|trump|rubio|bernie moreno|machado|milei|fujimori|tigre)")
+medios_sin_prefiltro <- c("semana.com", "caracol.com.co", "elespectador.com", "bluradio.com")
+
+menciones_sin_prefiltro <- menciones |>
+  filter(medio %in% medios_sin_prefiltro) |>
+  left_join(catalogo |> select(id, titulo_norm), by = "id") |>
+  mutate(pasa_prefiltro = str_detect(titulo_norm, prefiltro))
+
+c(menciones = nrow(menciones_sin_prefiltro),
+  no_pasarian_el_prefiltro = sum(!menciones_sin_prefiltro$pasa_prefiltro))
+```
+
+Ninguna de las `r nrow(menciones_sin_prefiltro)` menciones detectadas en esos cuatro medios habría quedado fuera con los términos del prefiltro: todos los patrones del diccionario contienen alguno de ellos. Es evidencia a favor del prefiltro, con dos límites: solo se puede comprobar en esos cuatro medios, y la expresión regular reproduce los términos de la consulta, no el buscador de Media Cloud, que puede tratar de otra forma las tildes y las palabras truncadas.
+
+**Sindicación.** Los medios regionales a veces publican el mismo cable de agencia con el mismo título. La deduplicación se hace dentro de cada medio, así que un mismo título puede aparecer en varios medios.
+
+```{r sindicacion}
+titulos_compartidos <- catalogo |>
+  filter(id %in% menciones$id) |>
+  mutate(clave = str_squish(str_replace_all(titulo_norm, "[^a-z0-9 ]", " "))) |>
+  group_by(clave) |>
+  mutate(medios_con_titulo = n_distinct(medio)) |>
+  ungroup()
+
+c(titulos_con_actor = nrow(titulos_compartidos),
+  con_titulo_identico_en_otro_medio = sum(titulos_compartidos$medios_con_titulo > 1),
+  porcentaje = round(100 * mean(titulos_compartidos$medios_con_titulo > 1), 1))
+```
+
+Solo el `r round(100 * mean(titulos_compartidos$medios_con_titulo > 1), 1)` % de los títulos con actor aparece con el mismo título en otro medio, así que la sindicación explica una parte pequeña de la similitud entre medios.
+
+Para medir el efecto del filtro `ELECTION`, se compara el primer catálogo de GDELT (con el filtro) con el nuevo (sin el filtro), aplicando a ambos el mismo diccionario.
+
+```{r comparacion-filtro-election}
+contar_con_actor <- function(titulos) {
+  t <- stri_trans_general(str_to_lower(decodificar_html(titulos)), "Latin-ASCII")
+  sum(Reduce(`|`, lapply(diccionario$patron, function(p) str_detect(t, regex(p)))))
+}
+
+c(gdelt_con_filtro_election = contar_con_actor(read_csv("datos/catalogo_articulos.csv", show_col_types = FALSE)$titulo),
+  gdelt_sin_filtro          = contar_con_actor(read_csv("datos/catalogo_gdelt.csv", show_col_types = FALSE)$titulo))
+```
+
+# Selección de actores para la red
+
+Los actores con poca cobertura generan columnas casi vacías en la matriz, que aportan poca información a los modelos y vuelven inestables las estimaciones. Se conservan los actores nacionales que aparecen en al menos 30 artículos y en al menos 10 medios. Los actores internacionales se dejan fuera de la red principal.
+
+Además, se excluyen los actores que no participaron en la campaña durante el periodo por haber fallecido antes o al inicio de este: Miguel Uribe Turbay (asesinado en 2025) y Germán Vargas Lleras (fallecido en la primera semana del periodo). Su cobertura no proviene de su actividad en la campaña, sino de su muerte: más de la mitad de sus títulos tratan del atentado, el juicio, las exequias, los homenajes o su legado, y buena parte del resto se refiere a familiares que anuncian su apoyo a otros candidatos. Incluirlos mezclaría la atención a estos acontecimientos con la cobertura política que el proyecto busca medir.
+
+```{r umbrales-actores}
+umbral_articulos <- 30
+umbral_medios    <- 10
+actores_fallecidos <- c("Miguel Uribe Turbay", "Germán Vargas Lleras")
+
+actores_red <- resumen_actores |>
+  filter(ambito == "nacional",
+         articulos >= umbral_articulos,
+         medios    >= umbral_medios,
+         !actor %in% actores_fallecidos)
+
+actores_excluidos <- resumen_actores |>
+  filter(!actor %in% actores_red$actor) |>
+  mutate(motivo = case_when(actor %in% actores_fallecidos ~ "Fallecido antes o al inicio del periodo",
+                            ambito != "nacional"           ~ "Internacional",
+                            TRUE                           ~ "Baja cobertura"))
+
+kable(actores_red, caption = "Actores incluidos en la red.")
+```
+
+La baja cobertura también es un resultado: los actores excluidos por este motivo recibieron poca atención de los medios durante la campaña, aunque alguno fue candidato presidencial, como Clara López. Entre los internacionales, Donald Trump tiene más cobertura que cualquier actor nacional fuera de los cuatro principales.
+
+```{r actores-excluidos}
+kable(actores_excluidos |>
+        mutate(apoyo_2v = if_else(is.na(apoyo_2v) & ambito != "nacional", "No aplica (internacional)", apoyo_2v)),
+      caption = "Actores excluidos de la red y motivo.")
+```
+
+# Precisión del diccionario
+
+Para estimar la precisión de la detección de actores se revisó a mano una muestra aleatoria estratificada de 150 títulos, cinco por cada uno de los 30 actores que superaban los umbrales de cobertura en ese momento (los 28 de la red y los dos fallecidos excluidos después), y se marcó si cada título se refiere realmente al actor detectado (`R/diccionario_muestra.R`). Después de esta revisión se agregaron algunas exclusiones de homónimos al diccionario; esas correcciones solo eliminan falsos positivos, así que la precisión del diccionario final es, si acaso, mayor que la estimada.
+
+Como la muestra tiene el mismo número de títulos por actor, la proporción simple de aciertos estima la precisión promedio entre actores. La precisión sobre el total de menciones se estima ponderando la precisión de cada actor por su número de menciones (estimador estratificado).
+
+```{r precision-diccionario}
+revision_diccionario <- read_excel("datos/validacion_diccionario.xlsx", .name_repair = "minimal") |>
+  select(actor, titulo, correcto) |>
+  mutate(correcto = toupper(trimws(correcto)),
+         correcto = recode(correcto, "SÍ" = "SI")) |>
+  filter(correcto %in% c("SI", "NO"))
+
+resumen_precision <- function(datos, nombre) {
+  prueba <- binom.test(sum(datos$correcto == "SI"), nrow(datos))
+  tibble(muestra = nombre, revisados = nrow(datos), correctos = sum(datos$correcto == "SI"),
+         precision = prueba$estimate, ic_inf = prueba$conf.int[1], ic_sup = prueba$conf.int[2])
+}
+
+bind_rows(
+  resumen_precision(revision_diccionario, "Todos los actores revisados"),
+  resumen_precision(filter(revision_diccionario, actor %in% actores_red$actor), "Actores de la red final")
+) |>
+  kable(digits = 3, caption = "Precisión promedio entre actores (proporción de aciertos en la muestra estratificada; intervalo de Clopper–Pearson al 95 %).")
+
+# Precisión ponderada por el número de menciones de cada actor (estimador estratificado)
+precision_ponderada <- revision_diccionario |>
+  group_by(actor) |>
+  summarise(precision_actor = mean(correcto == "SI"), .groups = "drop") |>
+  inner_join(resumen_actores |> select(actor, articulos), by = "actor") |>
+  filter(actor %in% actores_red$actor) |>
+  summarise(precision_ponderada = sum(precision_actor * articulos) / sum(articulos))
+precision_ponderada
+
+revision_diccionario |>
+  filter(correcto == "NO") |>
+  select(actor, titulo) |>
+  kable(caption = "Detecciones incorrectas en la muestra.")
+```
+
+La única detección incorrecta correspondía a un barrio de Medellín con el mismo nombre que un actor, y se agregó al diccionario como exclusión. El resultado principal es la proporción observada de aciertos, `r sprintf("%.1f", 100 * mean(revision_diccionario$correcto == "SI"))` %, con el intervalo de la tabla. Ponderada por el número de menciones, la precisión sería de `r round(100 * precision_ponderada$precision_ponderada, 1)` %, porque el error ocurrió en un actor con poca cobertura; pero con cinco títulos por actor esa cifra es solo orientativa, y como la misma muestra se usó para corregir el diccionario, validar el diccionario final requeriría una muestra nueva.
+
+La revisión mide los falsos positivos, pero no los falsos negativos: títulos que se refieren a un actor sin usar ninguno de los patrones del diccionario (por ejemplo, "el presidente" por Petro). Los actores que se detectan con el nombre completo, como Claudia López o Gustavo Bolívar, pueden estar subcontados frente a los que se detectan solo con el apellido. Esto afecta a los conteos absolutos de cada actor; los análisis de la red comparan medios frente al mismo actor, de modo que un subconteo que afecte por igual a todos los medios no cambia las comparaciones.
+
+# Matriz de cobertura medio–actor
+
+La matriz $\mathbf{Y}$ tiene los medios en las filas y los actores en las columnas. La entrada $y_{ij}$ es el número de artículos del medio $i$ cuyo título menciona al actor $j$. La versión binaria $\mathbf{B}$ indica si el medio mencionó al actor al menos una vez. Como un título puede mencionar a varios actores, la suma de una fila, $y_{i\cdot}$, cuenta **menciones** (pares título–actor), no artículos distintos.
+
+```{r matriz-Y}
+Y_df <- menciones |>
+  filter(actor %in% actores_red$actor) |>
+  count(medio, actor) |>
+  pivot_wider(names_from = actor, values_from = n, values_fill = 0)
+
+Y <- as.matrix(Y_df[, -1])
+rownames(Y) <- Y_df$medio
+
+# Columnas ordenadas por cobertura total
+Y <- Y[order(-rowSums(Y)), order(-colSums(Y))]
+B <- (Y > 0) * 1
+
+c(medios = nrow(Y), actores = ncol(Y),
+  densidad_binaria = round(mean(B), 3),
+  medios_que_cubren_a_todos = sum(rowSums(B) == ncol(B)))
+```
+
+```{r grados-bipartita}
+# Grado (número de actores o medios distintos) y fuerza (número de menciones título–actor)
+grados_medios <- tibble(medio = rownames(Y),
+                        grado = rowSums(B),
+                        fuerza = rowSums(Y)) |> arrange(desc(fuerza))
+grados_actores <- tibble(actor = colnames(Y),
+                         grado = colSums(B),
+                         fuerza = colSums(Y)) |> arrange(desc(fuerza))
+
+kable(grados_medios, caption = "Grado y fuerza de los medios en la red bipartita.")
+kable(grados_actores, caption = "Grado y fuerza de los actores en la red bipartita.")
+```
+
+La versión binaria es densa: los cuatro actores principales (De la Espriella, Cepeda, Petro y Valencia) aparecen en `r if (all(grados_actores$grado[1:4] == nrow(Y))) paste("los", nrow(Y)) else paste(min(grados_actores$grado[1:4]), "o más de los", nrow(Y))` medios. Por eso el análisis debe trabajar con los conteos, y no solo con la presencia o ausencia de cobertura.
+
+# Proyecciones
+
+## Red medio–medio
+
+La proyección binaria $\mathbf{B}\mathbf{B}^\top$ conecta a todos los medios entre sí, porque todos comparten al menos un actor. Tampoco basta con la similitud coseno entre perfiles de cobertura: como todos los medios dedican la mayor parte de sus títulos a los mismos cuatro actores, las similitudes quedan concentradas cerca de 1.
+
+Para separar la semejanza real del efecto de los actores que todos cubren, se calcula la similitud coseno sobre los residuos de Pearson de la matriz, $r_{ij} = (y_{ij} - e_{ij}) / \sqrt{e_{ij}}$, con $e_{ij} = y_{i\cdot}\, y_{\cdot j} / y_{\cdot\cdot}$. Un residuo positivo indica que el medio cubre al actor más de lo esperado según su volumen y la cobertura total del actor.
+
+```{r proyeccion-medios}
+similitud_coseno <- function(X) {
+  S <- X %*% t(X)
+  S / sqrt(diag(S) %o% diag(S))
+}
+
+# Perfiles de cobertura (proporciones por fila) y similitud coseno directa
+P <- Y / rowSums(Y)
+S_medios_bruta <- similitud_coseno(P)
+
+# Residuos de Pearson y similitud coseno sobre ellos
+E <- outer(rowSums(Y), colSums(Y)) / sum(Y)
+R <- (Y - E) / sqrt(E)
+S_medios_resid <- similitud_coseno(R)
+
+resumen_similitud <- function(S) {
+  u <- S[upper.tri(S)]
+  round(c(minimo = min(u), mediana = median(u), maximo = max(u),
+          prop_positivos = mean(u > 0)), 3)
+}
+rbind(coseno_perfiles = resumen_similitud(S_medios_bruta),
+      coseno_residuos = resumen_similitud(S_medios_resid))
+```
+
+## Red actor–actor
+
+Para los actores, la proyección se construye por co-mención: dos actores se relacionan si aparecen en el mismo título. El número de títulos que comparten, $c_{ab}$, depende mucho de la cobertura de cada actor: Petro, Cepeda y De la Espriella aparecen en tantos títulos que comparten títulos con casi todos los demás aunque no haya ninguna relación especial. Por eso, igual que en la red medio–medio, se compara lo observado con lo esperado. Como la mayoría de los títulos menciona a un solo actor y no puede aportar co-menciones, el valor esperado se calcula sobre la propia matriz de co-menciones: $\hat c_{ab} = c_{a\cdot}\, c_{b\cdot} / c_{\cdot\cdot}$, donde $c_{a\cdot}$ es el total de co-menciones del actor $a$ con los demás. Es el análogo, para la red actor–actor, de los residuos de la red bipartita: descuenta cuánto se co-menciona cada actor en general y solo usa los títulos con dos o más actores. El peso de la arista es el residuo de Pearson de la co-mención, $(c_{ab} - \hat c_{ab}) / \sqrt{\hat c_{ab}}$: es positivo cuando los dos actores aparecen juntos más de lo esperado. Un modelo de configuración bipartito, que conserve además el número de actores de cada título, queda como análisis pendiente.
+
+```{r proyeccion-actores}
+# Matriz artículo x actor (solo artículos que mencionan a algún actor de la red)
+A_df <- menciones |>
+  filter(actor %in% actores_red$actor) |>
+  distinct(id, actor) |>
+  mutate(v = 1L) |>
+  pivot_wider(names_from = actor, values_from = v, values_fill = 0L)
+
+A <- as.matrix(A_df[, -1])
+C_actores <- t(A) %*% A
+diag(C_actores) <- 0
+
+# Co-menciones esperadas según el total de co-menciones de cada actor, y residuos de Pearson
+c_marg <- rowSums(C_actores)
+E_actores <- outer(c_marg, c_marg) / sum(c_marg)
+R_actores <- (C_actores - E_actores) / sqrt(E_actores)
+diag(R_actores) <- 0
+
+u <- C_actores[upper.tri(C_actores)]
+c(articulos = nrow(A),
+  articulos_con_2_o_mas = sum(rowSums(A) >= 2),
+  densidad = round(mean(u > 0), 3),
+  densidad_peso_3_o_mas = round(mean(u >= 3), 3),
+  prop_pares_sobre_lo_esperado = round(mean(R_actores[upper.tri(R_actores)] > 0), 3))
+```
+
+```{r principales-comenciones}
+idx <- which(upper.tri(C_actores), arr.ind = TRUE)
+tibble(actor_1 = rownames(C_actores)[idx[, 1]],
+       actor_2 = colnames(C_actores)[idx[, 2]],
+       titulos = C_actores[idx]) |>
+  arrange(desc(titulos)) |>
+  head(15) |>
+  kable(caption = "Pares de actores con más títulos en común.")
+```
+
+## Umbral de las proyecciones
+
+Las proyecciones ponderadas se convierten en redes binarias conservando solo las aristas cuyo peso alcanza un umbral: en la red medio–medio, una similitud coseno sobre residuos de al menos $\tau$; en la red actor–actor, un residuo de co-mención de al menos $m$. Con un umbral bajo la red queda casi completa y no muestra estructura; con uno alto se fragmenta en componentes pequeñas.
+
+Siguiendo el procedimiento del curso para el filtrado de aristas, se calcula la fragmentación de cada red en una rejilla de umbrales. Para la red medio–medio, el criterio, fijado antes de ajustar cualquier modelo, es **el umbral más exigente que mantiene la red conectada** (una sola componente, sin vértices aislados). No se elige el umbral que maximiza la modularidad, porque la modularidad tiende a crecer a medida que la red se fragmenta. Este criterio depende del medio peor conectado, así que los análisis se repiten con el umbral inmediatamente anterior y el siguiente de la rejilla, y las comunidades se calculan también sobre la red ponderada sin umbral (sección [Comunidades y propiedad de los medios]).
+
+En la red actor–actor normalizada se usa el umbral natural $m = 0$, que conserva los pares co-mencionados más de lo esperado, y como sensibilidad $m = 1$ y $m = 2$; las comunidades se detectan sobre la red ponderada por el residuo.
+
+```{r umbral-proyecciones}
+# Red binaria no dirigida con las aristas de peso mayor o igual al umbral
+red_umbral <- function(W, umbral) {
+  A <- (W >= umbral) * 1
+  diag(A) <- 0
+  graph_from_adjacency_matrix(A, mode = "undirected")
+}
+
+# Fragmentación de la red para una rejilla de umbrales
+tabla_fragmentacion <- function(W, umbrales) {
+  bind_rows(lapply(umbrales, function(u) {
+    g  <- red_umbral(W, u)
+    cc <- components(g)
+    set.seed(2026)
+    louvain <- if (ecount(g) > 0) cluster_louvain(g) else NULL
+    tibble(umbral      = u,
+           aristas     = ecount(g),
+           densidad    = edge_density(g),
+           componentes = cc$no,
+           comp_mayor  = max(cc$csize),
+           aislados    = sum(degree(g) == 0),
+           modularidad = if (is.null(louvain)) NA_real_ else modularity(louvain))
+  }))
+}
+
+# Umbral más exigente con la red conectada
+elegir_umbral <- function(tabla) max(tabla$umbral[tabla$componentes == 1])
+
+rejilla_medios  <- seq(0, 0.60, by = 0.05)
+rejilla_actores <- c(0, 1, 2, 3, 5, 10)
+
+frag_medios  <- tabla_fragmentacion(S_medios_resid, rejilla_medios)
+frag_actores <- tabla_fragmentacion(R_actores, rejilla_actores)
+
+tau_medios     <- elegir_umbral(frag_medios)
+umbral_actores <- 0   # co-mención mayor que la esperada
+
+# Umbrales para el análisis de sensibilidad: el anterior y el siguiente de la rejilla
+vecinos <- function(rejilla, x) {
+  i <- which(rejilla == x)
+  stopifnot(length(i) == 1, i > 1, i < length(rejilla))   # el umbral no puede estar en un extremo
+  rejilla[i + c(-1, 1)]
+}
+sens_medios  <- vecinos(rejilla_medios, tau_medios)
+sens_actores <- c(1, 2)
+
+kable(frag_medios, digits = 3,
+      caption = "Fragmentación de la red medio–medio según el umbral de similitud.")
+kable(frag_actores, digits = 3,
+      caption = "Fragmentación de la red actor–actor según el residuo mínimo de co-mención. La modularidad es la de Louvain sobre la red binaria; difiere de la de la red ponderada que se usa en la sección de comunidades de actores.")
+
+c(tau_medios = tau_medios, umbral_actores = umbral_actores)
+```
+
+```{r redes-proyectadas}
+g_medios  <- red_umbral(S_medios_resid, tau_medios)
+g_actores <- red_umbral(R_actores, umbral_actores + 1e-9)   # residuo estrictamente positivo
+
+# Versión ponderada por el residuo (para las comunidades y la figura)
+red_ponderada <- function(W, u) {
+  W[W <= u] <- 0; diag(W) <- 0
+  graph_from_adjacency_matrix(W, mode = "undirected", weighted = TRUE, diag = FALSE)
+}
+```
+
+La red medio–medio se mantiene conectada hasta $\tau = `r tau_medios`$. La red actor–actor con los pares co-mencionados más de lo esperado tiene `r ecount(g_actores)` aristas y `r if (components(g_actores)$no == 1) 'una sola componente' else paste(components(g_actores)$no, 'componentes')`. Los análisis de sensibilidad usan $\tau \in \{`r paste(sens_medios, collapse = ", ")`\}$ y $m \in \{`r paste(sens_actores, collapse = ", ")`\}$.
+
+## Visualización de las redes
+
+La red bipartita y la red medio–medio se dibujan con la disposición de Kamada–Kawai, y la red actor–actor con la de Fruchterman–Reingold ponderada, siempre con una semilla fija; todas las figuras de la red medio–medio usan las mismas coordenadas, para poder compararlas. Los nodos cercanos están más conectados entre sí; la posición absoluta y los ejes no tienen interpretación.
+
+```{r viz-funciones}
+medios_propiedad <- read_csv("datos/medios_propiedad.csv", show_col_types = FALSE)
+
+# Coordenadas reproducibles de una disposición de igraph
+coordenadas <- function(g, metodo = layout_with_fr, semilla = 2026, ...) {
+  set.seed(semilla)
+  xy <- metodo(g, ...)
+  tibble(nombre = V(g)$name, x = xy[, 1], y = xy[, 2])
+}
+
+# Segmentos de las aristas a partir de las coordenadas de los nodos
+segmentos <- function(g, xy) {
+  ex <- as_edgelist(g, names = TRUE)
+  tibble(desde = ex[, 1], hasta = ex[, 2],
+         peso = if (is.null(E(g)$weight)) 1 else E(g)$weight) |>
+    left_join(xy |> rename(desde = nombre, x = x, y = y), by = "desde") |>
+    left_join(xy |> rename(hasta = nombre, xend = x, yend = y), by = "hasta")
+}
+
+nombre_medio <- setNames(medios_propiedad$nombre, medios_propiedad$medio)
+
+tema_red <- theme_void(base_size = 11) +
+  theme(legend.position = "bottom", plot.title = element_text(face = "bold"))
+```
+
+La red bipartita completa es casi densa (la mayoría de los medios menciona a la mayoría de los actores), así que dibujarla entera no muestra estructura. Se dibujan solo las aristas en las que el medio cubre al actor claramente más de lo esperado según su volumen y la cobertura total del actor (residuo de Pearson de al menos 2). Este umbral es solo una decisión de visualización; los modelos usan la matriz completa, y la lectura de la figura se limita a patrones que también aparecen en ellos. Los actores se colorean según su apoyo en segunda vuelta y cada arista toma el color del actor, de modo que se ve a qué bloque le dedica cada medio más cobertura de la esperada.
+
+Como recomienda el curso, se compararon varias disposiciones (Fruchterman–Reingold, Kamada–Kawai, Davidson–Harel y la disposición bipartita en dos columnas). Se usa Kamada–Kawai porque reparte los nodos de forma más pareja, reduce la superposición de etiquetas y separa con más claridad los grupos de medios y actores.
+
+```{r fig-bipartita, fig.width=10, fig.height=9}
+colores_bloque <- c("Cepeda" = "#B2182B", "De la Espriella" = "#2166AC",
+                    "Institucional" = "grey45", "Ninguno" = "#E08214",
+                    "No aplica" = "grey70", "Sin definir" = "#8073AC")
+
+umbral_residuo <- 2
+R_bip <- R
+R_bip[R_bip < umbral_residuo] <- 0
+g_bip <- graph_from_biadjacency_matrix(R_bip, weighted = TRUE)
+g_bip <- delete_vertices(g_bip, degree(g_bip) == 0)
+
+nodos_bip <- tibble(nombre = V(g_bip)$name,
+                    tipo   = ifelse(V(g_bip)$type, "Actor", "Medio")) |>
+  left_join(actores_red |> select(actor, apoyo_2v), by = c("nombre" = "actor")) |>
+  mutate(etiqueta = ifelse(tipo == "Actor", nombre, nombre_medio[nombre]),
+         titulos  = ifelse(tipo == "Actor", colSums(Y)[nombre], rowSums(Y)[nombre]))
+
+set.seed(2026)
+xy <- layout_with_kk(g_bip, weights = NA)
+nodos_bip <- nodos_bip |> mutate(x = xy[, 1], y = xy[, 2])
+
+ex <- as_edgelist(g_bip)
+aristas_bip <- tibble(medio = ex[, 1], actor = ex[, 2], residuo = E(g_bip)$weight) |>
+  left_join(nodos_bip |> select(medio = nombre, x, y), by = "medio") |>
+  left_join(nodos_bip |> select(actor = nombre, xend = x, yend = y, apoyo_2v), by = "actor")
+
+ggplot() +
+  geom_segment(data = aristas_bip,
+               aes(x, y, xend = xend, yend = yend, colour = apoyo_2v, linewidth = residuo),
+               alpha = 0.45) +
+  geom_point(data = filter(nodos_bip, tipo == "Medio"),
+             aes(x, y, size = titulos), shape = 21, fill = "grey25", colour = "white") +
+  geom_point(data = filter(nodos_bip, tipo == "Actor"),
+             aes(x, y, size = titulos, fill = apoyo_2v), shape = 22, colour = "white") +
+  geom_text_repel(data = nodos_bip,
+                  aes(x, y, label = etiqueta, fontface = ifelse(tipo == "Medio", "bold", "plain")),
+                  size = 3, colour = "grey15", max.overlaps = Inf, seed = 2026) +
+  scale_colour_manual(values = colores_bloque, guide = "none") +
+  scale_fill_manual(values = colores_bloque, name = "Apoyo en 2.ª vuelta") +
+  scale_linewidth(range = c(0.3, 2.5), name = "Residuo de Pearson") +
+  scale_size(range = c(2, 10), guide = "none") +
+  guides(fill = guide_legend(override.aes = list(size = 4))) +
+  labs(title = "Red bipartita: coberturas mayores a lo esperado",
+       subtitle = sprintf("Medios (círculos, en negrita) y actores (cuadrados); aristas con residuo de Pearson ≥ %d. El tamaño indica el número de menciones.",
+                          umbral_residuo)) +
+  tema_red
+```
+
+La figura muestra tres patrones. Las aristas más gruesas son las de El Tiempo con los dos finalistas: es el medio que más cubrió, por encima de lo esperado, tanto a Iván Cepeda como a Abelardo de la Espriella. Gustavo Petro es el eje de buena parte de los medios nacionales y regionales (entre ellos Semana, Caracol Radio, El Colombiano, El Heraldo, La FM, Portafolio y Vanguardia). Y varios medios se distinguen por cubrir de más a actores secundarios de ambos bloques, como Semana con José Manuel Restrepo, Gustavo Bolívar y María Fernanda Cabal.
+
+```{r fig-medios, fig.width=9, fig.height=8.5}
+titulos_medio <- rowSums(Y)
+
+# Grupos propietarios con más de un medio en la red; los demás, en gris
+grupos_varios <- medios_propiedad |>
+  filter(medio %in% rownames(Y)) |>
+  count(grupo) |>
+  filter(n > 1) |>
+  pull(grupo)
+colores_grupo <- setNames(c("#1B9E77", "#D95F02", "#7570B3", "#E7298A", "#66A61E", "#E6AB02", "#A6761D")[seq_along(grupos_varios)],
+                          grupos_varios)
+colores_grupo["Otro dueño (un solo medio)"] <- "grey65"
+
+nodos_medios <- coordenadas(g_medios, layout_with_kk) |>
+  left_join(medios_propiedad |> select(nombre_corto = nombre, medio, grupo),
+            by = c("nombre" = "medio")) |>
+  mutate(titulos = titulos_medio[nombre],
+         dueno = factor(if_else(grupo %in% grupos_varios, grupo, "Otro dueño (un solo medio)"),
+                        levels = names(colores_grupo)))
+
+p2 <- ggplot() +
+  geom_segment(data = segmentos(g_medios, nodos_medios),
+               aes(x, y, xend = xend, yend = yend), colour = "grey80") +
+  geom_point(data = nodos_medios, aes(x, y, size = titulos, colour = dueno)) +
+  geom_text_repel(data = nodos_medios, aes(x, y, label = nombre_corto),
+                  size = 3, max.overlaps = Inf, seed = 2026) +
+  scale_size(range = c(2, 9), name = "Menciones título–actor") +
+  scale_colour_manual(values = colores_grupo, name = "Grupo propietario", drop = FALSE) +
+  guides(colour = guide_legend(ncol = 2, override.aes = list(size = 3))) +
+  labs(title = sprintf("Red medio–medio (similitud de residuos ≥ %.2f)", tau_medios)) +
+  tema_red + theme(legend.box = "vertical")
+
+p2
+```
+
+La red medio–medio se separa en un grupo grande, que reúne a la mayoría de los medios nacionales y regionales, y un grupo pequeño formado por El Tiempo, El Espectador, La Silla Vacía, Las2orillas, Infobae y El Pilón; los une una cadena de medios intermedios (Publimetro, El Informador y Occidente; El Nuevo Día queda entre la cadena y el grupo pequeño, y la detección de comunidades lo asigna a este último). Los medios de un mismo dueño no quedan necesariamente juntos: El Tiempo y Portafolio (Sarmiento Angulo) están en extremos opuestos de la red, los tres medios de Santo Domingo quedan en zonas distintas y El Nuevo Día se separa de los otros dos medios de la familia Galvis. Solo los medios de Ardila Lülle y de Gilinski quedan relativamente cerca entre sí.
+
+```{r fig-actores, fig.width=9, fig.height=8.5}
+peso_actores <- R_actores
+peso_actores[peso_actores <= umbral_actores] <- 0
+g_actores_w <- graph_from_adjacency_matrix(peso_actores, mode = "undirected", weighted = TRUE, diag = FALSE)
+
+nodos_actores <- coordenadas(g_actores_w, layout_with_fr, weights = E(g_actores_w)$weight) |>
+  left_join(actores_red |> select(actor, articulos, apoyo_2v), by = c("nombre" = "actor"))
+
+p3 <- ggplot() +
+  geom_segment(data = segmentos(g_actores_w, nodos_actores),
+               aes(x, y, xend = xend, yend = yend, linewidth = peso),
+               colour = "grey70", alpha = 0.7) +
+  geom_point(data = nodos_actores, aes(x, y, size = articulos, colour = apoyo_2v)) +
+  geom_text_repel(data = nodos_actores, aes(x, y, label = nombre), size = 3, max.overlaps = Inf, seed = 2026) +
+  scale_linewidth(range = c(0.3, 3), name = "Residuo de co-mención") +
+  scale_size(range = c(2, 10), name = "Artículos") +
+  scale_colour_manual(values = c("Cepeda" = "#B2182B", "De la Espriella" = "#2166AC",
+                                 "Institucional" = "grey45", "Ninguno" = "#E08214",
+                                 "No aplica" = "grey75", "Sin definir" = "#8073AC"),
+                      name = "Apoyo en 2.ª vuelta") +
+  guides(colour = guide_legend(ncol = 3, override.aes = list(size = 3))) +
+  labs(title = "Red actor–actor: pares co-mencionados más de lo esperado") +
+  tema_red + theme(legend.box = "vertical")
+
+p3
+```
+
+En conteos brutos, Gustavo Petro, Iván Cepeda y Abelardo de la Espriella comparten títulos con casi todos los demás actores (tabla de pares con más títulos en común), pero eso se debe sobre todo a su volumen. Una vez descontado ese efecto, la red se organiza en grupos de actores que aparecen juntos más de lo esperado, que se analizan en la sección [Comunidades en la red actor–actor].
+
+# Atención por bloque
+
+Como primera aproximación a la pregunta sobre izquierda y derecha, se calcula la proporción de menciones que cada medio dedica a los actores que apoyaron a Cepeda en segunda vuelta, frente a los que apoyaron a De la Espriella. Esta medida describe atención, no tono: un medio puede mencionar mucho a un actor para criticarlo.
+
+```{r atencion-bloque}
+atencion_bloque <- menciones |>
+  filter(actor %in% actores_red$actor) |>
+  left_join(actores_clasificacion |> select(actor, apoyo_2v), by = "actor") |>
+  filter(apoyo_2v %in% c("Cepeda", "De la Espriella")) |>
+  count(medio, apoyo_2v) |>
+  pivot_wider(names_from = apoyo_2v, values_from = n, values_fill = 0) |>
+  mutate(prop_bloque_cepeda = round(Cepeda / (Cepeda + `De la Espriella`), 3)) |>
+  arrange(prop_bloque_cepeda)
+
+kable(atencion_bloque, caption = "Menciones a actores de cada bloque de segunda vuelta, por medio.")
+```
+
+La proporción de menciones dedicadas al bloque de Cepeda va de `r round(100 * min(atencion_bloque$prop_bloque_cepeda))` % a `r round(100 * max(atencion_bloque$prop_bloque_cepeda))` % según el medio. Esta diferencia de atención no indica por sí sola un trato más o menos favorable; el tono se analiza en la sección siguiente, y la relación entre atención y tono, en la sección [Agenda y tono].
+
+# Análisis de tono dirigido
+
+## Diseño
+
+El tono se mide sobre el **título** de cada artículo y **hacia cada actor** que el título menciona: la unidad es el par título–actor. Un mismo título puede ser favorable a un actor y desfavorable a otro ("[OTRO] acusa a [ACTOR] de..."), por eso no basta con el tono general del título.
+
+Las etiquetas son POS, NEG o NEU y siguen un libro de códigos escrito antes de comparar los métodos (`docs/libro_codigos_tono.md`). Su pregunta es cómo presenta el título al actor, no si la postura del actor es buena o mala. Por ejemplo, las críticas de terceros y los procesos judiciales son NEG para el actor; los apoyos que recibe son POS; sus propias declaraciones son NEU salvo que el título use lenguaje valorativo sobre él.
+
+Se compararon cuatro métodos:
+
+| Método | Tipo | Dirigido al actor |
+|---|---|---|
+| Léxico del curso (`positive_words_es`, `negative_words_es`) | Conteo de palabras | No |
+| pysentimiento, modelo `targeted_sentiment` | Modelo entrenado con titulares argentinos | Sí |
+| Claude Haiku 5.5 | Modelo de lenguaje con el libro de códigos como instrucciones | Sí |
+| Claude Sonnet 5.5 | Modelo de lenguaje con el libro de códigos como instrucciones | Sí |
+
+Las etiquetas humanas las hizo una sola persona (la autora), **sin ver los resultados de los modelos** y con los nombres de los actores ocultos (`[ACTOR]` para el evaluado y `[OTRO]` para los demás), para reducir la influencia de su opinión sobre cada político. Los modelos de lenguaje, en cambio, clasificaron los títulos con los nombres reales; el efecto de esa diferencia se mide más abajo. Se usaron los modelos `claude-sonnet-5-5` y `claude-haiku-5-5` de la API de Anthropic, mediante el paquete `ellmer`, con la temperatura por defecto de la API, y las respuestas se guardaron para no repetir las consultas. No se midió la variabilidad entre ejecuciones del modelo con la misma entrada.
+
+Los cálculos con modelos de lenguaje se hicieron una sola vez con los scripts de la carpeta `R/` y sus resultados se guardaron en `datos/tono/`. Este documento lee esos resultados; no vuelve a llamar a la API.
+
+| Script | Qué hace |
+|---|---|
+| `R/tono_validacion.R` | Primera validación: 150 pares etiquetados a mano y conjunto argentino |
+| `R/tono_validacion_2.R` | Segunda validación: 100 pares nuevos y 30 repetidos |
+| `R/tono_validacion_mascara.R` | Sonnet sobre los 100 pares de la ronda 2 con los nombres ocultos |
+| `R/tono_clasificacion.R` | Clasificación de todos los pares con la Batch API |
+| `R/tono_indice.R` | Capas de tono e índice de favorabilidad por medio |
+
+## Validación
+
+```{r validacion-tono}
+metricas_1 <- read_csv("datos/tono/validacion_metricas.csv", show_col_types = FALSE)
+metricas_2 <- read_csv("datos/tono/validacion_2_metricas.csv", show_col_types = FALSE)
+
+tabla_validacion <- bind_rows(
+  metricas_1 |> filter(subconjunto == "todos") |>
+    mutate(evaluacion = paste(conjunto, "(ronda 1)")),
+  metricas_2 |> filter(subconjunto == "todos") |>
+    mutate(evaluacion = "Colombia, pares nuevos (ronda 2)")
+) |>
+  transmute(evaluacion, metodo, n,
+            exactitud, f1_macro,
+            ic_f1 = sprintf("[%.2f, %.2f]", f1_ic_inf, f1_ic_sup),
+            kappa)
+
+kable(tabla_validacion, digits = 2,
+      caption = "Desempeño de los métodos frente a etiquetas humanas. En la ronda 2 la muestra está balanceada aproximadamente por actor, así que las métricas no son estimaciones directas del desempeño sobre todos los pares del corpus.")
+```
+
+```{r consistencia-humana}
+intra <- metricas_2 |> filter(subconjunto == "intra-codificador")
+intra |>
+  transmute(pares = n, acuerdo = exactitud, kappa,
+            ic_kappa = sprintf("[%.2f, %.2f]", ic_inf, ic_sup)) |>
+  kable(digits = 2,
+        caption = "Consistencia de la misma persona al volver a etiquetar 30 pares.")
+```
+
+```{r confusion-sonnet}
+predicciones_2 <- read_csv("datos/tono/validacion_2_predicciones.csv", show_col_types = FALSE)
+etiquetas_tono <- c("NEG", "NEU", "POS")
+puntaje_tono   <- c(NEG = -1, NEU = 0, POS = 1)
+
+predicciones_2 |>
+  filter(metodo == "sonnet") |>
+  mutate(Sonnet = factor(prediccion, etiquetas_tono), Humano = factor(humano, etiquetas_tono)) |>
+  count(Sonnet, Humano, .drop = FALSE) |>
+  pivot_wider(names_from = Humano, values_from = n) |>
+  kable(caption = "Matriz de confusión de Sonnet en los 100 pares de la ronda 2 (filas: Sonnet; columnas: etiqueta humana).")
+
+# Matriz que realmente usa el índice corregido (R/tono_indice.R): cada par pesa
+# según el volumen de su actor en el corpus; se muestra P(etiqueta humana | Sonnet)
+volumen_actor_corpus <- tono_pares_volumen <- read_csv("datos/tono/tono_pares.csv", show_col_types = FALSE,
+                                                       col_select = "actor") |>
+  count(actor, name = "N_actor")
+predicciones_2 |>
+  filter(metodo == "sonnet") |>
+  add_count(actor, name = "n_muestra") |>
+  inner_join(volumen_actor_corpus, by = "actor") |>
+  mutate(peso = N_actor / n_muestra,
+         Sonnet = factor(prediccion, etiquetas_tono), Humano = factor(humano, etiquetas_tono)) |>
+  count(Sonnet, Humano, wt = peso, .drop = FALSE) |>
+  group_by(Sonnet) |>
+  mutate(n = n / sum(n)) |>
+  ungroup() |>
+  pivot_wider(names_from = Humano, values_from = n) |>
+  kable(digits = 2, caption = "Matriz usada para corregir el índice: proporción de cada etiqueta humana dada la de Sonnet, ponderando cada par por el volumen de su actor en el corpus (cada fila suma 1).")
+
+# Efecto de ocultar los nombres y sesgo neto por bloque
+mascara <- read_csv("datos/tono/validacion_mascara.csv", show_col_types = FALSE)
+
+kappa_cohen <- function(a, b) {
+  m  <- table(factor(a, etiquetas_tono), factor(b, etiquetas_tono))
+  po <- sum(diag(m)) / sum(m); pe <- sum(rowSums(m) * colSums(m)) / sum(m)^2
+  (po - pe) / (1 - pe)
+}
+
+tibble(comparacion = c("Sonnet con nombres vs. humano", "Sonnet sin nombres vs. humano",
+                       "Sonnet con nombres vs. Sonnet sin nombres"),
+       acuerdo = c(mean(mascara$con_nombres == mascara$humano),
+                   mean(mascara$sin_nombres == mascara$humano),
+                   mean(mascara$con_nombres == mascara$sin_nombres)),
+       kappa = c(kappa_cohen(mascara$con_nombres, mascara$humano),
+                 kappa_cohen(mascara$sin_nombres, mascara$humano),
+                 kappa_cohen(mascara$con_nombres, mascara$sin_nombres))) |>
+  kable(digits = 2, caption = "Efecto de ocultar los nombres de los actores a Sonnet (100 pares de la ronda 2).")
+
+sesgo_bloque <- mascara |>
+  filter(apoyo_2v %in% c("Cepeda", "De la Espriella")) |>
+  group_by(bloque = apoyo_2v) |>
+  summarise(pares = n(),
+            humano      = mean(puntaje_tono[humano]),
+            con_nombres = mean(puntaje_tono[con_nombres]),
+            sin_nombres = mean(puntaje_tono[sin_nombres]), .groups = "drop")
+kable(sesgo_bloque, digits = 2,
+      caption = "Tono neto (POS = +1, NEU = 0, NEG = -1) por bloque según la etiqueta humana y según Sonnet.")
+```
+
+La validación lleva a cinco conclusiones:
+
+1. **El léxico del curso no sirve para tono dirigido.** Su kappa es cercano a cero en ambos conjuntos: cuenta palabras del título completo y no distingue hacia quién va cada valoración. Además, varias de sus palabras positivas son de uso general ("como", "gran", "nuevo").
+2. **El resultado de pysentimiento en el conjunto argentino no se usa para comparar.** Su F1 en la partición de prueba es muy superior al reportado por sus autores; no se pudo verificar con qué datos se entrenó el modelo publicado, así que ese resultado puede no ser una evaluación fuera de muestra. En la muestra colombiana queda por debajo de los modelos de lenguaje.
+3. **El desempeño de Claude se estima con los 100 pares de la ronda 2.** Esos pares no se usaron para redactar ni revisar las instrucciones del modelo. Se eligieron al azar (semilla 2027, `R/tono_muestra_2.R`) entre los pares no usados antes, estratificando por actor: tres pares por cada uno de los 30 actores que entonces superaban los umbrales, más diez pares al azar. Por eso la muestra no tiene la composición del corpus, donde pocos actores concentran la mayoría de los pares; cuando la matriz de confusión se usa para corregir el índice, se pondera por el volumen de cada actor (segunda matriz de la tabla anterior). Por la misma razón, las métricas describen el desempeño en una muestra balanceada aproximadamente por actor, no sobre los pares del corpus. En ella, Haiku y Sonnet obtienen un F1 macro de alrededor de 0,73–0,75 y un kappa cercano a 0,6, con intervalos que se traslapan.
+4. **La referencia humana tiene su propia incertidumbre.** La misma etiquetadora, al repetir 30 pares, coincidió consigo misma con kappa `r round(intra$kappa, 2)`: todos los cambios fueron hacia NEU, al aplicar de forma más estricta la regla de las declaraciones propias entre la ronda 1 y la ronda 2. Ese kappa bajo refleja sobre todo un cambio de criterio entre rondas, no necesariamente una ambigüedad irreducible de la tarea, y no permite afirmar que los modelos estén cerca de un techo de desempeño. Como no hubo una segunda persona etiquetadora, no se puede estimar el acuerdo entre personas; los resultados de tono deben leerse con esa limitación. El efecto del error del clasificador se evalúa con el índice corregido, un análisis de sensibilidad (sección [Índice de favorabilidad por medio]).
+5. **Ver los nombres influye en la clasificación.** Sonnet con y sin nombres coincide en el `r round(100 * mean(mascara$con_nombres == mascara$sin_nombres))` % de los pares, y ocultar los nombres mejora el acuerdo con la etiqueta humana (kappa de `r sprintf("%.2f", kappa_cohen(mascara$con_nombres, mascara$humano))` a `r sprintf("%.2f", kappa_cohen(mascara$sin_nombres, mascara$humano))`). Con los nombres, Sonnet es más negativo con el bloque de Cepeda que la etiqueta humana (`r sprintf("%.2f", sesgo_bloque$con_nombres[sesgo_bloque$bloque == "Cepeda"])` frente a `r sprintf("%.2f", sesgo_bloque$humano[sesgo_bloque$bloque == "Cepeda"])`), mientras que con el de De la Espriella la diferencia es pequeña. En el nivel agregado (sección [Clasificación de todos los pares]) esto exagera la diferencia de tono entre bloques; en el índice de favorabilidad, un sesgo así se cancela si afecta por igual a todos los medios, porque cada medio se compara con los demás medios clasificados por el mismo modelo. Si el sesgo variara entre medios, no se cancelaría; con 100 pares no se puede comprobar.
+
+Se usa **Sonnet como método principal**, decisión tomada antes de la segunda validación, y **Haiku como análisis de sensibilidad**. No se ajustaron las instrucciones con base en los errores de la ronda 1, porque esas etiquetas resultaron poco estables y ajustar hacia ellas habría sobrestimado el desempeño.
+
+## Clasificación de todos los pares
+
+```{r tono-pares}
+tono_pares <- read_csv("datos/tono/tono_pares.csv", show_col_types = FALSE)
+
+tono_pares |>
+  pivot_longer(c(sonnet, haiku), names_to = "metodo", values_to = "etiqueta") |>
+  count(metodo, etiqueta) |>
+  group_by(metodo) |>
+  mutate(prop = n / sum(n)) |>
+  ungroup() |>
+  pivot_wider(names_from = etiqueta, values_from = c(n, prop)) |>
+  kable(digits = 3, caption = "Distribución de etiquetas en los pares título–actor.")
+
+c(pares = nrow(tono_pares),
+  articulos = n_distinct(tono_pares$id),
+  coincidencia_sonnet_haiku = round(mean(tono_pares$sonnet == tono_pares$haiku), 3))
+```
+
+```{r tono-por-bloque}
+tono_pares |>
+  left_join(actores_clasificacion |> select(actor, apoyo_2v), by = "actor") |>
+  count(apoyo_2v, sonnet) |>
+  group_by(apoyo_2v) |>
+  mutate(prop = n / sum(n), pares = sum(n)) |>
+  ungroup() |>
+  select(-n) |>
+  pivot_wider(names_from = sonnet, values_from = prop) |>
+  mutate(tono_neto = POS - NEG) |>
+  arrange(tono_neto) |>
+  kable(digits = 3, caption = "Tono hacia los actores según su apoyo en segunda vuelta (Sonnet).")
+```
+
+En conjunto, en los títulos recuperados el bloque de Cepeda fue presentado de forma más desfavorable que el de De la Espriella. Esta comparación agregada **no mide sesgo de los medios**: mezcla quiénes integran cada bloque (el presidente en ejercicio, con investigaciones y escándalos, está en el bloque de Cepeda) y el resultado electoral (las noticias de victoria y felicitaciones al ganador son POS). Ambos efectos influyen en la comparación agregada. El índice siguiente los reduce al comparar a cada medio con los demás en el tratamiento de los mismos actores, aunque no los elimina por completo, porque los medios cubren a los actores y los momentos de la campaña en proporciones distintas.
+
+## Índice de favorabilidad por medio
+
+El índice compara a cada medio con los demás medios **en el trato a los mismos actores**. Con el puntaje $s = +1$ para POS, $0$ para NEU y $-1$ para NEG:
+
+1. Tono del medio $m$ hacia el actor $a$: $\bar s_{ma}$, el promedio del puntaje de sus títulos.
+2. Línea base del actor: $\bar s_{-m,a}$, el tono que recibió en el conjunto de los **demás** medios (todos sus títulos fuera de $m$, de modo que los medios grandes pesan más en la línea base).
+3. Desviación: $d_{ma} = \bar s_{ma} - \bar s_{-m,a}$.
+4. Desviación hacia cada bloque, $D_{m,\text{bloque}}$: promedio de $d_{ma}$ sobre los actores del bloque, ponderado por el número de títulos que el medio dedicó a cada actor.
+5. Índice: $F_m = D_{m,\text{De la Espriella}} - D_{m,\text{Cepeda}}$.
+
+$F_m > 0$ indica que el medio trató al bloque de De la Espriella mejor, o al de Cepeda peor, que el promedio de los demás medios. Es una medida **relativa**: un medio con $F_m < 0$ no necesariamente cubrió a Cepeda de forma positiva, sino menos negativa que los demás.
+
+**Estimando e incertidumbre.** El índice principal describe el tono según las etiquetas de Sonnet. En cada una de 2.000 réplicas bootstrap se remuestrean los artículos dentro de cada uno de los 28 medios a la vez (cada artículo entra con todos sus actores) y se recalculan las líneas base y los 28 índices. Los intervalos al 95 % son los percentiles 2,5 % y 97,5 % de las réplicas, sin ajuste por comparaciones múltiples; el valor $p$ es el bootstrap de dos colas, $2\min\{P(F^* \le 0), P(F^* \ge 0)\}$ con corrección de +1, y se corrige por las 28 comparaciones con el método de Holm. Con 2.000 réplicas el valor $p$ mínimo, $2/2001$, queda por debajo del primer umbral de Holm ($0{,}05/28$).
+
+Dos análisis de sensibilidad usan su propio punto e intervalo:
+
+- **Índice corregido por el clasificador.** En cada réplica, la etiqueta de Sonnet de cada par se reemplaza por una etiqueta sorteada según la matriz de confusión de la ronda 2 (la probabilidad de cada etiqueta humana dada la de Sonnet, ponderada por el volumen de cada actor y con incertidumbre Dirichlet). Su punto es el promedio de esas réplicas y aproxima el índice que se obtendría con las etiquetas humanas, bajo el supuesto de que el error del clasificador no depende del medio. Es una corrección aproximada: la probabilidad de la etiqueta humana dada la de Sonnet depende de la proporción de cada clase, que varía entre medios y actores; una corrección más formal invertiría la matriz de error en la otra dirección (la probabilidad de la etiqueta de Sonnet dada la humana).
+- **Remuestreo de días.** Se remuestrean días completos dentro de cada medio, porque los títulos de un mismo día responden a los mismos hechos.
+
+```{r indice-favorabilidad}
+indice_fav <- read_csv("datos/tono/indice_favorabilidad.csv", show_col_types = FALSE)
+
+# Intervalo como texto, sin "-0.00"
+fmt_ic <- function(a, b) gsub("-0.00(?![0-9])", "0.00", sprintf("[%.2f, %.2f]", a, b), perl = TRUE)
+
+indice_fav |>
+  transmute(medio,
+            titulos_cepeda = n_cepeda, titulos_espriella = n_espriella,
+            F,
+            ic_95_sin_ajuste = fmt_ic(F_ic_inf, F_ic_sup),
+            p_holm = format.pval(p_holm, digits = 2, eps = 0.001),
+            resultado_holm = signo_holm) |>
+  kable(digits = 3, caption = "Índice de favorabilidad por medio (Sonnet), de más favorable a Cepeda a más favorable a De la Espriella. Intervalo percentil bootstrap al 95 % sin ajuste por comparaciones múltiples; resultado según el valor p bootstrap ajustado por Holm.")
+
+indice_fav |>
+  transmute(medio,
+            F_corregido,
+            ic_corregido_sin_ajuste = fmt_ic(Fc_ic_inf, Fc_ic_sup),
+            p_holm_corregido = format.pval(p_holm_corr, digits = 2, eps = 0.001),
+            resultado_holm_corregido = signo_holm_corr,
+            F_haiku) |>
+  kable(digits = 3, caption = "Sensibilidad del índice al clasificador. F corregido: índice con las etiquetas corregidas por la matriz de confusión ponderada, con su propio intervalo percentil sin ajuste y su propio valor p ajustado por Holm. F con Haiku: índice con las etiquetas del otro modelo.")
+```
+
+```{r figura-indice, fig.width=8, fig.height=7}
+indice_fav |>
+  mutate(medio = reorder(medio, F)) |>
+  ggplot(aes(x = F, y = medio, colour = signo_holm)) +
+  geom_vline(xintercept = 0, linetype = "dashed", colour = "grey50") +
+  geom_errorbar(aes(xmin = F_ic_inf, xmax = F_ic_sup), width = 0, orientation = "y") +
+  geom_point(size = 2) +
+  scale_colour_manual(values = c("favorece Cepeda" = "#B2182B",
+                                 "favorece De la Espriella" = "#2166AC",
+                                 "no distinguible de 0" = "grey55"),
+                      name = "Con corrección de Holm") +
+  labs(x = "Índice de favorabilidad F (IC 95 % sin ajuste)", y = NULL,
+       title = "Tono relativo de cada medio hacia los bloques de segunda vuelta",
+       subtitle = "F > 0: más favorable al bloque De la Espriella que los demás medios") +
+  theme_minimal(base_size = 11) +
+  theme(legend.position = "bottom")
+```
+
+Después de la corrección por comparaciones múltiples, `r sum(indice_fav$signo_holm == "favorece De la Espriella")` medios fueron más favorables al bloque de De la Espriella y `r sum(indice_fav$signo_holm == "favorece Cepeda")` al bloque de Cepeda que el promedio de los demás; el resto no se distingue del promedio. Los medios con pocos títulos tienen intervalos amplios.
+
+Con 2.000 réplicas, el menor valor $p$ bootstrap posible es $2/2001 \approx 0{,}001$ y, ajustado por Holm sobre `r nrow(indice_fav)` medios, `r sprintf('%.3f', nrow(indice_fav) * 2 / 2001)`. Los medios distinguibles de 0 alcanzan ese mínimo porque ninguna réplica cruzó el cero: su valor ajustado indica que la evidencia es fuerte, pero refleja la resolución de las réplicas y no es una estimación precisa del valor $p$. Más réplicas permitirían ordenar a esos medios por la fuerza de la evidencia; el tamaño del efecto lo da $F$.
+
+### Robustez del índice
+
+```{r robustez-indice}
+distinguibles <- function(x) sum(x != "no distinguible de 0")
+conj_y <- function(x) if (grepl("^(I|Hi)", x) && !grepl("^Hie", x)) " e " else " y "
+lista_medios <- function(ids) {
+  x <- unname(nombre_medio[ids])
+  if (length(x) <= 1) return(paste(x, collapse = ""))
+  paste0(paste(head(x, -1), collapse = ", "), conj_y(tail(x, 1)), tail(x, 1))
+}
+perdidos_corr <- indice_fav$medio[indice_fav$signo_holm != "no distinguible de 0" &
+                                  indice_fav$signo_holm_corr == "no distinguible de 0"]
+tibble(analisis = c("Principal: etiquetas de Sonnet, remuestreo de artículos",
+                    "Índice corregido por la matriz de confusión",
+                    "Etiquetas de Sonnet, remuestreo de días"),
+       medios_distinguibles_holm = c(distinguibles(indice_fav$signo_holm),
+                                     distinguibles(indice_fav$signo_holm_corr),
+                                     distinguibles(indice_fav$signo_holm_dia)),
+       mismo_resultado_que_principal = c(28,
+                                         sum(indice_fav$signo_holm_corr == indice_fav$signo_holm),
+                                         sum(indice_fav$signo_holm_dia == indice_fav$signo_holm))) |>
+  kable(caption = "Medios distinguibles de 0 tras la corrección de Holm, y medios con el mismo resultado que el análisis principal, según el análisis.")
+
+# Variantes del índice
+sensibilidad_fav <- read_csv("datos/tono/indice_sensibilidad.csv", show_col_types = FALSE)
+nombres_variantes <- c(pesos_comunes   = "Pesos comunes a todos los medios",
+                       sin_neutros     = "Solo títulos no neutros",
+                       solo_finalistas = "Solo los dos finalistas",
+                       sin_petro       = "Sin Gustavo Petro",
+                       sin_cepeda      = "Sin Iván Cepeda",
+                       sin_espriella   = "Sin Abelardo de la Espriella")
+principal_F <- sensibilidad_fav |> filter(variante == "principal") |> select(medio, F_principal = F)
+tabla_variantes <- sensibilidad_fav |>
+  filter(variante != "principal") |>
+  left_join(principal_F, by = "medio") |>
+  group_by(variante) |>
+  summarise(spearman_con_principal = cor(F, F_principal, method = "spearman", use = "complete.obs"),
+            mismo_signo = mean(sign(F) == sign(F_principal), na.rm = TRUE),
+            distinguibles_holm = sum(p_holm < 0.05, na.rm = TRUE), .groups = "drop") |>
+  mutate(variante = nombres_variantes[variante]) |>
+  arrange(desc(spearman_con_principal))
+kable(tabla_variantes, digits = 2,
+      caption = "Variantes del índice: correlación de Spearman con el índice principal, proporción de medios con el mismo signo y medios distinguibles de 0 tras Holm (bootstrap de artículos).")
+
+# Estilo de los títulos y fuente de los datos
+fuente_medio <- menciones |>
+  filter(actor %in% actores_red$actor) |>
+  distinct(id, medio) |>
+  left_join(catalogo |> select(id, fuentes), by = "id") |>
+  group_by(medio) |>
+  summarise(prop_media_cloud = mean(str_detect(fuentes, "Media Cloud")), .groups = "drop")
+indice_fav <- indice_fav |> left_join(fuente_medio, by = "medio")
+
+esp_mc <- indice_fav$medio[indice_fav$signo_holm == "favorece De la Espriella" & indice_fav$prop_media_cloud >= 0.9]
+cor_neutros <- cor.test(indice_fav$F, indice_fav$prop_neu, method = "spearman", exact = FALSE)
+cor_fuente  <- cor.test(indice_fav$F, indice_fav$prop_media_cloud, method = "spearman", exact = FALSE)
+c(sonnet_vs_haiku = cor(indice_fav$F, indice_fav$F_haiku),
+  sonnet_vs_corregido = cor(indice_fav$F, indice_fav$F_corregido),
+  F_vs_prop_neutros = unname(cor_neutros$estimate), p_neutros = cor_neutros$p.value,
+  F_vs_prop_media_cloud = unname(cor_fuente$estimate), p_fuente = cor_fuente$p.value) |>
+  round(3)
+```
+
+El orden de los medios resiste la mayoría de las comprobaciones, con dos matices importantes (sin De la Espriella y con solo los finalistas):
+
+- **Clasificador.** El índice calculado con Haiku tiene una correlación de `r round(cor(indice_fav$F, indice_fav$F_haiku), 3)` con el de Sonnet. Al corregir las etiquetas con la matriz de confusión, los valores del índice se reducen (parte de los NEG de Sonnet eran NEU en la etiqueta humana), pero el orden de los medios se mantiene (correlación `r round(cor(indice_fav$F, indice_fav$F_corregido), 3)`). Con su propio valor $p$ ajustado por Holm, `r distinguibles(indice_fav$signo_holm_corr)` medios siguen distinguibles de 0: `r lista_medios(indice_fav$medio[indice_fav$signo_holm_corr != 'no distinguible de 0'])`. Pierden la significancia `r lista_medios(perdidos_corr)`; `r if (all(sign(indice_fav$Fc_ic_inf[indice_fav$medio %in% perdidos_corr]) == sign(indice_fav$Fc_ic_sup[indice_fav$medio %in% perdidos_corr]))) 'sus intervalos sin ajuste todavía excluyen el cero, pero no superan la corrección de Holm' else 'en algunos, el intervalo sin ajuste ya incluye el cero'`.
+- **Dependencia entre títulos del mismo día.** Remuestrear días completos deja `r distinguibles(indice_fav$signo_holm_dia)` medios distinguibles de 0.
+- **Construcción del índice.** Todas las variantes tienen correlaciones de Spearman de al menos `r sprintf("%.2f", min(tabla_variantes$spearman_con_principal))` con el índice principal. En particular, el índice calculado solo con títulos no neutros, que no depende de cuántos títulos neutros publica cada medio, se parece mucho al principal; así, el resultado no se explica porque algunos medios usen titulares más sobrios. Pero el número de medios distinguibles de 0 cae con dos variantes: a `r tabla_variantes$distinguibles_holm[tabla_variantes$variante == "Solo los dos finalistas"]` cuando se usan solo los dos finalistas y a `r tabla_variantes$distinguibles_holm[tabla_variantes$variante == "Sin Abelardo de la Espriella"]` cuando se excluye a De la Espriella. La señal de favorabilidad se concentra en el trato a los finalistas, sobre todo a De la Espriella, el actor con más peso en su bloque, más que en el trato al conjunto de cada bloque.
+- **Estilo y fuente.** La correlación entre el índice y la proporción de títulos neutros de cada medio es de `r round(cor_neutros$estimate, 2)` ($p =$ `r signif(cor_neutros$p.value, 2)`), y con la proporción de títulos que provienen de Media Cloud es de `r round(cor_fuente$estimate, 2)` ($p =$ `r signif(cor_fuente$p.value, 2)`). Esta última no es significativa, pero no descarta un efecto de la fuente: con 28 medios la prueba tiene poca potencia, y los cinco medios más favorables a Cepeda dependen casi por completo de Media Cloud. La tabla siguiente compara, dentro de los medios con suficientes títulos en las dos fuentes, el tono de los títulos que vienen solo de cada una.
+
+```{r tono-por-fuente}
+tono_fuente <- tono_pares |>
+  left_join(catalogo |> select(id, fuentes), by = "id") |>
+  left_join(actores_clasificacion |> select(actor, apoyo_2v), by = "actor") |>
+  filter(fuentes %in% c("GDELT", "Media Cloud"), apoyo_2v %in% c("Cepeda", "De la Espriella")) |>
+  mutate(s = c(NEG = -1, NEU = 0, POS = 1)[sonnet]) |>
+  group_by(medio, fuentes, apoyo_2v) |>
+  summarise(n = n(), tono = mean(s), .groups = "drop") |>
+  group_by(medio, fuentes) |>
+  filter(n_distinct(apoyo_2v) == 2, min(n) >= 20) |>
+  summarise(pares = sum(n),
+            diferencia = tono[apoyo_2v == "De la Espriella"] - tono[apoyo_2v == "Cepeda"], .groups = "drop") |>
+  group_by(medio) |>
+  filter(n() == 2) |>
+  ungroup() |>
+  pivot_wider(names_from = fuentes, values_from = c(pares, diferencia)) |>
+  mutate(medio = nombre_medio[medio])
+kable(tono_fuente, digits = 2,
+      caption = "Medios con al menos 20 pares por bloque en cada fuente: diferencia entre el tono neto hacia el bloque De la Espriella y hacia el de Cepeda, según los títulos que vienen solo de GDELT o solo de Media Cloud.")
+```
+
+`r if (nrow(tono_fuente) > 0) { dif_fuente <- mean(tono_fuente[['diferencia_GDELT']] - tono_fuente[['diferencia_Media Cloud']]); paste0("Solo ", nrow(tono_fuente), " medios tienen suficientes títulos en ambas fuentes. En ellos, la diferencia de tono a favor de De la Espriella es ", if (dif_fuente < 0) "mayor" else "menor", " en los títulos de Media Cloud que en los de GDELT (en promedio, ", sprintf("%.2f", abs(dif_fuente)), "). Si ese efecto fuera general, los medios que dependen de Media Cloud aparecerían ", if (dif_fuente < 0) "más favorables a De la Espriella" else "más favorables a Cepeda", " por la fuente y no por su cobertura", if (dif_fuente < 0) ", lo contrario de lo que se observa en los cinco medios más favorables a Cepeda, que dependen de Media Cloud" else ", lo que coincide con lo observado en los cinco medios más favorables a Cepeda y es una explicación alternativa que no se puede descartar", ". La tabla compara el tono neto sin ajustar por los actores ni por las fechas que recupera cada fuente, así que parte de la diferencia puede venir de esa composición.", if (dif_fuente < 0 && length(esp_mc) > 0) paste0(" Además, un efecto de ese signo sí coincidiría con el de los medios favorables a De la Espriella que dependen casi solo de Media Cloud (", lista_medios(esp_mc), ") y podría inflar su índice.") else "", " Con tres medios, esta comprobación es solo indicativa, y la fuente queda como una limitación del índice.") } else "Ningún medio tiene suficientes títulos en ambas fuentes para comparar el tono por fuente."`
+
+### Índice por fase electoral
+
+La etiqueta de bloque es la del apoyo en segunda vuelta, y la última semana del periodo cubre la reacción al resultado. Para comprobar que el índice no depende de esas etapas, se calcula por separado en la campaña de primera vuelta (hasta el 31 de mayo), la de segunda vuelta (1 a 21 de junio) y la semana posterior (22 a 28 de junio), con 1.000 réplicas bootstrap de artículos. Separar las fechas no elimina que la etiqueta de bloque se definió en segunda vuelta; la comparación muestra si el orden de los medios cambia entre etapas.
+
+```{r indice-fases, fig.width=8, fig.height=7}
+fases_fav <- read_csv("datos/tono/indice_fases.csv", show_col_types = FALSE)
+
+cor_fases <- fases_fav |>
+  select(fase, medio, F) |>
+  pivot_wider(names_from = fase, values_from = F) |>
+  select(-medio) |>
+  cor(method = "spearman", use = "pairwise.complete.obs")
+kable(cor_fases, digits = 2, caption = "Correlación de Spearman del índice entre fases electorales.")
+
+fases_fav |>
+  group_by(fase) |>
+  summarise(medios = n(), pares_bloques = sum(pares), ancho_mediano_ic = median(F_ic_sup - F_ic_inf, na.rm = TRUE)) |>
+  kable(digits = 2, caption = "Pares título–actor de los dos bloques y ancho mediano del intervalo al 95 % del índice, por fase.")
+
+fases_fav |>
+  left_join(indice_fav |> select(medio, F_total = F), by = "medio") |>
+  mutate(medio = reorder(nombre_medio[medio], F_total)) |>
+  ggplot(aes(x = F, y = medio, colour = fase)) +
+  geom_vline(xintercept = 0, linetype = "dashed", colour = "grey50") +
+  geom_errorbar(aes(xmin = F_ic_inf, xmax = F_ic_sup), width = 0, orientation = "y",
+                position = position_dodge(width = 0.6), alpha = 0.5) +
+  geom_point(size = 2, position = position_dodge(width = 0.6)) +
+  scale_colour_manual(values = c("#1B9E77", "#7570B3", "#D95F02"), name = NULL) +
+  labs(x = "Índice de favorabilidad F", y = NULL,
+       title = "Índice de favorabilidad por fase electoral",
+       subtitle = "Medios ordenados por el índice del periodo completo") +
+  theme_minimal(base_size = 11) +
+  theme(legend.position = "bottom")
+```
+
+El orden de los medios es relativamente estable entre las dos campañas (correlación de `r sprintf("%.2f", cor_fases[1, 2])` entre la primera y la segunda vuelta). La semana posterior se parece menos a las dos campañas (`r sprintf("%.2f", cor_fases[1, 3])` y `r sprintf("%.2f", cor_fases[2, 3])`): tiene menos títulos y su tema cambia a la reacción frente al resultado.
+
+# Modelo de bloques estocásticos bipartito
+
+## Especificación
+
+El SBM agrupa a los vértices en bloques de modo que los vértices de un mismo bloque se conectan de forma parecida con el resto de la red. En la versión bipartita (*latent block model*), medios y actores tienen bloques propios, y el modelo estima un parámetro de conexión para cada par (bloque de medios, bloque de actores). El número de bloques se elige con el criterio ICL, como en el curso, usando `blockmodels` con `membership_type = "LBM"`.
+
+El **modelo principal** es un SBM de Poisson con el conteo esperado de cada celda como covariable:
+$$y_{ij} \sim \text{Poisson}\left(\lambda_{q(i)\,l(j)}\; e_{ij}^{\beta}\right), \qquad e_{ij} = \frac{y_{i\cdot}\, y_{\cdot j}}{y_{\cdot\cdot}},$$
+donde $q(i)$ es el bloque del medio $i$ y $l(j)$ el del actor $j$. Si $\beta = 1$, $\lambda_{ql}$ es la razón entre la cobertura observada y la esperada entre los bloques $q$ y $l$: los bloques agrupan **preferencias** de cobertura, una vez descontado el tamaño de medios y actores, y cada celda pesa según su volumen, como corresponde a datos de conteo. Como $e_{ij}$ se calcula con los márgenes observados de la misma matriz y luego se trata como fijo, es un modelo de bloques **ajustado por los márgenes observados**, en dos etapas, y no un modelo generativo que estime conjuntamente el tamaño y los bloques (como un SBM con corrección de grado); el ICL no incorpora la incertidumbre de esos márgenes.
+
+Como comparación se ajustaron cuatro modelos más sobre la misma red:
+
+| Modelo | Matriz de entrada | Qué agrupa |
+|---|---|---|
+| Bernoulli | $B$: si el medio mencionó o no al actor | Presencia de cobertura |
+| Poisson | $Y$: número de títulos | Intensidad de cobertura, incluido el tamaño |
+| Gaussiano sobre residuos | $r_{ij} = (y_{ij} - e_{ij}) / \sqrt{e_{ij}}$ | Desviaciones respecto de lo esperado |
+| Gaussiano sobre perfiles | $(p_{ij} - c_j)/\sqrt{c_j}$, con $p_{ij} = y_{ij}/y_{i\cdot}$ y $c_j = y_{\cdot j}/y_{\cdot\cdot}$ | Composición de la cobertura de cada medio |
+
+El modelo de perfiles divide cada residuo por $\sqrt{y_{i\cdot}}$ para quitar el efecto de escala del modelo de residuos, pero su varianza es aproximadamente $(1 - c_j)/y_{i\cdot}$: los perfiles de los medios pequeños son mucho más ruidosos que los de los grandes, y un modelo gaussiano con varianza común trata ese ruido como señal. Por eso no es el modelo principal.
+
+**Estabilidad.** `blockmodels` se inicializa de forma determinista, así que repetir el ajuste con otra semilla da el mismo resultado. La estabilidad se evalúa con un bootstrap: se remuestrean los **títulos** dentro de cada medio (cada título entra con todos sus actores y cada medio conserva su número de títulos), se reconstruye $\mathbf{Y}$ y se ajustan de nuevo el modelo principal y el de perfiles, en 200 réplicas. Se registra el número de bloques elegido y el ARI entre cada partición y la original. Para cada vértice se calcula además su estabilidad: la proporción media de réplicas en que queda en el mismo bloque que los vértices de su bloque original; como se basa en pares de vértices, no depende de la numeración de los bloques. Los ajustes están en `R/sbm_bipartito.R` y sus resultados en `datos/modelos/sbm_bipartito.rds`.
+
+## Resultados
+
+```{r sbm-resumen}
+sbm <- readRDS("datos/modelos/sbm_bipartito.rds")
+
+estab_sbm <- sbm$estabilidad |>
+  left_join(sbm$resumen |> select(modelo, q_m = bloques_medios, q_a = bloques_actores), by = "modelo") |>
+  group_by(modelo) |>
+  summarise(ari_medios_mediana  = median(ari_medios),
+            ari_medios_p10      = quantile(ari_medios, 0.10),
+            ari_actores_mediana = median(ari_actores),
+            ari_actores_p10     = quantile(ari_actores, 0.10),
+            mismo_numero_bloques = mean(bloques_medios == q_m & bloques_actores == q_a),
+            sin_estructura = mean(bloques_medios == 1 & bloques_actores == 1),
+            .groups = "drop")
+
+sbm$resumen |>
+  select(modelo, bloques_medios, bloques_actores) |>
+  left_join(estab_sbm, by = "modelo") |>
+  mutate(modelo = recode(modelo, esperado = "Poisson con conteo esperado (principal)")) |>
+  kable(digits = 2, caption = sprintf("Bloques elegidos por ICL y estabilidad por bootstrap de títulos (%d réplicas; ARI frente a la partición original).", sbm$n_boot))
+
+sbm$estabilidad |>
+  count(modelo, bloques = paste(bloques_medios, "×", bloques_actores)) |>
+  group_by(modelo) |>
+  mutate(proporcion = n / sum(n)) |>
+  slice_max(n, n = 4) |>
+  ungroup() |>
+  kable(digits = 2, caption = "Número de bloques (medios × actores) más frecuente en las réplicas bootstrap.")
+
+beta_sbm   <- sbm$ajustes$esperado$parametros$beta[1]
+# Bondad de ajuste del modelo principal: Pearson chi2 / gl aproximados
+E_sbm <- outer(rowSums(Y), colSums(Y)) / sum(Y)
+lambda_ajuste <- sbm$ajustes$esperado$parametros$lambda[sbm$ajustes$esperado$bloque_medios,
+                                                        sbm$ajustes$esperado$bloque_actores]
+mu_sbm <- lambda_ajuste * E_sbm^beta_sbm
+gl_sbm <- length(Y) - (length(sbm$ajustes$esperado$parametros$lambda) + 1 + (nrow(Y) - 1) + (ncol(Y) - 1))
+chi2_gl_sbm <- sum((Y - mu_sbm)^2 / mu_sbm) / gl_sbm
+lambda_sbm <- sbm$ajustes$esperado$parametros$lambda
+e_principal <- estab_sbm |> filter(modelo == "esperado")
+e_perfiles  <- estab_sbm |> filter(modelo == "perfiles")
+```
+
+En el modelo principal, el coeficiente del conteo esperado es $\hat\beta =$ `r sprintf("%.4f", beta_sbm)`. Que sea prácticamente 1 es esperable por construcción, porque $e_{ij}$ se calcula con los márgenes de la misma matriz; lo que permite es leer $\lambda_{ql}$ como la razón entre la cobertura observada y la esperada (`blockmodels` no reporta la incertidumbre de $\hat\beta$). La razón entre la suma de residuos de Pearson al cuadrado y los grados de libertad aproximados es de `r sprintf("%.2f", chi2_gl_sbm)`: hay sobredispersión respecto del modelo Poisson, que el ICL no tiene en cuenta y que puede llevarlo a preferir más bloques. El modelo elige `r sbm$resumen$bloques_medios[sbm$resumen$modelo == "esperado"]` bloques de medios y `r sbm$resumen$bloques_actores[sbm$resumen$modelo == "esperado"]` de actores, y su partición de medios se parece a la del modelo de perfiles (ARI de `r sprintf("%.2f", sbm$concordancia$ari_medios[sbm$concordancia$modelos == "esperado vs perfiles"])`).
+
+El bootstrap muestra, sin embargo, que **la partición completa es poco estable**: el ARI mediano frente a la partición original es de `r sprintf("%.2f", e_principal$ari_medios_mediana)` para los medios y `r sprintf("%.2f", e_principal$ari_actores_mediana)` para los actores, y solo en el `r round(100 * e_principal$mismo_numero_bloques)` % de las réplicas se elige el mismo número de bloques. El modelo de perfiles es algo más estable en la mediana, pero en el `r round(100 * e_perfiles$sin_estructura)` % de las réplicas no encuentra ninguna estructura de bloques. En las réplicas predominan particiones con más bloques (5 × 4 y 4 × 4) que la original (4 × 3). Parte de la inestabilidad puede estar relacionada con la sobredispersión, que el ICL no modela, y con el esquema de remuestreo; con este análisis no es posible determinar cuánto corresponde a cada causa, así que estas cifras se toman como evidencia de que la partición es poco estable. Repetir el análisis con submuestreo sin reemplazo o fijando el número de bloques queda pendiente. Aun así, los bloques deben leerse como exploratorios; a continuación se muestra qué parte de la partición es robusta.
+
+```{r sbm-actores}
+sbm$bloques_actores |>
+  select(actor, bloque = esperado, estabilidad = estab_esperado, bloque_perfiles = perfiles, apoyo_2v) |>
+  arrange(bloque, actor) |>
+  kable(digits = 2, caption = "Bloques de actores en el modelo principal (con su estabilidad) y en el de perfiles. La estabilidad no se define (NA) para un actor que forma un bloque solo.")
+```
+
+```{r sbm-medios}
+sbm$bloques_medios |>
+  left_join(indice_fav |> select(medio, F, signo_holm), by = "medio") |>
+  transmute(medio = nombre_medio[medio], bloque = esperado, estabilidad = estab_esperado,
+            bloque_perfiles = perfiles, estab_perfiles, F, signo_holm) |>
+  arrange(bloque, desc(estabilidad)) |>
+  kable(digits = 2, caption = "Bloques de medios en el modelo principal y en el de perfiles, estabilidad de cada medio e índice de favorabilidad.")
+```
+
+```{r sbm-parametros}
+bloque_de_actor <- function(a) sbm$bloques_actores$esperado[sbm$bloques_actores$actor == a]
+b_cepeda    <- bloque_de_actor("Iván Cepeda")
+b_espriella <- bloque_de_actor("Abelardo de la Espriella")
+etiqueta_bloque_a <- function(l) {
+  miembros <- sbm$bloques_actores$actor[sbm$bloques_actores$esperado == l]
+  if (length(miembros) <= 3) paste(miembros, collapse = ", ") else sprintf("Otros %d actores", length(miembros))
+}
+dimnames(lambda_sbm) <- list(paste("Medios", seq_len(nrow(lambda_sbm))),
+                             sapply(seq_len(ncol(lambda_sbm)), etiqueta_bloque_a))
+kable(lambda_sbm, digits = 2,
+      caption = "Modelo principal: razón entre la cobertura observada y la esperada entre bloques (1 = lo esperado según el tamaño).")
+
+miles_sep <- function(x) format(x, big.mark = ".", decimal.mark = ",")
+medios_bloque <- function(q) {
+  m <- sbm$bloques_medios$medio[sbm$bloques_medios$esperado == q]
+  paste(nombre_medio[m], collapse = ", ")
+}
+bloque_de_medio <- function(m) sbm$bloques_medios$esperado[sbm$bloques_medios$medio == m]
+q_general   <- bloque_de_medio("semana.com")
+q_cepeda    <- bloque_de_medio("elespectador.com")
+q_espriella <- bloque_de_medio("elheraldo.co")
+q_tiempo    <- bloque_de_medio("eltiempo.com")
+b_resto     <- setdiff(seq_len(ncol(lambda_sbm)), c(b_cepeda, b_espriella))
+pct <- function(x) sprintf("%+.0f %%", 100 * (x - 1))
+
+# Estabilidad de los medios que cubren relativamente más a Cepeda (bloques del modelo principal)
+grupo_cepeda <- sbm$bloques_medios$medio[sbm$bloques_medios$esperado %in% c(q_cepeda, q_tiempo)]
+estab_grupo_cepeda <- sbm$bloques_medios |>
+  filter(medio %in% grupo_cepeda) |>
+  summarise(minimo = min(estab_esperado), maximo = max(estab_esperado))
+estab_resto <- sbm$bloques_medios |>
+  filter(!medio %in% grupo_cepeda) |>
+  summarise(mediana = median(estab_esperado, na.rm = TRUE))
+```
+
+Los actores se dividen en tres bloques: Iván Cepeda solo, `r etiqueta_bloque_a(b_espriella)` y el resto de los actores. El modelo no separa a los actores según su apoyo político, sino a los dos finalistas del resto, por la forma particular en que cada grupo de medios los cubrió. Los bloques de medios se distinguen así (cobertura frente a la esperada, para Cepeda, para el bloque de De la Espriella y Eljach, y para el resto de actores; el segundo bloque está dominado por De la Espriella, que tiene `r miles_sep(colSums(Y)["Abelardo de la Espriella"])` menciones frente a `r colSums(Y)["Gregorio Eljach"]` de Eljach):
+
+- **Medios generalistas** (`r sum(sbm$bloques_medios$esperado == q_general)` medios, entre ellos Semana, Caracol Radio, El Colombiano, Blu Radio y La FM): algo menos cobertura de los finalistas y algo más del resto de actores (`r pct(lambda_sbm[q_general, b_cepeda])`, `r pct(lambda_sbm[q_general, b_espriella])` y `r pct(lambda_sbm[q_general, b_resto])`).
+- **Más cobertura de Cepeda** (`r medios_bloque(q_cepeda)`): `r pct(lambda_sbm[q_cepeda, b_cepeda])` para Cepeda, `r pct(lambda_sbm[q_cepeda, b_espriella])` para el bloque de De la Espriella y `r pct(lambda_sbm[q_cepeda, b_resto])` para el resto.
+- **Más cobertura del bloque de De la Espriella y Eljach** (`r medios_bloque(q_espriella)`): `r pct(lambda_sbm[q_espriella, b_cepeda])` para Cepeda, `r pct(lambda_sbm[q_espriella, b_espriella])` para el bloque de De la Espriella y `r pct(lambda_sbm[q_espriella, b_resto])` para el resto.
+- **Concentrados en los finalistas** (`r medios_bloque(q_tiempo)`): `r pct(lambda_sbm[q_tiempo, b_cepeda])` para Cepeda, `r pct(lambda_sbm[q_tiempo, b_espriella])` para el bloque de De la Espriella y `r pct(lambda_sbm[q_tiempo, b_resto])` para el resto.
+
+La parte más estable de la partición son los medios de los dos bloques que cubren relativamente más a Cepeda (`r paste(nombre_medio[grupo_cepeda], collapse = ", ")`): cada uno sigue junto a los medios de su bloque en entre el `r round(100 * estab_grupo_cepeda$minimo)` % y el `r round(100 * estab_grupo_cepeda$maximo)` % de las réplicas. Los demás medios siguen junto a los de su bloque en una mediana del `r round(100 * estab_resto$mediana)` % de las réplicas: el bloque mayoritario se divide de formas distintas en cada una. Esta medida favorece a los bloques pequeños, que tienen pocos pares que conservar, así que la comparación es orientativa.
+
+En el bloque de actores, De la Espriella queda con Gregorio Eljach, el procurador general. Eljach tiene muy pocas menciones (`r colSums(Y)["Gregorio Eljach"]`) y su perfil de cobertura se parece al de De la Espriella; el bloque está dominado por este último.
+
+La figura muestra la razón entre la cobertura observada y la esperada (en escala logarítmica), con medios y actores ordenados por los bloques del modelo principal.
+
+```{r fig-matriz-bloques, fig.width=10, fig.height=8}
+bm <- sbm$bloques_medios |> select(medio, bloque_m = esperado)
+ba <- sbm$bloques_actores |> select(actor, bloque_a = esperado)
+razon <- log2((Y + 0.5) / (E + 0.5))
+orden_m <- bm |> mutate(F = indice_fav$F[match(medio, indice_fav$medio)]) |> arrange(bloque_m, F)
+orden_a <- ba |> mutate(total = colSums(Y)[actor]) |> arrange(bloque_a, desc(total))
+datos_mat <- as_tibble(razon, rownames = "medio") |>
+  pivot_longer(-medio, names_to = "actor", values_to = "valor") |>
+  mutate(medio = factor(nombre_medio[medio], levels = rev(nombre_medio[orden_m$medio])),
+         actor = factor(actor, levels = orden_a$actor))
+cortes_m <- cumsum(rev(table(orden_m$bloque_m)))[-length(unique(orden_m$bloque_m))] + 0.5
+cortes_a <- cumsum(table(orden_a$bloque_a))[-length(unique(orden_a$bloque_a))] + 0.5
+p5 <- ggplot(datos_mat, aes(actor, medio, fill = pmax(pmin(valor, 2), -2))) +
+  geom_tile() +
+  geom_hline(yintercept = cortes_m, linewidth = 0.6) +
+  geom_vline(xintercept = cortes_a, linewidth = 0.6) +
+  scale_fill_gradient2(low = "#8C510A", mid = "white", high = "#01665E", midpoint = 0,
+                       name = "log2(observado /\nesperado)") +
+  labs(x = NULL, y = NULL, title = "Cobertura observada frente a la esperada, ordenada por los bloques del SBM") +
+  theme_minimal(base_size = 12) +
+  theme(axis.text.x = element_text(angle = 60, hjust = 1), panel.grid = element_blank())
+
+p5
+```
+
+## Agenda y tono
+
+```{r agenda-tono}
+sbm$bloques_medios |>
+  left_join(indice_fav |> select(medio, F), by = "medio") |>
+  group_by(bloque = esperado) |>
+  summarise(medios = n(),
+            estabilidad_media = mean(estab_esperado, na.rm = TRUE),
+            F_medio = mean(F), F_min = min(F), F_max = max(F)) |>
+  kable(digits = 2, caption = "Índice de favorabilidad según el bloque de medios del modelo principal.")
+```
+
+El SBM usa solo la cantidad de cobertura y el índice solo su tono, aunque ambos se calculan sobre los mismos títulos. En los bloques que cubren relativamente más a Cepeda predominan los índices negativos (El Tiempo, El Espectador y La Silla Vacía conservan esa diferencia después de la corrección por comparaciones múltiples), con la excepción de Infobae, cuyo índice es positivo aunque no distinguible de 0. En el bloque que cubre más a De la Espriella predominan los índices positivos. Pero la relación es parcial: dos de los medios más favorables a Cepeda, Diario del Sur y Publimetro, están en el bloque de medios generalistas. La relación entre agenda y tono se mide formalmente en la sección siguiente.
+
+La figura combina las tres capas en la red medio–medio, con las mismas coordenadas de la figura anterior de esa red: la posición viene de la similitud de cobertura, la forma del nodo es el bloque del SBM y el color es el índice de favorabilidad.
+
+```{r fig-medios-tono, fig.width=9, fig.height=9}
+nodos_tono <- nodos_medios |>
+  select(nombre, x, y, nombre_corto, titulos) |>
+  left_join(indice_fav |> select(medio, F, signo_holm), by = c("nombre" = "medio")) |>
+  left_join(sbm$bloques_medios |> select(medio, bloque = esperado), by = c("nombre" = "medio")) |>
+  mutate(bloque = factor(bloque))
+
+limite <- max(abs(nodos_tono$F))
+p4 <- ggplot() +
+  geom_segment(data = segmentos(g_medios, nodos_tono),
+               aes(x, y, xend = xend, yend = yend), colour = "grey80") +
+  geom_point(data = nodos_tono, aes(x, y, fill = F, shape = bloque, size = titulos),
+             colour = "grey25", stroke = 0.6) +
+  geom_text_repel(data = nodos_tono, aes(x, y, label = nombre_corto), size = 3,
+                  max.overlaps = Inf, seed = 2026) +
+  scale_fill_gradient2(low = "#B2182B", mid = "white", high = "#2166AC", midpoint = 0,
+                       limits = c(-limite, limite),
+                       name = "Índice F\n(rojo: más favorable a Cepeda;\nazul: a De la Espriella)") +
+  scale_shape_manual(values = c(21, 24, 22, 23, 25), name = "Bloque SBM") +
+  scale_size(range = c(2.5, 9), name = "Menciones título–actor") +
+  guides(shape = guide_legend(override.aes = list(size = 3, fill = "grey80"))) +
+  labs(title = "Red medio–medio: bloque de agenda e índice de tono") +
+  tema_red + theme(legend.box = "vertical")
+
+p4
+```
+
+El grupo pequeño de la red medio–medio coincide en buena parte con los medios que el SBM separa por cubrir más a Cepeda, y casi todos ellos tienen índices negativos; Infobae es la excepción. En el grupo grande predominan índices cercanos a cero, con El Colombiano, Semana, El Nuevo Siglo y El Heraldo como los más favorables al bloque De la Espriella.
+
+# Comunidades y propiedad de los medios
+
+## Detección de comunidades
+
+Sobre la red medio–medio con el umbral elegido ($\tau = `r tau_medios`$) se detectan comunidades con cuatro algoritmos vistos en el curso: Louvain, Leiden (con la modularidad como función objetivo), fast greedy y walktrap. Como sensibilidad, Louvain se aplica también a la red ponderada sin umbral, con todas las similitudes positivas como pesos.
+
+Las comunidades se comparan con tres variables externas de propiedad y alcance mediante el índice de Rand ajustado (ARI) y la información mutua normalizada (NMI). Con solo 28 medios, valores de ARI o NMI distintos de cero pueden aparecer por azar, sobre todo el NMI cuando la variable tiene muchas categorías. Por eso cada valor se compara con su distribución bajo permutaciones aleatorias de las etiquetas externas, y los seis valores $p$ de la familia se corrigen con el método de Holm. La prueba principal para la pregunta de propiedad es la de pares de medios del mismo dueño (sección [Medios del mismo dueño]); esta comparación es complementaria.
+
+| Variable | Categorías |
+|---|---|
+| Grupo propietario | Grupo económico o familia dueña de cada medio |
+| Tipo de propietario | Conglomerado, familia o grupo editorial, inversionista, independiente |
+| Alcance | Nacional frente a regional o internacional |
+
+El bloque del SBM **no** se usa como variable externa: la similitud coseno sobre residuos es la misma que sobre perfiles (el factor $\sqrt{y_{i\cdot}}$ de cada fila se cancela), así que la red medio–medio y el SBM usan la misma información y su coincidencia no es una validación independiente. Se reporta solo como comparación descriptiva entre dos métodos de agrupamiento.
+
+```{r comunidades-medios}
+# Comunidades con cuatro algoritmos del curso
+detectar_comunidades <- function(g, semilla = 2026) {
+  set.seed(semilla)
+  list(louvain     = membership(cluster_louvain(g)),
+       leiden      = membership(cluster_leiden(g, objective_function = "modularity", n_iterations = -1)),
+       fast_greedy = membership(cluster_fast_greedy(g)),
+       walktrap    = membership(cluster_walktrap(g)))
+}
+
+comunidades_medios <- detectar_comunidades(g_medios)
+ari <- function(a, b) compare(a, b, method = "adjusted.rand")
+
+tabla_algoritmos <- tibble(
+  algoritmo   = names(comunidades_medios),
+  comunidades = sapply(comunidades_medios, function(m) length(unique(m))),
+  modularidad = sapply(comunidades_medios, function(m) modularity(g_medios, m)),
+  ari_medio_con_los_demas = sapply(names(comunidades_medios), function(a) {
+    mean(sapply(setdiff(names(comunidades_medios), a),
+                function(b) ari(comunidades_medios[[a]], comunidades_medios[[b]])))
+  })
+)
+kable(tabla_algoritmos, digits = 3,
+      caption = "Comunidades de la red medio–medio según el algoritmo, con el ARI promedio frente a los otros tres.")
+
+# Red ponderada sin umbral (similitudes positivas)
+W_medios <- pmax(S_medios_resid, 0); diag(W_medios) <- 0
+g_medios_ponderada <- graph_from_adjacency_matrix(W_medios, mode = "undirected", weighted = TRUE)
+set.seed(2026)
+louvain_ponderada <- membership(cluster_louvain(g_medios_ponderada))
+
+# Variables externas de los medios
+externas <- tibble(medio = V(g_medios)$name) |>
+  left_join(medios_propiedad |> select(medio, nombre, grupo, tipo_propietario, region), by = "medio") |>
+  left_join(sbm$bloques_medios |> select(medio, bloque_sbm = esperado, bloque_perfiles = perfiles), by = "medio") |>
+  mutate(alcance = if_else(region == "Nacional", "Nacional", "Regional o internacional"))
+stopifnot(!anyNA(externas$grupo))
+
+variables <- c(grupo_propietario = "grupo", tipo_propietario = "tipo_propietario", alcance = "alcance")
+
+# ARI y NMI con valor p por permutación de las etiquetas externas
+comparar_particion <- function(comunidad, externa, n_perm = 2000, semilla = 2026) {
+  ext <- as.integer(factor(externa))
+  ari_obs <- compare(comunidad, ext, method = "adjusted.rand")
+  nmi_obs <- compare(comunidad, ext, method = "nmi")
+  set.seed(semilla)
+  perm <- replicate(n_perm, {
+    e <- sample(ext)
+    c(compare(comunidad, e, method = "adjusted.rand"), compare(comunidad, e, method = "nmi"))
+  })
+  tibble(ari = ari_obs, p_ari = (1 + sum(perm[1, ] >= ari_obs)) / (n_perm + 1),
+         nmi = nmi_obs, p_nmi = (1 + sum(perm[2, ] >= nmi_obs)) / (n_perm + 1))
+}
+formato_p <- function(p) format.pval(p, digits = 2, eps = 0.001)
+
+comparacion <- bind_rows(lapply(names(variables), function(v) {
+  comparar_particion(comunidades_medios$louvain, externas[[variables[[v]]]]) |>
+    mutate(variable = v, categorias = n_distinct(externas[[variables[[v]]]]), .before = 1)
+}))
+p_holm_externas <- p.adjust(c(comparacion$p_ari, comparacion$p_nmi), method = "holm")
+comparacion <- comparacion |>
+  mutate(p_ari_holm = p_holm_externas[seq_len(n())],
+         p_nmi_holm = p_holm_externas[n() + seq_len(n())])
+comparacion |>
+  mutate(across(starts_with("p_"), formato_p)) |>
+  kable(digits = 3,
+        caption = "Concordancia entre las comunidades (Louvain) y las variables externas de los medios. Valores p por permutación de las etiquetas (2000 permutaciones), sin ajustar y ajustados por Holm en la familia de seis pruebas.")
+
+# Comparación descriptiva con el SBM (misma información, sin valor p)
+tibble(comparacion = c("Louvain vs. SBM principal", "Louvain vs. SBM de perfiles",
+                       "Louvain vs. Louvain sobre la red ponderada sin umbral"),
+       ari = c(ari(comunidades_medios$louvain, externas$bloque_sbm),
+               ari(comunidades_medios$louvain, externas$bloque_perfiles),
+               ari(comunidades_medios$louvain, louvain_ponderada))) |>
+  kable(digits = 2, caption = "Comparación descriptiva de la partición de Louvain con otros agrupamientos de la misma información.")
+
+# Sensibilidad al umbral
+sensibilidad <- bind_rows(lapply(c(sens_medios[1], tau_medios, sens_medios[2]), function(u) {
+  g <- red_umbral(S_medios_resid, u)
+  set.seed(2026)
+  m <- membership(cluster_louvain(g))
+  bind_rows(lapply(names(variables), function(v) {
+    comparar_particion(m, externas[[variables[[v]]]], n_perm = 1000) |>
+      mutate(tau = u, comunidades = length(unique(m)), variable = v, .before = 1)
+  }))
+}))
+sensibilidad |>
+  select(variable, tau, comunidades, ari, p_ari, nmi, p_nmi) |>
+  arrange(variable, tau) |>
+  mutate(across(starts_with("p_"), formato_p)) |>
+  kable(digits = 3, caption = "Sensibilidad al umbral de la red medio–medio (valores p sin ajustar, 1000 permutaciones).")
+```
+
+## Resultados
+
+```{r comunidades-tono}
+# Pesos de efectos aleatorios: 1 / (varianza del índice + varianza entre medios)
+tau2 <- with(indice_fav, max(0, var(F) - mean(F_ee^2)))
+tono_comunidad <- externas |>
+  mutate(comunidad = factor(comunidades_medios$louvain)) |>
+  left_join(indice_fav |> select(medio, F, F_ee), by = "medio") |>
+  mutate(peso = 1 / (F_ee^2 + tau2))
+
+tono_comunidad |>
+  group_by(comunidad) |>
+  summarise(medios = n(), integrantes = paste(nombre, collapse = ", "),
+            F_ponderado = weighted.mean(F, peso), F_min = min(F), F_max = max(F)) |>
+  kable(digits = 3, caption = "Índice de favorabilidad según la comunidad (promedio con pesos de efectos aleatorios).")
+
+# Prueba principal: diferencias del índice entre comunidades, ponderando cada medio por
+# la inversa de la varianza de su índice más la varianza entre medios (efectos aleatorios). El estadístico es
+# la suma de cuadrados ponderada entre comunidades; su distribución nula se obtiene
+# permutando los medios (con su índice y su peso) entre comunidades.
+ss_entre <- function(F, w, grupo) {
+  media_total <- weighted.mean(F, w)
+  sum(tapply(seq_along(F), grupo, function(i) sum(w[i]) * (weighted.mean(F[i], w[i]) - media_total)^2))
+}
+obs_tono <- with(tono_comunidad, ss_entre(F, peso, comunidad))
+set.seed(2026)
+perm_tono <- replicate(10000, {
+  k <- sample(nrow(tono_comunidad))
+  ss_entre(tono_comunidad$F[k], tono_comunidad$peso[k], tono_comunidad$comunidad)
+})
+p_tono_comunidad <- (1 + sum(perm_tono >= obs_tono)) / 10001
+
+# Sensibilidad: la misma prueba con las comunidades de los umbrales vecinos
+p_tono_sens <- sapply(sens_medios, function(u) {
+  g <- red_umbral(S_medios_resid, u)
+  set.seed(2026)
+  com <- factor(membership(cluster_louvain(g)))
+  obs <- with(tono_comunidad, ss_entre(F, peso, com))
+  set.seed(2026)
+  perm <- replicate(5000, {
+    k <- sample(nrow(tono_comunidad))
+    ss_entre(tono_comunidad$F[k], tono_comunidad$peso[k], com)
+  })
+  (1 + sum(perm >= obs)) / 5001
+})
+# Sensibilidad: comunidades de la red ponderada sin umbral
+obs_pond <- with(tono_comunidad, ss_entre(F, peso, factor(louvain_ponderada)))
+set.seed(2026)
+perm_pond <- replicate(5000, {
+  k <- sample(nrow(tono_comunidad))
+  ss_entre(tono_comunidad$F[k], tono_comunidad$peso[k], factor(louvain_ponderada))
+})
+p_tono_ponderada <- (1 + sum(perm_pond >= obs_pond)) / 5001
+
+# Comunidades con el promedio ponderado más bajo y más alto (para el texto)
+resumen_com <- lapply(split(tono_comunidad, tono_comunidad$comunidad), function(d)
+  list(ids = d$medio, F = weighted.mean(d$F, d$peso), rango = range(d$F)))
+F_com   <- sapply(resumen_com, `[[`, "F")
+com_min <- resumen_com[[which.min(F_com)]]
+com_max <- resumen_com[[which.max(F_com)]]
+
+c(p_principal = p_tono_comunidad, setNames(p_tono_sens, paste0("p_tau_", sens_medios)),
+  p_red_ponderada = p_tono_ponderada)
+```
+
+Los cuatro algoritmos coinciden en lo esencial. Se usa Louvain como partición principal porque es la que más coincide en promedio con las otras tres (ARI medio de `r sprintf("%.2f", tabla_algoritmos$ari_medio_con_los_demas[tabla_algoritmos$algoritmo == "louvain"])`), y su modularidad (`r sprintf("%.3f", tabla_algoritmos$modularidad[tabla_algoritmos$algoritmo == "louvain"])`) es prácticamente la misma que la mayor (`r sprintf("%.3f", max(tabla_algoritmos$modularidad))`). La partición sobre la red ponderada sin umbral tiene un ARI de `r sprintf("%.2f", ari(comunidades_medios$louvain, louvain_ponderada))` con la principal. La comparación lleva a tres conclusiones:
+
+1. **No se encontró relación entre las comunidades y la propiedad.** Ni el grupo propietario, ni el tipo de propietario, ni el alcance nacional o regional muestran una concordancia mayor que la esperada por azar después de la corrección de Holm. El NMI del grupo propietario parece moderado, pero la permutación muestra que es el valor esperado para una variable con tantas categorías (la mayoría de los grupos tiene un solo medio).
+2. **Las comunidades se parecen a los bloques del SBM**, como era de esperar, porque ambos agrupan la misma información de perfiles de cobertura; lo que aporta la comparación es que dos métodos distintos llegan a particiones parecidas.
+3. **La relación entre agenda y tono depende del umbral de la red.** La prueba principal, que compara el índice de favorabilidad entre comunidades ponderando cada medio por la precisión de su índice más la variación entre medios (pesos de efectos aleatorios, para que los medios grandes no dominen), da $p =$ `r formato_p(p_tono_comunidad)`; con los umbrales vecinos da `r paste(formato_p(p_tono_sens), collapse = " y ")`, y con las comunidades de la red ponderada sin umbral, `r formato_p(p_tono_ponderada)`. `r if (p_tono_comunidad < 0.05 && min(p_tono_sens, p_tono_ponderada) >= 0.05) "La diferencia solo aparece con el umbral elegido y desaparece en las tres variantes de sensibilidad, así que la evidencia es débil." else if (p_tono_comunidad < 0.05) "Las comunidades difieren en su índice, aunque no con todas las variantes de la red." else "No hay evidencia clara de que las comunidades difieran en su índice."` En el promedio ponderado, la comunidad de `r lista_medios(com_min$ids)` es la más favorable al bloque de Cepeda (`r sprintf("%.3f", com_min$F)`), y la de `r lista_medios(com_max$ids)`, la más favorable al de De la Espriella (`r sprintf("%.3f", com_max$F)`)`r if (com_max$rango[1] < 0 && com_max$rango[2] > 0) paste0(", aunque mezcla índices de signo opuesto (de ", sprintf("%.3f", com_max$rango[1]), " a ", sprintf("%.3f", com_max$rango[2]), ")") else ""`. Dentro de varias comunidades hay medios con índices de signo opuesto.
+
+## Medios del mismo dueño
+
+Esta es la prueba principal para la pregunta de propiedad. La comparación entre particiones tiene poca potencia para la propiedad, porque la mayoría de los grupos propietarios tiene un solo medio. Una prueba más directa compara los pares de medios del mismo dueño con el resto de pares: si la propiedad influyera, los medios de un mismo grupo deberían parecerse más en su cobertura (similitud coseno sobre residuos) y en su tono (diferencia absoluta en el índice $F$). La significancia se evalúa permutando los grupos propietarios entre medios, lo que conserva el número de medios de cada grupo. Los medios con un dueño propio forman un grupo de un solo medio, así que nunca cuentan como pares del mismo dueño.
+
+```{r pares-mismo-dueno}
+grupo_medio <- medios_propiedad$grupo[match(rownames(S_medios_resid), medios_propiedad$medio)]
+stopifnot(!anyNA(grupo_medio))
+pares_medios <- t(combn(nrow(S_medios_resid), 2))
+sim_pares  <- S_medios_resid[pares_medios]
+F_medio    <- indice_fav$F[match(rownames(S_medios_resid), indice_fav$medio)]
+dtono_pares <- abs(F_medio[pares_medios[, 1]] - F_medio[pares_medios[, 2]])
+mismo_dueno <- function(g) g[pares_medios[, 1]] == g[pares_medios[, 2]]
+
+obs_dueno <- mismo_dueno(grupo_medio)
+set.seed(2026)
+perm_dueno <- replicate(10000, {
+  m <- mismo_dueno(sample(grupo_medio))
+  c(mean(sim_pares[m]), mean(dtono_pares[m]))
+})
+
+prueba_dueno <- tibble(
+  medida = c("Similitud de cobertura", "Diferencia en el índice F"),
+  mismo_dueno   = c(mean(sim_pares[obs_dueno]),   mean(dtono_pares[obs_dueno])),
+  distinto_dueno = c(mean(sim_pares[!obs_dueno]), mean(dtono_pares[!obs_dueno])),
+  p_permutacion = c((1 + sum(perm_dueno[1, ] >= mean(sim_pares[obs_dueno]))) / 10001,
+                    (1 + sum(perm_dueno[2, ] <= mean(dtono_pares[obs_dueno]))) / 10001)
+) |>
+  mutate(p_holm = p.adjust(p_permutacion, method = "holm"))
+kable(prueba_dueno, digits = 3,
+      caption = sprintf("Pares de medios del mismo dueño (%d pares, en %d grupos) frente al resto. Valor p de una cola por permutación de los grupos propietarios (10.000 permutaciones) y ajustado por Holm.",
+                        sum(obs_dueno), n_distinct(grupo_medio[pares_medios[obs_dueno, 1]])))
+
+# Sensibilidad: la prueba del tono solo con medios de índice más preciso
+# (al menos 150 pares con los dos bloques), para que los medios pequeños y ruidosos
+# no inflen la diferencia entre pares de distinto dueño
+pares_bloques <- with(indice_fav, (n_cepeda + n_espriella)[match(rownames(S_medios_resid), medio)])
+grandes  <- pares_bloques >= 150
+en_grandes <- grandes[pares_medios[, 1]] & grandes[pares_medios[, 2]]
+mismo_dueno_g <- function(g) { gg <- grupo_medio; gg[grandes] <- g; mismo_dueno(gg) & en_grandes }
+obs_g <- mismo_dueno_g(grupo_medio[grandes])
+set.seed(2026)
+perm_g <- replicate(10000, mean(dtono_pares[mismo_dueno_g(sample(grupo_medio[grandes]))]))
+prueba_grandes <- list(medios = sum(grandes), pares_mismo = sum(obs_g),
+                       mismo = mean(dtono_pares[obs_g]), distinto = mean(dtono_pares[en_grandes & !obs_g]),
+                       p = (1 + sum(perm_g <= mean(dtono_pares[obs_g]), na.rm = TRUE)) / 10001)
+
+tibble(medio_1 = nombre_medio[rownames(S_medios_resid)[pares_medios[obs_dueno, 1]]],
+       medio_2 = nombre_medio[rownames(S_medios_resid)[pares_medios[obs_dueno, 2]]],
+       grupo   = grupo_medio[pares_medios[obs_dueno, 1]],
+       similitud = sim_pares[obs_dueno],
+       diferencia_F = dtono_pares[obs_dueno]) |>
+  arrange(grupo) |>
+  kable(digits = 3, caption = "Pares de medios del mismo dueño.")
+```
+
+No se encontró evidencia de que los medios de un mismo dueño se parezcan más en su cobertura que dos medios cualesquiera ($p =$ `r sprintf("%.2f", prueba_dueno$p_permutacion[1])`): dentro de varios grupos hay pares con perfiles opuestos (por ejemplo, El Tiempo y Portafolio, o El Espectador y Blu Radio). En el tono hay una tendencia a que los medios del mismo dueño difieran menos ($p =$ `r sprintf("%.3f", prueba_dueno$p_permutacion[2])` sin ajustar y `r sprintf("%.3f", prueba_dueno$p_holm[2])` con Holm), sin significancia. Con tan pocos pares, una diferencia de ese tamaño también aparece al asignar los dueños al azar. El caso que más se acerca a la hipótesis es el del Grupo Gilinski: Semana y El Heraldo tienen un índice casi idéntico y perfiles de cobertura parecidos, pero es un solo par.
+
+Además, casi todos los medios pequeños, cuyo índice es más ruidoso, tienen un dueño propio, lo que puede inflar la diferencia entre pares de distinto dueño. Para comprobarlo, la prueba del tono se repitió solo con los `r prueba_grandes$medios` medios con al menos 150 pares con los dos bloques: quedan `r prueba_grandes$pares_mismo` pares del mismo dueño, con una diferencia media de `r sprintf("%.3f", prueba_grandes$mismo)` frente a `r sprintf("%.3f", prueba_grandes$distinto)` en el resto ($p =$ `r sprintf("%.3f", prueba_grandes$p)`, sin ajustar). Con solo `r sum(obs_dueno)` pares, la prueba solo detectaría diferencias grandes; la ausencia de significancia no demuestra que la propiedad no influya, sino que en esta muestra no se observa un efecto de esa magnitud. La propiedad de los 28 medios se verificó con fuentes públicas (`datos/medios_propiedad.csv`).
+
+# Comunidades en la red actor–actor
+
+La red actor–actor une a dos actores cuando aparecen juntos en los títulos más de lo esperado según cuánto se co-menciona cada uno (residuo de co-mención positivo), con el residuo como peso. Sus comunidades indican qué actores la prensa trata como parte de una misma historia. Se detectan con los mismos cuatro algoritmos y se comparan con el apoyo de cada actor en segunda vuelta, usando ARI y NMI con valores $p$ por permutación. Se usan dos versiones de esa variable: las `r n_distinct(actores_red$apoyo_2v)` categorías que aparecen entre los actores de la red y una versión de tres (bloque Cepeda, bloque De la Espriella y otros). Los actores aislados forman cada uno su propia comunidad.
+
+```{r comunidades-actores}
+g_actores_pond <- red_ponderada(R_actores, umbral_actores)
+comunidades_actores <- detectar_comunidades(g_actores_pond)
+
+tibble(
+  algoritmo   = names(comunidades_actores),
+  comunidades = sapply(comunidades_actores, function(m) length(unique(m))),
+  modularidad = sapply(comunidades_actores, function(m) modularity(g_actores_pond, m)),
+  ari_vs_louvain = sapply(comunidades_actores, function(m) ari(m, comunidades_actores$louvain))
+) |>
+  kable(digits = 3, caption = "Comunidades de la red actor–actor según el algoritmo.")
+
+externas_actores <- tibble(actor = V(g_actores_pond)$name) |>
+  left_join(actores_red |> select(actor, apoyo_2v), by = "actor") |>
+  mutate(bloque = if_else(apoyo_2v %in% c("Cepeda", "De la Espriella"), apoyo_2v, "Otros"),
+         comunidad = comunidades_actores$louvain)
+stopifnot(!anyNA(externas_actores$apoyo_2v))
+
+comunidades_actores_tabla <- externas_actores |>
+  group_by(comunidad) |>
+  summarise(actores = paste(actor, collapse = ", "),
+            apoyo = paste(sort(unique(apoyo_2v)), collapse = ", "),
+            n = n(), .groups = "drop") |>
+  arrange(desc(n))
+kable(comunidades_actores_tabla |> select(-n),
+      caption = "Comunidades de actores (Louvain) y apoyo de sus integrantes en segunda vuelta.")
+```
+
+```{r comunidades-actores-comparacion}
+variables_actores <- c(apoyo_2v = "apoyo_2v", bloque = "bloque")
+
+sensibilidad_actores <- bind_rows(lapply(c(umbral_actores, sens_actores), function(u) {
+  g <- red_ponderada(R_actores, u)
+  set.seed(2026)
+  m <- membership(cluster_louvain(g))
+  bind_rows(lapply(names(variables_actores), function(v) {
+    comparar_particion(m, externas_actores[[variables_actores[[v]]]], n_perm = 2000) |>
+      mutate(umbral_residuo = u, comunidades = length(unique(m)),
+             aislados = sum(degree(g) == 0), variable = v, .before = 1)
+  }))
+}))
+
+# Familia principal: las cuatro pruebas del umbral elegido, con corrección de Holm
+principal_idx <- sensibilidad_actores$umbral_residuo == umbral_actores
+p_holm_act <- p.adjust(c(sensibilidad_actores$p_ari[principal_idx], sensibilidad_actores$p_nmi[principal_idx]), method = "holm")
+sensibilidad_actores$p_ari_holm <- NA_real_; sensibilidad_actores$p_nmi_holm <- NA_real_
+sensibilidad_actores$p_ari_holm[principal_idx] <- p_holm_act[seq_len(sum(principal_idx))]
+sensibilidad_actores$p_nmi_holm[principal_idx] <- p_holm_act[sum(principal_idx) + seq_len(sum(principal_idx))]
+
+sensibilidad_actores |>
+  select(variable, umbral_residuo, comunidades, aislados, ari, p_ari, p_ari_holm, nmi, p_nmi, p_nmi_holm) |>
+  arrange(variable, umbral_residuo) |>
+  mutate(across(starts_with("p_"), ~ ifelse(is.na(.x), "", formato_p(.x)))) |>
+  kable(digits = 3, caption = "Concordancia entre las comunidades de actores y su apoyo en segunda vuelta, con el umbral elegido y los de sensibilidad (2000 permutaciones). Holm se aplica a la familia principal: las cuatro pruebas del umbral elegido.")
+
+actores_comunidad <- function(a) {
+  k <- externas_actores$comunidad[externas_actores$actor == a]
+  setdiff(externas_actores$actor[externas_actores$comunidad == k], a)
+}
+lista_y <- function(x) if (length(x) == 1) x else paste0(paste(head(x, -1), collapse = ", "), conj_y(tail(x, 1)), tail(x, 1))
+ari_alg_act <- sapply(comunidades_actores[names(comunidades_actores) != "louvain"],
+                      function(m) ari(m, comunidades_actores$louvain))
+principal_actores <- sensibilidad_actores |> filter(umbral_residuo == umbral_actores)  # incluye p_*_holm
+```
+
+Una vez descontado cuánto se co-menciona cada actor, las comunidades describen las historias de la campaña (tabla anterior, `r nrow(comunidades_actores_tabla)` comunidades). Los cuatro algoritmos encuentran el mismo número de comunidades, con un acuerdo entre moderado y alto en la asignación (ARI frente a Louvain entre `r sprintf('%.2f', min(ari_alg_act))` y `r sprintf('%.2f', max(ari_alg_act))`). Los dos finalistas quedan en la misma comunidad, junto con sus fórmulas y aliados: la contienda de segunda vuelta se cuenta en títulos que los mencionan juntos. Gustavo Petro aparece con los actores de las controversias del Gobierno y con funcionarios; los candidatos de primera vuelta forman una comunidad con el uribismo, y Benedetti, Carrillo, Quintero y Lara forman otra.
+
+La concordancia con el apoyo en segunda vuelta es baja. Con las `r n_distinct(actores_red$apoyo_2v)` categorías, el ARI es de `r sprintf("%.2f", principal_actores$ari[principal_actores$variable == "apoyo_2v"])` ($p$ ajustado por Holm `r formato_p(principal_actores$p_ari_holm[principal_actores$variable == "apoyo_2v"])`) y el NMI de `r sprintf("%.2f", principal_actores$nmi[principal_actores$variable == "apoyo_2v"])` ($p$ ajustado `r formato_p(principal_actores$p_nmi_holm[principal_actores$variable == "apoyo_2v"])`); con los tres bloques, el ARI es de `r sprintf("%.2f", principal_actores$ari[principal_actores$variable == "bloque"])` ($p$ ajustado `r formato_p(principal_actores$p_ari_holm[principal_actores$variable == "bloque"])`) y el NMI de `r sprintf("%.2f", principal_actores$nmi[principal_actores$variable == "bloque"])` ($p$ ajustado `r formato_p(principal_actores$p_nmi_holm[principal_actores$variable == "bloque"])`). `r n_sig_act <- sum(c(principal_actores$p_ari_holm, principal_actores$p_nmi_holm) < 0.05); if (n_sig_act == 0) "Ninguna de las cuatro pruebas es significativa tras Holm" else if (n_sig_act == 1) "Solo una de las cuatro pruebas es significativa tras Holm" else paste(n_sig_act, "de las cuatro pruebas son significativas tras Holm")`. `r if (nrow(distinct(sensibilidad_actores, variable, ari, nmi)) == length(variables_actores)) "Con los umbrales de sensibilidad las cifras no cambian, porque quitar las aristas de menor peso no altera la partición de Louvain sobre la red ponderada." else ""` En conjunto, la asociación es débil: las comunidades no reproducen la división entre bloques, porque agrupan a los actores por los hechos en que aparecen juntos, como la contienda directa entre los finalistas o las controversias del Gobierno.
+
+# Modelo de espacio latente bipartito
+
+## Especificación
+
+El modelo de espacio latente ubica a medios y actores en un plano no observado, de modo que la intensidad de cobertura disminuye con la distancia entre un medio y un actor. Se ajusta el modelo de distancia euclidiana del curso (`latentnet::ergmm`) sobre el número de títulos, con familia Poisson y un efecto de sociabilidad para cada vértice:
+
+$$
+y_{ij} \sim \text{Poisson}(\lambda_{ij}), \qquad
+\log \lambda_{ij} = \mu + \delta_i + \gamma_j - \lVert \boldsymbol u_i - \boldsymbol v_j \rVert .
+$$
+
+Aquí $\delta_i$ es la sociabilidad del medio $i$ (cuánto publica), $\gamma_j$ la del actor $j$ (cuánta cobertura recibe) y $\boldsymbol u_i, \boldsymbol v_j \in \mathbb R^2$ son sus posiciones latentes. Los efectos de sociabilidad absorben el tamaño de los medios y la popularidad de los actores, así que la distancia refleja la **preferencia**: un medio queda cerca de los actores que cubre más de lo que predicen su volumen y la popularidad del actor. Es el análogo latente del SBM principal: ambos usan una verosimilitud Poisson y descuentan el tamaño de medios y actores.
+
+El ajuste está en `R/espacio_latente.R` y sus resultados en `datos/modelos/espacio_latente.rds`.
+
+Este modelo se presenta como **análisis exploratorio**: como se muestra abajo, la cadena no converge del todo para la cantidad que se interpreta.
+
+```{r lsm-cargar}
+lsm <- readRDS("datos/modelos/espacio_latente.rds")
+if (!identical(dimnames(lsm$esperado), dimnames(Y)) || is.null(lsm$cadenas)) {
+  stop("El modelo de espacio latente guardado no corresponde a la matriz Y actual. ",
+       "Vuelva a correr R/espacio_latente.R (o R/actualizar_todo.R).")
+}
+
+miles <- function(x) format(x, big.mark = ".", decimal.mark = ",", scientific = FALSE)
+control_lsm <- lsm$fit$control
+
+mu_post <- lsm$fit$sample$beta[, 1]
+c(media_mu = mean(mu_post))
+```
+
+La cadena MCMC tiene `r miles(control_lsm$burnin)` iteraciones de calentamiento y `r miles(control_lsm$sample.size)` muestras tomadas cada `r control_lsm$interval` iteraciones, más larga y más espaciada que la del curso (100.000 iteraciones de calentamiento y muestras cada 10). Se ajustaron tres cadenas con semillas distintas. La dimensión del espacio se fijó en $d = 2$, como en el curso; no se compararon otras dimensiones.
+
+## Convergencia
+
+Las posiciones latentes solo están identificadas hasta rotaciones, reflexiones y traslaciones; las distancias entre vértices, en cambio, sí están identificadas. Por eso, como en el curso, la convergencia se evalúa con el tamaño efectivo de muestra (ESS) de las distancias medio–actor.
+
+La cantidad que se interpreta es, para cada medio $m$ y cada muestra $t$ de la cadena, $\Delta_m^{(t)} = d^{(t)}(m, \text{De la Espriella}) - d^{(t)}(m, \text{Cepeda})$. Sin más, esa diferencia mezcla mal: la cadena puede alejar a un finalista de toda la nube de medios y compensarlo con su sociabilidad, lo que desplaza en bloque las diferencias de todos los medios. Por eso se usa la diferencia **centrada** en cada muestra, $\tilde\Delta_m^{(t)} = \Delta_m^{(t)} - \frac{1}{28}\sum_k \Delta_k^{(t)}$, que mide la cercanía relativa de cada medio a Cepeda frente a los demás medios. Para ella se calcula el ESS sumado en las tres cadenas y el $\hat R$ de Gelman–Rubin.
+
+```{r lsm-convergencia}
+rbind(
+  "Distancias medio–actor (cadena principal)" = summary(as.vector(lsm$ess_dist)),
+  "Diferencia sin centrar (cadena principal)" = summary(lsm$cercania$ess_sin_centrar),
+  "Diferencia centrada (tres cadenas)"        = summary(lsm$cercania$ess)
+) |>
+  round() |>
+  kable(caption = "Tamaño efectivo de muestra.")
+
+rhat <- lsm$cercania$rhat
+c(rhat_mediana = median(rhat), rhat_maximo = max(rhat), medios_rhat_mayor_1.1 = sum(rhat > 1.1)) |>
+  round(3)
+```
+
+Centrar la diferencia resuelve buena parte del problema: su ESS pasa de una mediana de `r round(median(lsm$cercania$ess_sin_centrar))` a `r round(median(lsm$cercania$ess))`. Pero el $\hat R$ muestra que las tres cadenas no coinciden del todo: la mediana es `r sprintf("%.2f", median(rhat))`, y `r sum(rhat > 1.1)` de los 28 medios superan el umbral habitual de 1,1 (el máximo es `r sprintf("%.2f", max(rhat))`). La posición relativa de esos medios todavía depende de la cadena, y juntar cadenas que no exploran la misma distribución no produce intervalos creíbles válidos. Por eso no se reportan intervalos ni probabilidades posteriores: el modelo se usa solo de forma descriptiva, mostrando el resultado de cada cadena por separado.
+
+El intercepto $\mu$ también mezcla lentamente, porque se confunde con el promedio de los efectos de sociabilidad (subir uno y bajar el otro produce el mismo ajuste); esto no afecta a las distancias.
+
+## Bondad de ajuste
+
+La bondad de ajuste se calcula con la cadena principal (semilla 2026).
+
+```{r lsm-ajuste, fig.width=6, fig.height=5}
+lsm$bondad |>
+  kable(digits = 2, caption = "Suma de residuos de Pearson al cuadrado y su razón con los grados de libertad aproximados (celdas menos parámetros).")
+
+lsm$ppc |>
+  mutate(p_predictivo = format.pval(pmax(p_predictivo, 1 / 1001), digits = 2, eps = 0.001)) |>
+  kable(digits = 3, caption = "Chequeo predictivo posterior: estadísticos de la red observada frente a 1000 redes simuladas con el modelo (valor p predictivo = proporción de redes simuladas con un valor mayor o igual).")
+
+reduccion <- function(x) round(100 * (1 - x / lsm$bondad$chi2[1]))
+
+tibble(observado = as.vector(Y), esperado = as.vector(lsm$esperado)) |>
+  ggplot(aes(esperado + 1, observado + 1)) +
+  geom_abline(linetype = "dashed", colour = "grey50") +
+  geom_point(alpha = 0.4, colour = "#1B7837") +
+  scale_x_log10() + scale_y_log10() +
+  labs(x = "Títulos esperados por el modelo + 1", y = "Títulos observados + 1",
+       title = "Conteos observados frente a esperados (escala logarítmica)") +
+  theme_minimal(base_size = 11)
+```
+
+Los conteos esperados son la media posterior de $\lambda_{ij}$: se calcula $\lambda_{ij}$ en cada muestra de la cadena y luego se promedia. Con ellos, el modelo reduce la suma de residuos de Pearson al cuadrado en un `r reduccion(lsm$bondad$chi2[2])` % frente al modelo de independencia, y la razón con los grados de libertad baja de `r sprintf("%.2f", lsm$bondad$chi2_gl[1])` a `r sprintf("%.2f", lsm$bondad$chi2_gl[2])`. El chequeo predictivo muestra que el modelo reproduce bien el conteo máximo y, en el límite, la proporción de ceros, pero que los datos tienen **más variabilidad que la que admite un Poisson**: la discrepancia de Pearson observada supera la de todas las redes simuladas ($p < 0{,}001$). Esa sobredispersión es otra razón para leer el modelo como exploratorio.
+
+## Mapa latente
+
+```{r lsm-mapa, fig.width=10, fig.height=9}
+actores_principales <- colnames(Y)[1:8]
+mapa <- lsm$posiciones |>
+  left_join(actores_red |> select(actor, apoyo_2v), by = c("nombre" = "actor")) |>
+  mutate(etiqueta = case_when(tipo == "Medio" ~ nombre_medio[nombre],
+                              nombre %in% actores_principales ~ nombre,
+                              TRUE ~ ""))
+
+ggplot(mapa, aes(x, y)) +
+  geom_point(data = filter(mapa, tipo == "Medio"),
+             shape = 21, size = 3, fill = "grey25", colour = "white") +
+  geom_point(data = filter(mapa, tipo == "Actor"), aes(fill = apoyo_2v),
+             shape = 22, size = 3.5, colour = "white") +
+  geom_text_repel(aes(label = etiqueta, fontface = ifelse(tipo == "Medio", "bold", "plain")),
+                  size = 3, colour = "grey15", max.overlaps = Inf, seed = 2026) +
+  scale_fill_manual(values = colores_bloque, name = "Apoyo en 2.ª vuelta") +
+  coord_equal() +
+  labs(title = "Posiciones latentes de medios y actores (estimador MKL)",
+       subtitle = "Medios en círculos y negrita; actores en cuadrados (con nombre, los ocho más cubiertos). Solo importan las distancias.") +
+  theme_void(base_size = 11) +
+  theme(legend.position = "bottom", plot.title = element_text(face = "bold"))
+```
+
+El mapa resume la estructura de preferencias: los medios generalistas y la mayoría de los actores ocupan el centro; los medios que cubren relativamente más a Cepeda (El Tiempo, La Silla Vacía, El Nuevo Día, El Espectador, Las2orillas, El Pilón) quedan hacia un extremo de la nube, y Semana, El Heraldo y Noticias RCN hacia el extremo opuesto. El Informador y Occidente también quedan lejos del centro, pero en otra dirección del plano, no sobre el eje entre los dos grupos; por eso su cercanía relativa a los finalistas es intermedia (tabla siguiente). Los dos finalistas quedan cerca entre sí, porque casi todos los medios los cubren mucho; lo que separa a los medios es cuánto más cubre cada uno a uno que al otro. Las posiciones corresponden a una sola configuración (el estimador MKL); por la falta de convergencia, conviene leer solo la estructura general y no la posición exacta de cada medio.
+
+## Cercanía a los finalistas y relación con el tono
+
+```{r lsm-finalistas}
+# Diferencia centrada media en cada cadena (positiva = más cerca de Cepeda que el promedio de los medios)
+dif_cadenas <- sapply(lsm$cadenas, colMeans)
+cercania_lsm <- tibble(medio_id = rownames(dif_cadenas)) |>
+  bind_cols(as_tibble(dif_cadenas)) |>
+  left_join(lsm$cercania |> select(medio_id = medio, rhat), by = "medio_id") |>
+  left_join(indice_fav |> select(medio_id = medio, F), by = "medio_id") |>
+  left_join(sbm$bloques_medios |> select(medio_id = medio, bloque_sbm = esperado), by = "medio_id") |>
+  mutate(comunidad = comunidades_medios$louvain[match(medio_id, V(g_medios)$name)],
+         promedio = rowMeans(dif_cadenas),
+         medio = nombre_medio[medio_id]) |>
+  arrange(desc(promedio))
+
+cercania_lsm |>
+  select(medio, starts_with("s20"), rhat, F, bloque_sbm, comunidad) |>
+  kable(digits = 2,
+        caption = "Cercanía relativa de cada medio a Cepeda en el mapa latente: diferencia centrada media en cada una de las tres cadenas (positiva = más cerca de Cepeda que el promedio de los medios), R-hat, índice de favorabilidad F, bloque del SBM y comunidad de Louvain. Medios ordenados por el promedio de las cadenas.")
+
+# Correlación descriptiva con el índice de tono, en cada cadena
+cor_lsm_tono <- sapply(lsm$cadenas, function(ch) {
+  cor(colMeans(ch), indice_fav$F[match(colnames(ch), indice_fav$medio)], method = "spearman")
+})
+round(cor_lsm_tono, 2)
+
+lista <- function(x) paste0(paste(head(x, -1), collapse = ", "), conj_y(tail(x, 1)), tail(x, 1))
+mas_cepeda    <- head(cercania_lsm$medio, 5)
+mas_espriella <- rev(tail(cercania_lsm$medio, 5))
+```
+
+Promediando las tres cadenas, los cinco medios relativamente más cercanos a Cepeda en el mapa son `r lista(mas_cepeda)`, y los cinco más cercanos a De la Espriella son `r lista(mas_espriella)`. Los extremos son similares en las tres cadenas, aunque no idénticos, y los medios intermedios cambian de orden de una cadena a otra.
+
+Como descripción, la correlación de Spearman entre la cercanía relativa a Cepeda y el índice de favorabilidad está entre `r sprintf("%.2f", min(cor_lsm_tono))` y `r sprintf("%.2f", max(cor_lsm_tono))` según la cadena: los medios que el mapa ubica más cerca de Cepeda tienden a ser también, en su tono, relativamente más favorables a él. Por la falta de convergencia, esta correlación no se interpreta como un resultado inferencial. Las dos medidas usan aspectos distintos de los mismos títulos: el mapa, cuántos títulos dedica cada medio a cada actor; el índice, su tono.
+
+# Limitaciones
+
+- **Unidad de análisis y fuentes.** Se analizan títulos, no el texto de las noticias, y solo los recuperados por GDELT y Media Cloud. Fuente y medio están confundidos, y no se comprobó si la fuente altera los perfiles de cobertura.
+- **Detección de actores.** Se midió la precisión del diccionario, pero no su sensibilidad: actores nombrados de otra forma ("el presidente", "el candidato") no se detectan.
+- **Tono.** Lo etiquetó a mano una sola persona, sin una segunda que permita medir el acuerdo entre personas; su consistencia consigo misma fue baja por un cambio de criterio entre rondas. El modelo de lenguaje vio los nombres reales de los actores, y es algo más negativo que la etiqueta humana con el bloque de Cepeda; esa diferencia se cancela en el índice si afecta por igual a todos los medios. La corrección por el error del clasificador supone que ese error no depende del medio, y no se midió la variabilidad del modelo entre ejecuciones.
+- **Selección de actores.** Los umbrales de 30 artículos y 10 medios, y la exclusión de los dos actores fallecidos, definen la red; no se repitió el análisis con otros umbrales porque incluir actores nuevos requiere clasificar su tono.
+- **Bloques y espacio latente.** La partición del SBM es poco estable y el modelo de espacio latente no convergió del todo, presenta sobredispersión y no se comparó con otras dimensiones; sus resultados son exploratorios.
+- **Red actor–actor.** El modelo nulo de co-mención no conserva el número de actores de cada título.
+- **Propiedad.** Con 11 pares de medios del mismo dueño, la prueba solo detectaría efectos grandes.
+
+# Conclusiones
+
+**Atención.** Una vez descontado el tamaño de medios y actores, los medios se diferencian en a quién cubren más. El patrón más robusto es un grupo de medios (`r paste(nombre_medio[grupo_cepeda], collapse = ", ")`) que dedica a Cepeda más cobertura de la esperada; aparece en la red medio–medio y en el SBM`r grupo_lsm <- grupo_cepeda[cercania_lsm$promedio[match(grupo_cepeda, cercania_lsm$medio_id)] > 0]; fuera_lsm <- setdiff(grupo_cepeda, grupo_lsm); if (length(fuera_lsm) == 0) ', y también en el mapa latente' else paste0('; en el mapa latente se reproduce para ', length(grupo_lsm), ' de los ', length(grupo_cepeda), ' medios, con ', lista_medios(fuera_lsm), if (length(fuera_lsm) == 1) ' como excepción' else ' como excepciones')`. El resto de la partición en bloques es poco estable, y el mapa latente es exploratorio.
+
+**Tono.** Es el resultado más sólido. Según el índice de favorabilidad, `r sum(indice_fav$signo_holm == "favorece De la Espriella")` medios trataron al bloque de De la Espriella mejor que el conjunto de medios y `r sum(indice_fav$signo_holm == "favorece Cepeda")` al de Cepeda, después de corregir por comparaciones múltiples; al incorporar el error del clasificador, `r distinguibles(indice_fav$signo_holm_corr)` de ellos conservan la significancia. El orden de los medios se mantiene con otro clasificador, al corregir por el error del clasificador, con distintas construcciones del índice y entre las dos campañas; la señal se concentra en el trato a los dos finalistas, sobre todo a De la Espriella. No se puede descartar del todo un efecto de la fuente de los datos ni del sesgo del clasificador al ver los nombres, si este variara entre medios. `r if (p_tono_comunidad < 0.05 && max(p_tono_sens, p_tono_ponderada) < 0.05) "La agenda y el tono se relacionan: las comunidades de medios difieren en su índice." else if (p_tono_comunidad < 0.05) if (min(p_tono_sens, p_tono_ponderada) >= 0.05) "La relación entre agenda y tono es débil: las comunidades de medios difieren en su índice con el umbral elegido, pero no en ninguna de las variantes de la red." else "La agenda y el tono se relacionan solo en parte: las comunidades de medios difieren en su índice con el umbral elegido, pero no con todas las variantes de la red." else "No hay evidencia clara de que las comunidades de medios difieran en su índice de tono."`
+
+**Propiedad.** No se encontró evidencia de que los medios de un mismo grupo propietario se parezcan más en su agenda o en su tono; con 11 pares, la prueba solo detectaría efectos grandes.
+
+Son análisis principales el índice de favorabilidad y la prueba de propiedad; se consideran exploratorios el SBM, el espacio latente y las comunidades de actores. No hubo un diseño preregistrado, y varias decisiones se tomaron después de examinar los datos.
+
+# Uso de inteligencia artificial
+
+En este proyecto se usaron modelos de lenguaje de dos formas. Como **instrumento de medición**, Claude Sonnet 5.5 y Claude Haiku 5.5 (Anthropic) clasificaron el tono de los pares título–actor, con la validación descrita en la sección [Análisis de tono dirigido]. Como **asistente**, Claude (Anthropic) ayudó a escribir y revisar el código en R y SQL, a proponer y verificar decisiones metodológicas y a redactar el texto; además, dos asistentes de inteligencia artificial distintos revisaron versiones previas del documento, y cada observación se verificó contra el código y los datos antes de incorporarla. Las decisiones de diseño, el etiquetado manual del tono, la revisión de la precisión del diccionario y la verificación de la propiedad de los medios fueron hechos por la autora, que es responsable del contenido.
